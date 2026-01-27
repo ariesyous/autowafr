@@ -163,39 +163,52 @@ class TranscriptProcessor:
                 seen.add(speaker_normalized)
         return speakers
     
-    def process_file(self, file_path: str) -> ProcessedTranscript:
-        """Process a single transcript file"""
-        path = Path(file_path)
-        
-        if not path.exists():
-            raise FileNotFoundError(f"Transcript file not found: {file_path}")
-        
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            raw_content = f.read()
-        
+    def process_content(self, content: str, source_name: str = "uploaded") -> ProcessedTranscript:
+        """
+        Process transcript content directly from a string.
+
+        Args:
+            content: Raw transcript text content
+            source_name: Name to identify the source (e.g., filename)
+
+        Returns:
+            ProcessedTranscript with parsed segments and metadata
+        """
         # Detect source type
-        source_type = self.detect_source_type(raw_content)
-        
+        source_type = self.detect_source_type(content)
+
         # Clean content
-        cleaned_content = self.clean_content(raw_content)
-        
+        cleaned_content = self.clean_content(content)
+
         # Parse into segments
         segments = self.parse_segments(cleaned_content, source_type)
-        
+
         # Extract speakers
         speakers = self.extract_speakers(segments)
-        
+
         # Count words
         word_count = len(cleaned_content.split())
-        
+
         return ProcessedTranscript(
-            source_file=str(path.name),
+            source_file=source_name,
             source_type=source_type,
             segments=segments,
             raw_text=cleaned_content,
             word_count=word_count,
             speakers=speakers
         )
+
+    def process_file(self, file_path: str) -> ProcessedTranscript:
+        """Process a single transcript file"""
+        path = Path(file_path)
+
+        if not path.exists():
+            raise FileNotFoundError(f"Transcript file not found: {file_path}")
+
+        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
+            raw_content = f.read()
+
+        return self.process_content(raw_content, str(path.name))
     
     def process_multiple(self, file_paths: list[str]) -> list[ProcessedTranscript]:
         """Process multiple transcript files"""

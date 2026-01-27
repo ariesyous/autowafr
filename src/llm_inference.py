@@ -223,8 +223,14 @@ class OpenAIClient(BaseLLMClient):
 class GroqClient(BaseLLMClient):
     """Groq API client"""
 
+    # Groq-specific defaults
+    DEFAULT_MAX_TOKENS = 8192
+
     def __init__(self, config: LLMConfig):
         self.config = config
+        # Override max_tokens for Groq to use larger context
+        if self.config.max_tokens == 2000:  # Default wasn't changed
+            self.config.max_tokens = self.DEFAULT_MAX_TOKENS
         self.api_key = config.api_key or os.environ.get('GROQ_API_KEY')
 
         if not self.api_key:

@@ -13,7 +13,7 @@ import os
 import sys
 from pathlib import Path
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Callable
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -111,17 +111,19 @@ class WARAutomation:
         coverage: CoverageReport,
         llm_inference_func,
         workload_name: str = "Workload",
-        pillars_to_analyze: Optional[list[str]] = None
+        pillars_to_analyze: Optional[list[str]] = None,
+        progress_callback: Optional[Callable[[int, int, str], None]] = None
     ) -> AnalysisResult:
         """
         Run full analysis on transcript
-        
+
         Args:
             transcript: Processed transcript
             coverage: Coverage report
             llm_inference_func: Function that takes a prompt and returns LLM response dict
             workload_name: Name of the workload being reviewed
             pillars_to_analyze: Optional list of pillar IDs to analyze (default: all covered)
+            progress_callback: Optional callback(current, total, message) for progress updates
         """
         print(f"\n🔬 Running Well-Architected Analysis for: {workload_name}")
         
@@ -146,24 +148,39 @@ class WARAutomation:
         all_medium_risk = []
         total_questions = 0
         total_answered = 0
-        
+
+        # Pre-calculate total questions for progress tracking
+        total_questions_all = sum(
+            len(self.analyzer.get_questions_for_pillar(pid)) for pid in pillar_ids
+        )
+        questions_processed = 0
+
         for pillar_id in pillar_ids:
             pillar = self.analyzer.pillars[pillar_id]
             questions = self.analyzer.get_questions_for_pillar(pillar_id)
-            
+
             print(f"\n   Analyzing {pillar['name']} ({len(questions)} questions)...")
-            
+
             answers = []
             high_risk = 0
             medium_risk = 0
             insufficient = 0
             not_applicable = 0
-            
+
             for i, question in enumerate(questions):
                 print(f"      [{i+1}/{len(questions)}] {question['id']}: {question['question'][:50]}...")
-                
+
+                # Report progress via callback
+                if progress_callback:
+                    progress_callback(
+                        questions_processed,
+                        total_questions_all,
+                        f"{pillar['name']}: {question['question'][:40]}..."
+                    )
+
                 answer = self.analyze_question(question, pillar, transcript_text, llm_inference_func)
                 answers.append(answer)
+                questions_processed += 1
                 
                 # Track stats
                 if answer.answer == AnswerValue.INSUFFICIENT_INFO:

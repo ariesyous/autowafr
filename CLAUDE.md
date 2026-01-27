@@ -11,13 +11,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Setup
 ```powershell
 # Python dependencies
-pip install anthropic boto3 openai groq
+pip install anthropic boto3 openai groq streamlit pandas
 
 # Node.js dependencies (for report generation) - run from project root
 npm install docx
 ```
 
 ### Running the Tool
+
+#### Web UI (Recommended)
+```powershell
+# Start the Streamlit web interface
+streamlit run web/app.py
+```
+The web UI provides:
+- Multi-file transcript upload with preview
+- Interactive coverage analysis with charts
+- Real-time progress during analysis
+- Download buttons for JSON, WAT text, and DOCX reports
+
+#### Command Line
 ```powershell
 # Coverage analysis only (no LLM calls)
 python src/war_orchestrator.py transcript.txt --workload "My App" --coverage-only
@@ -73,6 +86,17 @@ Transcripts → TranscriptProcessor → WAFAnalyzer → LLMInference → Outputs
 | `src/llm_inference.py` | LLM abstraction layer. Implementations: `AnthropicClient`, `BedrockClient`, `OpenAIClient`, `GroqClient`, `MockClient` |
 | `src/report_generator.js` | Generates professional DOCX reports using `docx` library |
 | `data/waf_question_bank.json` | WAF question bank with 5 pillars (OPS, SEC, REL, PER, COST), keywords, and best practices |
+
+### Web UI Modules
+
+| File | Purpose |
+|------|---------|
+| `web/app.py` | Main Streamlit entry point with session state management |
+| `web/pages/1_Upload.py` | File upload, transcript preview, and provider configuration |
+| `web/pages/2_Analysis.py` | Coverage analysis display and full analysis with progress tracking |
+| `web/pages/3_Results.py` | Results view with risk summary, pillar details, and report downloads |
+| `web/components/sidebar.py` | Provider settings sidebar component |
+| `web/components/progress.py` | Progress tracking helpers for analysis |
 
 ### Key Classes and Enums
 
