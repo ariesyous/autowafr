@@ -1,0 +1,34 @@
+Sample WAFR Review Session
+Date: January 26, 2026
+Participants:
+- John (CTO)
+- Sarah (Lead Architect)
+- Mike (DevOps Engineer)
+
+John: Thanks everyone for joining. Today we're doing a quick Well-Architected Review of our new "Customer Portal" workload. Sarah, let's start with how we're managing priorities and operations.
+
+Sarah: Sure. We determine our priorities based on customer feedback and our roadmap. We use Jira to track everything. We've got clear owners for each service, which helps with accountability.
+
+Mike: From an operations perspective, we're using CloudWatch for observability. We've got application telemetry and some basic distributed tracing with X-Ray.
+
+Sarah: What about security?
+
+Mike: We're using IAM roles for everything, following the principle of least privilege. We have MFA enabled for all human users and we're using AWS Secrets Manager for our database credentials.
+
+Sarah: Are we encrypting data at rest?
+
+Mike: Yes, all S3 buckets and RDS instances are encrypted using AWS KMS managed keys. For data in transit, we're using TLS 1.2 across the board.
+
+John: Good. How about reliability? What happens if an AZ goes down?
+
+Sarah: The portal is deployed across three Availability Zones using an Application Load Balancer. We've got Auto Scaling groups configured.
+
+Mike: For backups, we have automated snapshots for RDS and we're using AWS Backup for our EFS volumes. We test recovery once a quarter.
+
+John: And cost? I've noticed the bill is creeping up.
+
+Mike: We've implemented a tagging policy so we can see exactly what the "Customer Portal" is costing us in Cost Explorer. We're also looking at right-sizing some of our EC2 instances because some of them are only at 10% CPU utilization.
+
+Sarah: We also recently switched some workloads to Graviton instances which saved us about 20%.
+
+John: Excellent. This gives us a good start for the review.

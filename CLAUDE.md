@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Setup
 ```powershell
 # Python dependencies
-pip install anthropic boto3 openai
+pip install anthropic boto3 openai groq
 
 # Node.js dependencies (for report generation) - run from project root
 npm install docx
@@ -34,8 +34,8 @@ node src/report_generator.js (Get-ChildItem outputs/analysis_*.json).FullName
 ```
 
 ### CLI Options
-- `--provider` - LLM provider: `anthropic`, `bedrock`, `openai`, `mock` (auto-detects if not set)
-- `--model` - Model ID (default for Bedrock: `openai.gpt-oss-120b-1:0`)
+- `--provider` - LLM provider: `anthropic`, `bedrock`, `openai`, `groq`, `mock` (auto-detects if not set)
+- `--model` - Model ID (defaults: Bedrock `openai.gpt-oss-120b-1:0`, Groq `openai/gpt-oss-120b`)
 - `--region` - AWS region for Bedrock (default: `us-east-1`)
 - `--coverage-only` - Only check coverage, skip LLM analysis
 - `--pillars` - Specific pillars to analyze (e.g., `security reliability`)
@@ -52,6 +52,9 @@ $env:ANTHROPIC_API_KEY = "..."
 
 # Or OpenAI
 $env:OPENAI_API_KEY = "..."
+
+# Or Groq
+$env:GROQ_API_KEY = "..."
 ```
 
 ## Architecture
@@ -67,7 +70,7 @@ Transcripts → TranscriptProcessor → WAFAnalyzer → LLMInference → Outputs
 | `src/war_orchestrator.py` | Main entry point and CLI. Coordinates all components via `WARAutomation` class |
 | `src/transcript_processor.py` | Parses transcripts (Gong, Google Meet, generic). Auto-detects format |
 | `src/waf_analyzer.py` | Coverage analysis and LLM prompt generation. Maps transcript content to WAF pillars |
-| `src/llm_inference.py` | LLM abstraction layer. Implementations: `AnthropicClient`, `BedrockClient`, `OpenAIClient`, `MockClient` |
+| `src/llm_inference.py` | LLM abstraction layer. Implementations: `AnthropicClient`, `BedrockClient`, `OpenAIClient`, `GroqClient`, `MockClient` |
 | `src/report_generator.js` | Generates professional DOCX reports using `docx` library |
 | `data/waf_question_bank.json` | WAF question bank with 5 pillars (OPS, SEC, REL, PER, COST), keywords, and best practices |
 

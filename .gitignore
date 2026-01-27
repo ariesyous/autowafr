@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+groq_creds
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Project specific
+outputs/
+creds.ps1
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store

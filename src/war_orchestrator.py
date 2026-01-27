@@ -341,6 +341,8 @@ def _detect_provider() -> str:
         return 'bedrock'
     if os.environ.get('OPENAI_API_KEY'):
         return 'openai'
+    if os.environ.get('GROQ_API_KEY'):
+        return 'groq'
     return 'mock'
 
 
@@ -350,6 +352,7 @@ def _get_default_model(provider: str) -> str:
         'anthropic': 'claude-sonnet-4-20250514',
         'bedrock': 'openai.gpt-oss-120b-1:0',
         'openai': 'gpt-4-turbo-preview',
+        'groq': 'openai/gpt-oss-120b',
         'mock': 'mock'
     }
     return defaults.get(provider, 'mock')
@@ -361,7 +364,7 @@ def _create_llm_client(provider: str = None, model: str = None, region: str = No
         provider = _detect_provider()
 
     if provider == 'mock':
-        print("\n⚠️  Using mock LLM (set ANTHROPIC_API_KEY, AWS credentials, or OPENAI_API_KEY for real analysis)")
+        print("\n⚠️  Using mock LLM (set ANTHROPIC_API_KEY, AWS credentials, OPENAI_API_KEY, or GROQ_API_KEY for real analysis)")
         return get_mock_client()
 
     if model is None:
@@ -406,7 +409,7 @@ Examples:
     parser.add_argument('--coverage-only', action='store_true', help='Only check coverage, don\'t run full analysis')
     parser.add_argument('--output-dir', default='./outputs', help='Output directory')
     parser.add_argument('--pillars', nargs='+', help='Specific pillars to analyze (e.g., security reliability)')
-    parser.add_argument('--provider', choices=['anthropic', 'bedrock', 'openai', 'mock'],
+    parser.add_argument('--provider', choices=['anthropic', 'bedrock', 'openai', 'groq', 'mock'],
                         help='LLM provider (auto-detects from env vars if not specified)')
     parser.add_argument('--model', help='Model ID (provider-specific, uses sensible defaults)')
     parser.add_argument('--region', default='us-east-1', help='AWS region for Bedrock (default: us-east-1)')

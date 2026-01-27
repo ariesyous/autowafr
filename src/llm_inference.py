@@ -5,6 +5,7 @@ Supports multiple LLM providers:
 - Anthropic Claude (direct API)
 - AWS Bedrock (Claude, Titan, etc.)
 - OpenAI (GPT-4, etc.)
+- Groq (Mixtral, Llama 3, etc.)
 
 Configure via environment variables or direct initialization.
 """
@@ -20,7 +21,7 @@ from dataclasses import dataclass
 @dataclass
 class LLMConfig:
     """Configuration for LLM providers"""
-    provider: str  # 'anthropic', 'bedrock', 'openai'
+    provider: str  # 'anthropic', 'bedrock', 'openai', 'groq'
     model: str
     api_key: Optional[str] = None
     region: Optional[str] = None  # For Bedrock
@@ -219,6 +220,49 @@ class OpenAIClient(BaseLLMClient):
         return self.parse_json_response(response_text)
 
 
+class GroqClient(BaseLLMClient):
+    """Groq API client"""
+
+    def __init__(self, config: LLMConfig):
+        self.config = config
+        self.api_key = config.api_key or os.environ.get('GROQ_API_KEY')
+
+        if not self.api_key:
+            raise ValueError("Groq API key required. Set GROQ_API_KEY env var or pass api_key in config.")
+
+        try:
+            import groq
+            self.client = groq.Groq(api_key=self.api_key)
+        except ImportError:
+            raise ImportError("groq package required. Install with: pip install groq")
+
+    def infer(self, prompt: str) -> dict:
+        # Prepare arguments
+        kwargs = {
+            "model": self.config.model,
+            "max_tokens": self.config.max_tokens,
+            "temperature": self.config.temperature,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "You are an AWS Well-Architected Framework expert. Respond only with valid JSON."
+                },
+                {"role": "user", "content": prompt}
+            ]
+        }
+        
+        # Specific handling for gpt-oss-120b or other reasoning models on Groq
+        if "gpt-oss-120b" in self.config.model:
+            kwargs["reasoning_effort"] = "high"
+            # Reasoning models might not support temperature in some implementations, 
+            # but we'll leave it unless it causes issues, or we could conditionally remove it.
+        
+        response = self.client.chat.completions.create(**kwargs)
+
+        response_text = response.choices[0].message.content
+        return self.parse_json_response(response_text)
+
+
 class MockClient(BaseLLMClient):
     """Mock client for testing without API calls"""
     
@@ -283,6 +327,7 @@ def create_llm_client(config: LLMConfig) -> BaseLLMClient:
         'anthropic': AnthropicClient,
         'bedrock': BedrockClient,
         'openai': OpenAIClient,
+        'groq': GroqClient,
         'mock': MockClient
     }
     
@@ -310,6 +355,11 @@ def get_bedrock_client(model: str = "openai.gpt-oss-120b-1:0", region: str = Non
 def get_openai_client(model: str = "gpt-4-turbo-preview") -> BaseLLMClient:
     """Quick setup for OpenAI"""
     config = LLMConfig(provider='openai', model=model)
+    return create_llm_client(config)
+
+def get_groq_client(model: str = "openai/gpt-oss-120b") -> BaseLLMClient:
+    """Quick setup for Groq"""
+    config = LLMConfig(provider='groq', model=model)
     return create_llm_client(config)
 
 
