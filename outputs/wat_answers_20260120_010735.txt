@@ -1,0 +1,1310 @@
+================================================================================
+WELL-ARCHITECTED TOOL - ANSWER EXPORT
+Workload: ClusterPOSv1
+Generated: 2026-01-20 01:07:35
+================================================================================
+
+Instructions: Use these answers to fill out the Well-Architected Tool.
+Copy the answer and notes for each question.
+
+================================================================================
+PILLAR: Operational Excellence (OPS)
+================================================================================
+
+------------------------------------------------------------
+Question ID: OPS01
+Question: How do you determine what your priorities are?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Priorities are set informally through senior leadership and project managers, with ad‑hoc trade‑off discussions but lacking structured governance, compliance, or risk‑assessment processes.
+
+JUSTIFICATION:
+The team shows evidence of prioritizing work based on top‑down customer input and internal stakeholder input, and they discuss trade‑offs between feature velocity, cost and stability. However, there is little indication of formal governance, compliance, or threat‑landscape considerations influencing priority decisions.
+
+Best Practices Met:
+  ✓ Evaluate external customer needs
+  ✓ Evaluate internal customer needs
+  ✓ Evaluate tradeoffs
+  ✓ Manage benefits and risks
+Best Practices Gaps:
+  ✗ Evaluate governance requirements
+  ✗ Evaluate compliance requirements
+  ✗ Evaluate threat landscape
+
+------------------------------------------------------------
+Question ID: OPS02
+Question: How do you structure your organization to support your business outcomes?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Ownership and responsibility are identified informally, but lack formal documentation and systematic mechanisms, increasing operational risk.
+
+JUSTIFICATION:
+The team has informal ownership (e.g., Fred, Nadal, project managers) and some processes such as release checklists and weekly sprint reviews, but responsibilities are not formally documented, and mechanisms for tracking ownership and requesting changes are ad‑hoc. Significant gaps remain in clearly assigning owners to all resources and operational activities.
+
+Best Practices Met:
+  ✓ Resources have identified owners
+  ✓ Processes and procedures have identified owners
+  ✓ Team members know what they are responsible for
+  ✓ Mechanisms exist to request additions, changes, and exceptions
+Best Practices Gaps:
+  ✗ Operations activities have identified owners responsible for their performance
+  ✗ Mechanisms exist to identify responsibility and ownership
+
+------------------------------------------------------------
+Question ID: OPS03
+Question: How does your organizational culture support your business outcomes?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Leadership is involved, but formal mechanisms for escalation, transparent communication, and continuous skill growth are lacking.
+
+JUSTIFICATION:
+The team shows executive sponsorship (Fred and David set priorities) and a culture that allows developers to experiment with new AWS services. However, escalation processes are informal, communications to customers are ad‑hoc, and there is little evidence of systematic skill‑development or documented incident response, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Executive sponsorship
+  ✓ Team members are empowered to take action
+  ✓ Experimentation is encouraged
+Best Practices Gaps:
+  ✗ Escalation is encouraged
+  ✗ Communications are timely, clear, and actionable
+  ✗ Team members are enabled and encouraged to maintain and grow their skill sets
+
+------------------------------------------------------------
+Question ID: OPS04
+Question: How do you design your workload so that you can understand its state?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Partial telemetry is in place (Datadog, server/POS logs) but comprehensive observability is missing, increasing operational risk.
+
+JUSTIFICATION:
+The team has begun collecting logs and using Datadog for metrics, indicating partial implementation of workload/application telemetry. However, they rely on manual log inspection, lack systematic user‑activity, dependency, and transaction‑traceability telemetry, and admit gaps in detection capabilities.
+
+Best Practices Met:
+  ✓ Implement application telemetry
+  ✓ Implement workload telemetry
+Best Practices Gaps:
+  ✗ Implement user activity telemetry
+  ✗ Implement dependency telemetry
+  ✗ Implement transaction traceability
+
+------------------------------------------------------------
+Question ID: OPS05
+Question: How do you reduce defects, ease remediation, and improve flow into production?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Current process includes weekly small releases and some environment separation, but missing key automation and quality practices.
+
+JUSTIFICATION:
+The team performs frequent, small releases and uses multiple accounts, showing partial adherence to operational excellence. However, they lack automated testing, configuration management, patch automation, and fully automated CI/CD, creating significant gaps that increase defect risk and remediation difficulty.
+
+Best Practices Met:
+  ✓ Make frequent, small, reversible changes
+  ✓ Use multiple environments
+  ✓ Use version control (implied by GitLab usage)
+  ✓ Use build and deployment management systems (partial CI/CD)
+Best Practices Gaps:
+  ✗ Test and validate changes
+  ✗ Use configuration management systems
+  ✗ Perform patch management
+  ✗ Share design standards
+  ✗ Implement practices to improve code quality
+  ✗ Fully automate integration and deployment
+
+------------------------------------------------------------
+Question ID: OPS06
+Question: How do you mitigate deployment risks?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 66%
+
+NOTES (copy to WAT):
+Partial deployment safeguards exist (weekly small releases, staging, checklist) but no automated rollback or immutable infrastructure; improve testing automation and rollback procedures.
+
+JUSTIFICATION:
+The team uses small, staged releases and a release checklist, and they have a staging environment for testing, which shows partial adoption of deployment‑risk mitigation practices. However, they lack formal rollback automation, immutable infrastructure, and consistent pre‑deployment testing, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Test deployments
+  ✓ Use parallel environments
+Best Practices Gaps:
+  ✗ Plan for unsuccessful changes
+  ✗ Deploy using immutable infrastructure
+  ✗ Automate testing and rollback
+
+------------------------------------------------------------
+Question ID: OPS07
+Question: How do you know that you are ready to support a workload?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Develop formal runbooks, playbooks, and a comprehensive operational readiness checklist; automate capture of lessons learned and incident response.
+
+JUSTIFICATION:
+The team conducts weekly sprint reviews and maintains a release checklist for the POS, indicating some operational readiness activities. However, there is no evidence of formal runbooks, playbooks, comprehensive change‑management documentation, or documented incident‑response procedures, leaving significant gaps.
+
+Best Practices Met:
+  ✓ Ensure personnel capability
+  ✓ Ensure consistent review of operational readiness
+Best Practices Gaps:
+  ✗ Use runbooks to perform procedures
+  ✗ Use playbooks to investigate issues
+  ✗ Make informed decisions to deploy systems and changes
+
+------------------------------------------------------------
+Question ID: OPS08
+Question: How do you understand the health of your workload?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Current health monitoring is ad‑hoc; implement defined KPIs, baselines, automated alerts, and regular validation to improve operational excellence.
+
+JUSTIFICATION:
+The team has begun collecting metrics via Datadog and manual logs and uses a release checklist and sprint reviews, indicating partial monitoring. However, they lack defined KPIs, baselines, systematic alerts for anomalies, and formal validation of outcomes, leaving significant gaps in understanding workload health.
+
+Best Practices Met:
+  ✓ Collect and analyze workload metrics
+  ✓ Alert when workload outcomes are at risk
+Best Practices Gaps:
+  ✗ Identify key performance indicators
+  ✗ Define workload metrics
+  ✗ Establish workload metrics baselines
+  ✗ Learn expected patterns of activity for workload
+  ✗ Alert when workload anomalies are detected
+  ✗ Validate the achievement of outcomes and the effectiveness of KPIs and metrics
+
+------------------------------------------------------------
+Question ID: OPS09
+Question: How do you understand the health of your operations?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Operational health monitoring is ad‑hoc; formal metrics, baselines, alerts and validation are missing.
+
+JUSTIFICATION:
+The team collects some operational data via Datadog, logs, and a weekly sprint review, but they lack defined KPIs, baselines, systematic alerts, and formal validation of outcomes. This partial visibility creates a high risk of undetected issues and ineffective response.
+
+Best Practices Met:
+  ✓ Collect and analyze operations metrics
+Best Practices Gaps:
+  ✗ Identify key performance indicators
+  ✗ Define operations metrics
+  ✗ Establish operations metrics baselines
+  ✗ Learn expected patterns of activity for operations
+  ✗ Alert when operations outcomes are at risk
+  ✗ Alert when operations anomalies are detected
+  ✗ Validate the achievement of outcomes and the effectiveness of KPIs and metrics
+
+------------------------------------------------------------
+Question ID: OPS10
+Question: How do you manage workload and operations events?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Operational event handling is ad‑hoc; formal incident response, alert routing, and automation need to be established.
+
+JUSTIFICATION:
+The team has informal processes such as weekly sprint reviews, a release checklist, and a point‑of‑contact for escalation, showing some attention to operational events. However, there is no documented incident‑management workflow, no automated alert handling, no push notifications, no status dashboards, and limited evidence of systematic prioritisation or automation, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Prioritize operational events based on business impact
+  ✓ Use a process for event, incident, and problem management (informal sprint review and release checklist)
+Best Practices Gaps:
+  ✗ Have a process per alert
+  ✗ Define escalation paths (formal)
+  ✗ Enable push notifications
+  ✗ Communicate status through dashboards
+  ✗ Automate responses to events
+
+------------------------------------------------------------
+Question ID: OPS11
+Question: How do you evolve operations?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 68%
+
+NOTES (copy to WAT):
+Operational excellence is partially addressed (metrics, informal feedback) but formal processes for improvement, incident analysis, and knowledge sharing are missing.
+
+JUSTIFICATION:
+The team shows limited operational practices such as weekly sprint reviews, a release checklist for POS, and informal feedback via tickets, but lacks formal post‑incident analysis, documented lessons learned, systematic knowledge management, and a defined continuous‑improvement process. These gaps increase operational risk.
+
+Best Practices Met:
+  ✓ Implement feedback loops
+  ✓ Perform operations metrics reviews
+Best Practices Gaps:
+  ✗ Have a process for continuous improvement
+  ✗ Perform post-incident analysis
+  ✗ Perform knowledge management
+  ✗ Define drivers for improvement
+  ✗ Validate insights
+  ✗ Document and share lessons learned
+  ✗ Allocate time to make improvements
+
+================================================================================
+PILLAR: Security (SEC)
+================================================================================
+
+------------------------------------------------------------
+Question ID: SEC01
+Question: How do you securely operate your workload?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Multiple accounts are provisioned, but root credentials are not hardened and security automation is missing, resulting in a high security risk.
+
+JUSTIFICATION:
+The team uses multiple AWS accounts for production, dev and staging, but root accounts lack MFA, long‑lived IAM keys are still in use, patching and security testing are manual, and there is no documented incident‑response or threat‑model process. These gaps leave the workload exposed to credential compromise and un‑validated security controls.
+
+Best Practices Met:
+  ✓ Separate workloads using accounts
+Best Practices Gaps:
+  ✗ Secure account root user and properties
+  ✗ Identify and validate control objectives
+  ✗ Keep up to date with security threats
+  ✗ Keep up to date with security recommendations
+  ✗ Automate testing and validation of security controls in pipelines
+  ✗ Identify and prioritize risks using a threat model
+  ✗ Evaluate and implement new security services and features regularly
+
+------------------------------------------------------------
+Question ID: SEC02
+Question: How do you manage identities for people and machines?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Identity management shows partial implementation: groups and SSO are used, but long‑lived credentials, missing MFA, and lack of credential rotation increase risk.
+
+JUSTIFICATION:
+The team uses groups and SSO for user access and IAM service roles for many Lambda functions, showing partial adoption of identity best practices. However, they rely on long‑lived IAM keys, lack MFA for root and privileged accounts, do not rotate or audit credentials, and have no integrated centralized IdP for attribute propagation, creating significant security gaps.
+
+Best Practices Met:
+  ✓ Leverage user groups and attributes
+  ✓ Rely on a centralized identity provider (partial via Google SSO)
+  ✓ Use IAM service roles for many serverless workloads
+Best Practices Gaps:
+  ✗ Use strong sign-in mechanisms (MFA missing)
+  ✗ Use temporary credentials (long‑lived keys in use)
+  ✗ Store and use secrets securely (hard‑coded keys)
+  ✗ Audit and rotate credentials periodically (no rotation or monitoring)
+  ✗ Centralized identity provider not fully integrated with AWS
+
+------------------------------------------------------------
+Question ID: SEC03
+Question: How do you manage permissions for people and machines?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Permissions are managed via groups and service roles, but long‑lived credentials, missing MFA, and lack of formal processes increase risk.
+
+JUSTIFICATION:
+The team uses IAM groups and service roles for many workloads, indicating partial implementation of least‑privilege and role‑based access. However, they rely on long‑lived IAM keys, lack MFA on root accounts, have no documented emergency access or permission‑guardrail processes, and manage access manually without continuous review, leading to significant security gaps.
+
+Best Practices Met:
+  ✓ Grant least privilege access (partial – groups and service roles)
+  ✓ Define permission guardrails (partial – use of service roles and some SCP discussion)
+  ✓ Manage access based on lifecycle (partial – manual updates on role changes)
+  ✓ Share resources securely within organization (partial – internal VPN/bastion usage)
+Best Practices Gaps:
+  ✗ Define access requirements
+  ✗ Establish emergency access process
+  ✗ Reduce permissions continuously
+  ✗ Define permission guardrails for your organization (enforcement)
+  ✗ Analyze public and cross‑account access
+  ✗ Share resources securely with a third party
+  ✗ MFA on root and privileged accounts
+  ✗ Credential rotation and monitoring of long‑lived keys
+  ✗ Formal incident response / disaster recovery planning
+
+------------------------------------------------------------
+Question ID: SEC04
+Question: How do you detect and investigate security events?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Logging is configured, but detection and response processes are manual and not automated, increasing the risk of delayed incident handling.
+
+JUSTIFICATION:
+The team has enabled service logging (CloudTrail, Datadog) and retains logs, but they rely on manual inspection and lack centralized analysis, automated response, and systematic actionable alerts. This partial implementation leaves significant gaps in detecting and investigating security events.
+
+Best Practices Met:
+  ✓ Configure service and application logging
+Best Practices Gaps:
+  ✗ Analyze logs, findings, and metrics centrally
+  ✗ Automate response to events
+  ✗ Implement actionable security events
+
+------------------------------------------------------------
+Question ID: SEC05
+Question: How do you protect your network resources?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Network protection is partially implemented; improve segmentation, automate security controls, and add inspection (WAF/IDS) for all ingress/egress points.
+
+JUSTIFICATION:
+The team has basic network segmentation (VPC, subnets, security groups) and uses load balancers and limited WAF protection, but many public endpoints still map directly to instances, there is no automated network protection or deep traffic inspection, and key security controls (e.g., WAF for API Gateway, network ACLs, IDS/IPS) are missing.
+
+Best Practices Met:
+  ✓ Create network layers
+  ✓ Control traffic at all layers
+Best Practices Gaps:
+  ✗ Automate network protection
+  ✗ Implement inspection and protection
+
+------------------------------------------------------------
+Question ID: SEC06
+Question: How do you protect your compute resources?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Compute protection is partially addressed with managed services, but manual processes and missing security controls leave significant gaps.
+
+JUSTIFICATION:
+The team uses several managed services (Lambda, API Gateway, S3) and has some remote management via SSM agents, but they lack systematic vulnerability management, automated patching, IAM key hygiene, and comprehensive attack‑surface reduction. Manual OS updates, long‑lived IAM keys, and missing WAF on many endpoints increase risk.
+
+Best Practices Met:
+  ✓ Implement managed services
+  ✓ Reduce attack surface (security groups, limited public IPs, some WAF on CloudFront)
+  ✓ Enable people to perform actions at a distance (SSM agents)
+  ✓ Validate software integrity (regular image rebuilds from base images)
+Best Practices Gaps:
+  ✗ Perform vulnerability management
+  ✗ Automate compute protection (patching, updates, IaC)
+  ✗ Enable people to perform actions at a distance (full automation, least‑privilege IAM)
+  ✗ Validate software integrity (code scanning, signing)
+  ✗ Reduce attack surface (lack of WAF on many endpoints, public IP exposure)
+
+------------------------------------------------------------
+Question ID: SEC07
+Question: How do you classify your data?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Data stores are identified but lack classification, granular protection controls, and lifecycle policies, increasing risk of data exposure.
+
+JUSTIFICATION:
+The team can identify that they store data in S3, RDS, and EBS, and they use default AWS encryption at rest, but they admit to having no formal data classification scheme, limited protection controls, and no automated classification or lifecycle management. This partial compliance leaves significant security gaps.
+
+Best Practices Met:
+  ✓ Identify the data within your workload
+  ✓ Use default AWS encryption at rest
+Best Practices Gaps:
+  ✗ Define data protection controls
+  ✗ Automate identification and classification
+  ✗ Define data lifecycle management
+
+------------------------------------------------------------
+Question ID: SEC08
+Question: How do you protect your data at rest?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Encryption at rest is enabled by default, but key management and access controls are weak and largely manual.
+
+JUSTIFICATION:
+The team relies on AWS default encryption at rest, which satisfies the encryption requirement, but they lack proper key management, automated protection, and strong access controls. Long‑lived IAM keys, manual group updates, no MFA on root, and a publicly accessible S3 bucket indicate significant gaps that increase risk.
+
+Best Practices Met:
+  ✓ Enforce encryption at rest
+Best Practices Gaps:
+  ✗ Implement secure key management
+  ✗ Automate data at rest protection
+  ✗ Enforce access control
+  ✗ Use mechanisms to keep people away from data
+
+------------------------------------------------------------
+Question ID: SEC09
+Question: How do you protect your data in transit?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Encryption in transit is used, but key management and detection controls are insufficient.
+
+JUSTIFICATION:
+The team encrypts application traffic (HTTPS/TLS) and uses IAM service roles for service‑to‑service authentication, satisfying encryption in transit and basic network authentication. However, they retain long‑lived IAM keys without rotation or monitoring, lack automated detection of unintended data access, and do not demonstrate a formal key/certificate management process, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Enforce encryption in transit
+  ✓ Authenticate network communications
+Best Practices Gaps:
+  ✗ Implement secure key and certificate management
+  ✗ Automate detection of unintended data access
+
+------------------------------------------------------------
+Question ID: SEC10
+Question: How do you anticipate, respond to, and recover from incidents?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Key staff are known, but formal incident management, forensics, automation, and testing are missing, increasing security risk.
+
+JUSTIFICATION:
+The team has identified key personnel (e.g., Fred, David, Nadal) and uses SSO groups for initial access, but they lack documented incident response plans, forensic processes, automated containment, and regular game‑day exercises. Incident handling is ad‑hoc and relies on manual notifications and informal knowledge sharing.
+
+Best Practices Met:
+  ✓ Identify key personnel and external resources
+  ✓ Pre-provision access
+Best Practices Gaps:
+  ✗ Develop incident management plans
+  ✗ Prepare forensic capabilities
+  ✗ Automate containment capability
+  ✗ Pre-deploy tools
+  ✗ Run game days
+
+================================================================================
+PILLAR: Reliability (REL)
+================================================================================
+
+------------------------------------------------------------
+Question ID: REL01
+Question: How do you manage service quotas and constraints?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Service quota awareness is limited and there is no active quota monitoring or automation in place, posing a risk of scaling failures.
+
+JUSTIFICATION:
+The team shows awareness that service quotas will become relevant for their serverless workloads (e.g., Lambda concurrency, Aurora limits) but they do not currently track, monitor, or automate quota management across accounts or regions. No evidence of proactive gap analysis or architectural accommodations for fixed quotas.
+
+Best Practices Met:
+  ✓ Aware of service quotas and constraints
+Best Practices Gaps:
+  ✗ Manage service quotas across accounts and regions
+  ✗ Accommodate fixed service quotas and constraints through architecture
+  ✗ Monitor and manage quotas
+  ✗ Automate quota management
+  ✗ Ensure that a sufficient gap exists between the current quotas and the maximum usage
+
+------------------------------------------------------------
+Question ID: REL02
+Question: How do you plan your network topology?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Public endpoints are partially HA via ELBs, but private network design lacks redundancy, subnet planning, and non‑overlapping IP spaces.
+
+JUSTIFICATION:
+The team has moved many public endpoints behind load balancers, indicating some high‑availability design, but they acknowledge overlapping private IP ranges and lack of redundant VPN or hub‑and‑spoke architecture, showing significant gaps in network planning.
+
+Best Practices Met:
+  ✓ Use highly available network connectivity for your workload public endpoints
+Best Practices Gaps:
+  ✗ Provision redundant connectivity between private networks in the cloud and on-premises environments
+  ✗ Ensure IP subnet allocation accounts for expansion and availability
+  ✗ Prefer hub-and-spoke topologies over many-to-many mesh
+  ✗ Enforce non-overlapping private IP address ranges in all private address spaces where they are connected
+
+------------------------------------------------------------
+Question ID: REL03
+Question: How do you design your workload service architecture?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 66%
+
+NOTES (copy to WAT):
+Workload segmentation exists but service boundaries and API contracts are not well defined, increasing reliability risk.
+
+JUSTIFICATION:
+The team has segmented the workload into V1 (manual EC2) and V2 (serverless) and separates prod, dev and staging accounts, showing some attention to workload segmentation. However, there is little evidence of domain‑driven service design or explicit API contracts, and many reliability practices (automation, DR, testing) are manual, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Choose how to segment your workload
+Best Practices Gaps:
+  ✗ Build services focused on specific business domains and functionality
+  ✗ Provide service contracts per API
+
+------------------------------------------------------------
+Question ID: REL04
+Question: How do you design interactions in a distributed system to prevent failures?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 66%
+
+NOTES (copy to WAT):
+Partial use of stateless, serverless components, but overall reliability design is weak with manual scaling and limited fault‑tolerance.
+
+JUSTIFICATION:
+The team uses Lambda functions for V2, which are inherently stateless, and they employ API gateways and load balancers that provide some loose coupling. However, they rely on manual over‑provisioning, lack automated scaling, do not mention idempotent responses or constant work, and have no clear design for the type of distributed system, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Make services stateless where possible
+  ✓ Implement loosely coupled dependencies
+Best Practices Gaps:
+  ✗ Identify which kind of distributed system is required
+  ✗ Make all responses idempotent
+  ✗ Do constant work
+
+------------------------------------------------------------
+Question ID: REL05
+Question: How do you design interactions in a distributed system to mitigate or withstand failures?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Reliability controls are ad‑hoc; introduce automated throttling, timeouts, graceful degradation, and documented DR/rollback procedures.
+
+JUSTIFICATION:
+The team shows limited implementation of reliability practices such as rate‑limiting and small, reversible releases, but lacks systematic graceful degradation, client‑side timeouts, automated fail‑fast mechanisms, and emergency levers. Manual over‑provisioning and no disaster‑recovery planning increase risk.
+
+Best Practices Met:
+  ✓ Control and limit retry calls
+  ✓ Make services stateless where possible
+  ✓ Fail fast and limit queues (small, reversible releases)
+Best Practices Gaps:
+  ✗ Implement graceful degradation
+  ✗ Throttle requests
+  ✗ Set client timeouts
+  ✗ Implement emergency levers
+  ✗ Automated fail‑fast and queue limiting beyond manual rollbacks
+
+------------------------------------------------------------
+Question ID: REL06
+Question: How do you monitor workload resources?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Current monitoring is manual and incomplete; implement automated alerts, define clear thresholds, and schedule regular monitoring reviews.
+
+JUSTIFICATION:
+The team has basic monitoring in place (logs, Datadog, custom payment metrics) but lacks automated alerting, threshold‑based notifications, automated remediation, and systematic review of monitoring data. This leaves gaps that could delay detection and response to issues.
+
+Best Practices Met:
+  ✓ Monitor all components for the workload (partial – logs and Datadog)
+  ✓ Define and calculate metrics (partial – custom payment metrics, over‑provisioning metrics)
+Best Practices Gaps:
+  ✗ Send notifications based on defined thresholds
+  ✗ Automate responses
+  ✗ Conduct reviews regularly
+
+------------------------------------------------------------
+Question ID: REL07
+Question: How do you design your workload to adapt to changes in demand?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 72%
+
+NOTES (copy to WAT):
+Automation exists for Lambda functions, but the core EC2‑based workload relies on manual over‑provisioning and lacks demand‑driven scaling or load testing.
+
+JUSTIFICATION:
+The team uses serverless Lambda functions (V2) that automatically scale, showing some automation in resource provisioning. However, the primary workload (V1) is manually provisioned, over‑provisioned, and lacks automated scaling or load‑testing. There is no evidence of detecting impairment or demand spikes to trigger resource acquisition.
+
+Best Practices Met:
+  ✓ Use automation when obtaining or scaling resources
+Best Practices Gaps:
+  ✗ Obtain resources upon detection of impairment to a workload
+  ✗ Obtain resources upon detection that more resources are needed for a workload
+  ✗ Load test your workload
+
+------------------------------------------------------------
+Question ID: REL08
+Question: How do you implement change?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Change management relies on manual processes and ad‑hoc testing; introduce runbooks, automated functional/resiliency testing, and immutable infrastructure to reduce risk.
+
+JUSTIFICATION:
+The team performs small, staged weekly releases and has a release checklist, showing limited automation, but core infrastructure changes are manual, there are no runbooks, functional or resiliency testing, and no immutable infrastructure. These gaps increase the risk of change‑related failures.
+
+Best Practices Met:
+  ✓ Deploy changes with automation (partial for Lambda/IaC)
+  ✓ Release checklist (some automation for POS releases)
+Best Practices Gaps:
+  ✗ Use runbooks for standard activities
+  ✗ Integrate functional testing as part of your deployment
+  ✗ Integrate resiliency testing as part of your deployment
+  ✗ Deploy using immutable infrastructure
+  ✗ Deploy changes with automation (full coverage for all resources)
+
+------------------------------------------------------------
+Question ID: REL09
+Question: How do you back up data?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Backups exist for key data stores but are not fully automated, encrypted, or regularly validated, posing a moderate reliability risk.
+
+JUSTIFICATION:
+The team has some backup mechanisms for databases and critical S3 buckets, but they lack comprehensive identification of all data, do not enforce explicit encryption of backups, lack automated backup scheduling, and do not perform regular recovery testing.
+
+Best Practices Met:
+  ✓ Identify and back up some data (databases, critical buckets)
+  ✓ Use default AWS encryption for storage
+Best Practices Gaps:
+  ✗ Identify and back up all data that needs to be backed up
+  ✗ Secure and encrypt backups beyond default encryption
+  ✗ Perform data backup automatically
+  ✗ Perform periodic recovery of the data to verify backup integrity and processes
+
+------------------------------------------------------------
+Question ID: REL10
+Question: How do you use fault isolation to protect your workload?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Fault isolation is limited: no multi‑region deployment and no automated recovery; only modest bulkhead via staged releases.
+
+JUSTIFICATION:
+The team runs a single‑region deployment with no automated fail‑over or cross‑region recovery, indicating a lack of fault isolation. They do employ a staged rollout and keep changes small, which provides limited bulkhead protection, but overall the workload is not protected against location‑specific failures.
+
+Best Practices Met:
+  ✓ Use bulkhead architectures to limit scope of impact
+Best Practices Gaps:
+  ✗ Deploy the workload to multiple locations
+  ✗ Automate recovery for components constrained to a single location
+
+------------------------------------------------------------
+Question ID: REL11
+Question: How do you design your workload to withstand component failures?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Monitoring and internal alerts exist, but automated recovery and robust fail‑over mechanisms are missing, raising reliability risk.
+
+JUSTIFICATION:
+The team has basic monitoring (Datadog, logs) and internal notifications, and they use staged rollouts and over‑provisioning to mitigate failures, but there is little evidence of automated healing, true fail‑over to healthy resources, reliance on the data plane, or formal notification to customers. These gaps increase the likelihood of prolonged outages.
+
+Best Practices Met:
+  ✓ Monitor all components of the workload to detect failures
+  ✓ Send notifications when events impact availability
+Best Practices Gaps:
+  ✗ Fail over to healthy resources
+  ✗ Automate healing on all layers
+  ✗ Rely on the data plane and not the control plane during recovery
+  ✗ Use static stability to prevent bimodal behavior
+
+------------------------------------------------------------
+Question ID: REL12
+Question: How do you test reliability?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Functional testing is performed, but no structured reliability testing (playbooks, post‑mortems, chaos experiments, game days) is evident.
+
+JUSTIFICATION:
+The team performs limited functional testing (staging deployments, weekly small releases, release checklist) but lacks formal reliability testing practices such as playbooks, post‑incident analysis, scaling/performance tests, chaos engineering, and regular game days. This leaves significant gaps in their ability to validate and improve reliability.
+
+Best Practices Met:
+  ✓ Test functional requirements
+Best Practices Gaps:
+  ✗ Use playbooks to investigate failures
+  ✗ Perform post-incident analysis
+  ✗ Test scaling and performance requirements
+  ✗ Test resiliency using chaos engineering
+  ✗ Conduct game days regularly
+
+------------------------------------------------------------
+Question ID: REL13
+Question: How do you plan for disaster recovery (DR)?
+
+>>> ANSWER: NONE
+>>> RISK: HIGH
+>>> CONFIDENCE: 92%
+
+NOTES (copy to WAT):
+Current DR posture is insufficient; define RTO/RPO, implement a tested cross‑region recovery plan, automate failover, and manage configuration drift.
+
+JUSTIFICATION:
+The team has no documented recovery objectives, no defined DR strategy, no testing of recovery procedures, no cross‑region or automated failover, and no controls for configuration drift. Only basic backups exist and they are not regularly validated, indicating a high risk of prolonged outage or data loss.
+
+Best Practices Gaps:
+  ✗ Define recovery objectives for downtime and data loss
+  ✗ Use defined recovery strategies to meet the recovery objectives
+  ✗ Test disaster recovery implementation to validate the implementation
+  ✗ Manage configuration drift at the DR site or region
+  ✗ Automate recovery
+
+================================================================================
+PILLAR: Performance Efficiency (PERF)
+================================================================================
+
+------------------------------------------------------------
+Question ID: PERF01
+Question: How do you select the appropriate cloud resources and architecture patterns for your workload?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Performance‑efficiency practices are partially applied; improve benchmarking and formal architecture policies to close gaps.
+
+JUSTIFICATION:
+The team shows evidence of learning about services and using AWS expert guidance, and they factor cost heavily in their architectural decisions. However, they lack systematic benchmarking, formal policies or reference architectures, and admit to over‑provisioning due to limited understanding of sizing.
+
+Best Practices Met:
+  ✓ Learn about and understand available cloud services and features
+  ✓ Use guidance from your cloud provider or an appropriate partner to learn about architecture patterns and best practices
+  ✓ Factor cost into architectural decisions
+Best Practices Gaps:
+  ✗ Use policies or reference architectures
+  ✗ Use benchmarking to support your choices
+
+------------------------------------------------------------
+Question ID: PERF02
+Question: How do you select and use compute resources in your workload?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Compute selection is ad‑hoc with over‑provisioning and limited automation; improve right‑sizing and metric‑driven re‑evaluation.
+
+JUSTIFICATION:
+The team shows awareness of multiple compute options (EC2, Lambda, ECS) and uses some metrics (Datadog) and elasticity for serverless workloads, but they heavily over‑provision, manually provision core servers, lack systematic right‑sizing and regular re‑evaluation, indicating significant gaps in performance‑efficiency best practices.
+
+Best Practices Met:
+  ✓ Evaluate the available compute options
+  ✓ Understand the available compute configuration options
+  ✓ Collect compute-related metrics
+  ✓ Use available elasticity of resources
+Best Practices Gaps:
+  ✗ Determine the required configuration by right-sizing
+  ✗ Re-evaluate compute needs based on metrics
+
+------------------------------------------------------------
+Question ID: PERF03
+Question: How do you select and use storage resources in your workload?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Implement storage classification, lifecycle policies, and monitor storage access patterns to align with performance‑efficiency best practices.
+
+JUSTIFICATION:
+The team shows awareness of different storage types (RDS, DynamoDB, MongoDB, S3) and uses default encryption at rest, indicating partial adherence to storage best practices. However, they lack data classification, lifecycle management, custom encryption key handling, and metrics‑driven storage selection, representing significant gaps.
+
+Best Practices Met:
+  ✓ Understand storage characteristics and requirements
+  ✓ Make decisions based on access patterns and metrics (partial – limited custom metrics)
+  ✓ Use default encryption at rest
+Best Practices Gaps:
+  ✗ Evaluate available configuration options (e.g., lifecycle policies, tiering)
+  ✗ Data classification and sensitivity labeling
+  ✗ Custom encryption key management
+  ✗ Metrics‑driven storage sizing and cost optimization
+
+------------------------------------------------------------
+Question ID: PERF04
+Question: How do you select and use database resources in your workload?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Database selection is primarily legacy‑ and cost‑driven; performance metrics are collected sporadically and not used to drive sizing or storage choices.
+
+JUSTIFICATION:
+The team uses multiple database technologies (RDS/Postgres, MySQL, DynamoDB, MongoDB) and collects limited performance data via Datadog, but database choices are driven by legacy and cost rather than data characteristics or access patterns. Over‑provisioning, manual sizing, and ad‑hoc backup practices indicate significant gaps in optimizing storage based on metrics.
+
+Best Practices Met:
+  ✓ Collect and record database performance metrics
+  ✓ Evaluate the available options
+Best Practices Gaps:
+  ✗ Understand data characteristics
+  ✗ Choose data storage based on access patterns
+  ✗ Optimize data storage based on access patterns and metrics
+
+------------------------------------------------------------
+Question ID: PERF05
+Question: How do you configure your networking solution?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 62%
+
+NOTES (copy to WAT):
+Basic load balancing and VPN are in place, but the network design is not fully optimized for performance or cost.
+
+JUSTIFICATION:
+The team has implemented basic networking components such as TCP Network Load Balancers and a management VPN, and they use default AWS encryption, showing partial adherence to performance‑efficiency networking best practices. However, they lack systematic evaluation of networking features (no IPv6, no WAF, limited protocol choices), do not consistently use encryption offloading, and have unresolved IP overlap and sizing issues, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Leverage load-balancing
+  ✓ Use encryption at rest and in transit (default AWS)
+  ✓ Some VPN usage for management
+  ✓ Network monitoring via Datadog
+Best Practices Gaps:
+  ✗ Understand how networking impacts performance
+  ✗ Evaluate available networking features (IPv6, WAF, ALB)
+  ✗ Choose appropriate dedicated connectivity or VPN for hybrid workloads (no corporate VPN for all users)
+  ✗ Leverage encryption offloading
+  ✗ Choose network protocols to improve performance
+  ✗ Choose workload location based on network requirements
+  ✗ Optimize network configuration based on metrics
+
+------------------------------------------------------------
+Question ID: PERF06
+Question: How do you evolve your workload to take advantage of new releases?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Workload evolution is occurring (V1 → V2, serverless adoption) but lacks a formal, continuous performance‑improvement process and systematic tracking of new AWS features.
+
+JUSTIFICATION:
+The team shows evidence of adopting newer services (e.g., moving from EC2 to Lambda/ECS, using serverless patterns) and has a release process that iterates workload changes, indicating some evolution. However, there is no systematic process for continuous benchmarking, automated performance testing, or proactive adoption of new AWS releases, leading to gaps in staying up‑to‑date and optimizing performance over time.
+
+Best Practices Met:
+  ✓ Stay up-to-date on new resources and services
+  ✓ Define a process to improve workload performance
+  ✓ Evolve workload performance over time
+Best Practices Gaps:
+  ✗ Systematic evaluation and adoption of new AWS releases
+  ✗ Automated performance benchmarking and testing
+  ✗ Proactive right‑sizing and avoidance of over‑provisioning
+
+------------------------------------------------------------
+Question ID: PERF07
+Question: How do you monitor your resources to ensure they are performing?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Partial monitoring is in place (logs, Datadog trial) but no systematic KPI tracking, regular reviews, or proactive alerts.
+
+JUSTIFICATION:
+The team collects logs and has begun using Datadog, indicating some metric recording, but monitoring is largely manual, lacks defined KPIs, regular review cadence, and proactive alarming. This partial implementation leaves gaps that could affect performance visibility.
+
+Best Practices Met:
+  ✓ Record performance-related metrics
+  ✓ Analyze metrics when events or incidents occur
+Best Practices Gaps:
+  ✗ Establish KPIs to measure workload performance
+  ✗ Use monitoring to generate alarm-based notifications
+  ✗ Review metrics at regular intervals
+  ✗ Monitor and alarm proactively
+
+------------------------------------------------------------
+Question ID: PERF08
+Question: How do you use tradeoffs to improve performance?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Performance efficiency is partially addressed through over‑provisioning and migration to serverless, but missing consistent metrics, automated scaling, and design‑pattern adoption.
+
+JUSTIFICATION:
+The team shows awareness of performance‑critical periods (restaurant peak times) and makes trade‑offs (over‑provisioning for stability, moving to serverless for faster scaling). However, they lack systematic measurement, benchmarking, and automated scaling, indicating significant gaps in performance‑efficiency practices.
+
+Best Practices Met:
+  ✓ Understand the areas where performance is most critical
+  ✓ Identify how tradeoffs impact customers and efficiency
+  ✓ Use various performance-related strategies
+Best Practices Gaps:
+  ✗ Learn about design patterns and services
+  ✗ Measure the impact of performance improvements
+  ✗ Use systematic performance benchmarking
+
+================================================================================
+PILLAR: Cost Optimization (COST)
+================================================================================
+
+------------------------------------------------------------
+Question ID: COST01
+Question: How do you implement cloud financial management?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Cost awareness and reporting exist, but formal governance, budgeting, and continuous service‑update tracking are missing, creating moderate cost‑management risk.
+
+JUSTIFICATION:
+The team demonstrates cost awareness through bi‑weekly FinOps reviews, tagging, and cost‑explorer usage, indicating some cost‑optimization practices are in place. However, there is no evidence of a formal cost‑optimization function, defined budgets/forecasts, a finance‑technology partnership, or a systematic process for staying current with new AWS services.
+
+Best Practices Met:
+  ✓ Implement cost awareness in your organizational processes
+  ✓ Report and notify on cost optimization
+  ✓ Monitor cost proactively
+Best Practices Gaps:
+  ✗ Establish a cost optimization function
+  ✗ Establish a partnership between finance and technology
+  ✗ Establish cloud budgets and forecasts
+  ✗ Keep up to date with new service releases
+
+------------------------------------------------------------
+Question ID: COST02
+Question: How do you govern usage?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Cost governance exists at a basic level but needs formal policies, targets, and tighter IAM and tagging enforcement.
+
+JUSTIFICATION:
+The team has informal cost‑control activities (bi‑weekly FinOps reviews, tagging strategy, multiple AWS accounts and IAM groups) but lacks formal policies, targets, and automated enforcement. Over‑provisioning, manual IAM management, and missing root MFA indicate significant governance gaps.
+
+Best Practices Met:
+  ✓ Implement cost controls
+  ✓ Implement groups and roles
+  ✓ Implement an account structure
+  ✓ Track project lifecycle
+Best Practices Gaps:
+  ✗ Develop policies based on your organization requirements
+  ✗ Implement goals and targets
+  ✗ Enforce tagging and cost allocation policies
+  ✗ Automate IAM lifecycle (no long‑lived keys, MFA for root)
+  ✗ Formalize cost‑optimization goals and reporting
+
+------------------------------------------------------------
+Question ID: COST03
+Question: How do you monitor usage and cost?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Cost monitoring is in place but lacks comprehensive tagging, automated anomaly detection, and workload‑level cost attribution.
+
+JUSTIFICATION:
+The team uses AWS Cost Explorer, cost allocation tags, and regular FinOps reviews to monitor spend, showing partial adoption of cost‑monitoring best practices. However, tagging is incomplete, automated alerts and workload‑based cost allocation are missing, and there is no evidence of organization‑wide metrics or full‑fidelity usage data collection.
+
+Best Practices Met:
+  ✓ Configure billing and cost management tools
+  ✓ Identify cost attribution categories
+  ✓ Add organization information to cost and usage
+Best Practices Gaps:
+  ✗ Configure detailed information sources
+  ✗ Establish organization metrics
+  ✗ Allocate costs based on workload metrics
+
+------------------------------------------------------------
+Question ID: COST04
+Question: How do you decommission resources?
+
+>>> ANSWER: SOME
+>>> RISK: HIGH
+>>> CONFIDENCE: 66%
+
+NOTES (copy to WAT):
+Resource lifecycle management is ad‑hoc; implement a formal decommissioning workflow with automation and enforce retention policies.
+
+JUSTIFICATION:
+The team shows limited resource tracking via tags and cost tools and performs manual backups, indicating partial adherence to tracking and data retention. However, there is no documented decommissioning process, no automation for tearing down unused resources, and retention policies are informal, creating significant cost and security risk.
+
+Best Practices Met:
+  ✓ Track resources over their lifetime
+  ✓ Enforce data retention policies
+Best Practices Gaps:
+  ✗ Implement a decommissioning process
+  ✗ Decommission resources in an automated manner
+
+------------------------------------------------------------
+Question ID: COST05
+Question: How do you evaluate cost when you select services?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+Cost optimization processes exist but are informal; right‑sizing and systematic component analysis need improvement.
+
+JUSTIFICATION:
+The team has a recurring FinOps review, tagging strategy, and is actively evaluating instance types to reduce spend, showing awareness of cost. However, they admit to chronic over‑provisioning, lack systematic component‑by‑component analysis, and have no formal licensing cost evaluation, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Identify organization requirements for cost
+  ✓ Analyze all components of your workload
+  ✓ Select components of this workload to optimize cost in line with organization priorities
+  ✓ Perform cost analysis for different usage over time
+Best Practices Gaps:
+  ✗ Perform a thorough analysis of each component
+  ✗ Select software with cost-effective licensing
+
+------------------------------------------------------------
+Question ID: COST06
+Question: How do you meet cost targets when you select resource type, size, and number?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Cost optimization is partially addressed through periodic reviews and tagging, but manual over‑provisioning and missing automation increase spend risk.
+
+JUSTIFICATION:
+The team performs regular cost reviews, uses tagging and cost‑explorer data, and makes some sizing decisions based on observed metrics, but they lack formal cost modeling and do not automate resource selection or scaling, relying on manual over‑provisioning.
+
+Best Practices Met:
+  ✓ Perform cost modeling (informal via regular cost reviews)
+  ✓ Select resource type, size, and number based on data (use of metrics and tagging to guide decisions)
+Best Practices Gaps:
+  ✗ Select resource type, size, and number automatically based on metrics
+  ✗ Formal, documented cost modeling process
+
+------------------------------------------------------------
+Question ID: COST07
+Question: How do you use pricing models to reduce cost?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 68%
+
+NOTES (copy to WAT):
+Cost optimization efforts exist (tagging, cost reviews, instance type changes) but are incomplete; key practices such as region selection and enterprise‑level pricing analysis are missing.
+
+JUSTIFICATION:
+The team is actively reviewing costs, using tagging and cost explorer, and planning to switch from Fargate to EC2 to lower spend, showing partial use of pricing models. However, there is no evidence of region‑based cost selection, third‑party cost‑efficient agreements, or systematic pricing‑model analysis at the management‑account level, indicating significant gaps.
+
+Best Practices Met:
+  ✓ Perform pricing model analysis
+  ✓ Implement pricing models for all components of this workload
+Best Practices Gaps:
+  ✗ Choose Regions based on cost
+  ✗ Select third-party agreements with cost-efficient terms
+  ✗ Perform pricing model analysis at the management account level
+
+------------------------------------------------------------
+Question ID: COST08
+Question: How do you plan for data transfer charges?
+
+>>> ANSWER: NONE
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 78%
+
+NOTES (copy to WAT):
+No data‑transfer cost planning was identified; consider building a data‑transfer model and leveraging services such as CloudFront, VPC endpoints, or Direct Connect to control charges.
+
+JUSTIFICATION:
+The transcript contains no discussion of modeling data transfer usage, selecting services to minimize transfer costs, or implementing specific mechanisms (e.g., edge caching, VPC endpoints) to reduce data transfer charges. Without evidence of such planning, the best practices are not being followed, exposing the workload to potential unexpected transfer fees.
+
+Best Practices Gaps:
+  ✗ Perform data transfer modeling
+  ✗ Select components to optimize data transfer cost
+  ✗ Implement services to reduce data transfer costs
+
+================================================================================
+PILLAR: Sustainability (SUS)
+================================================================================
+
+------------------------------------------------------------
+Question ID: SUS01
+Question: How do you select Regions to support your sustainability goals?
+
+>>> ANSWER: NONE
+>>> RISK: HIGH
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+No evidence that region selection is driven by sustainability goals; this could increase the workload's carbon footprint.
+
+JUSTIFICATION:
+The transcript contains no discussion of selecting AWS Regions based on sustainability considerations; the team focuses on cost, performance, and operational concerns, and explicitly states they have no carbon or sustainability commitments. This indicates the best practice of aligning region choice with sustainability goals is not being followed.
+
+Best Practices Gaps:
+  ✗ Choose Region based on both business requirements and sustainability goals
+
+------------------------------------------------------------
+Question ID: SUS02
+Question: How do you take advantage of user behavior patterns to support your sustainability goals?
+
+>>> ANSWER: NONE
+>>> RISK: HIGH
+>>> CONFIDENCE: 86%
+
+NOTES (copy to WAT):
+Current workload does not implement dynamic scaling, resource reduction, sustainability‑aligned SLAs, or a sustainability‑focused data classification policy.
+
+JUSTIFICATION:
+The team over‑provisions resources, lacks automated scaling, does not align SLAs or resource usage with sustainability goals, and has no data classification policy focused on environmental impact. There is no evidence they use user behavior patterns to reduce carbon or energy consumption.
+
+Best Practices Gaps:
+  ✗ Scale infrastructure dynamically
+  ✗ Align SLAs with sustainability goals
+  ✗ Decrease resources required to fulfill requests
+  ✗ Implement a sustainability-focused data classification policy
+
+------------------------------------------------------------
+Question ID: SUS03
+Question: How do you take advantage of software and architecture patterns to support your sustainability goals?
+
+>>> ANSWER: NONE
+>>> RISK: HIGH
+>>> CONFIDENCE: 88%
+
+NOTES (copy to WAT):
+The workload shows no adoption of software or architectural patterns aimed at reducing environmental impact.
+
+JUSTIFICATION:
+The participants explicitly state that sustainability is not a concern for their organization and provide no evidence of using asynchronous jobs, removing unused components, optimizing code, or employing data‑access patterns to reduce resource consumption. Consequently, none of the listed best practices are being applied.
+
+Best Practices Gaps:
+  ✗ Optimize software and architecture for asynchronous and scheduled jobs
+  ✗ Remove or refactor workload components with low or no use
+  ✗ Optimize code for efficient resource utilization
+  ✗ Optimize the impact on customer devices and equipment
+  ✗ Use software patterns and architectures that best support data access and storage patterns
+
+------------------------------------------------------------
+Question ID: SUS04
+Question: How do you take advantage of data access and usage patterns to support your sustainability goals?
+
+>>> ANSWER: NONE
+>>> RISK: HIGH
+>>> CONFIDENCE: 85%
+
+NOTES (copy to WAT):
+Sustainability considerations are not addressed; data is not classified, lifecycle‑managed, or optimized for energy efficiency.
+
+JUSTIFICATION:
+The team shows no evidence of using data access or usage patterns to drive sustainability; they lack data classification, lifecycle policies, and actively over‑provision resources, indicating no sustainability practices are in place.
+
+Best Practices Gaps:
+  ✗ Implement a data classification policy
+  ✗ Use technologies that support data access and storage patterns
+  ✗ Use lifecycle policies to delete unnecessary data
+  ✗ Minimize over-provisioning in block storage
+  ✗ Remove unneeded or redundant data
+  ✗ Use shared file systems or storage to access common data
+  ✗ Back up data only when difficult to recreate
+
+------------------------------------------------------------
+Question ID: SUS05
+Question: How do your hardware management and usage practices support your sustainability goals?
+
+>>> ANSWER: SOME
+>>> RISK: MEDIUM
+>>> CONFIDENCE: 73%
+
+NOTES (copy to WAT):
+Hardware usage is not optimized for sustainability; over‑provisioned EC2 instances and manual provisioning dominate despite some managed services.
+
+JUSTIFICATION:
+The team uses several managed services (S3, DynamoDB, RDS, Lambda) but heavily relies on manually provisioned EC2 instances and admits to over‑provisioning resources, indicating limited effort to minimize hardware or select low‑impact instance types. No specific GPU optimization or sustainability targets are mentioned.
+
+Best Practices Met:
+  ✓ Use managed services
+Best Practices Gaps:
+  ✗ Use the minimum amount of hardware
+  ✗ Use instance types with the least impact
+  ✗ Optimize your use of GPUs
+
+------------------------------------------------------------
+Question ID: SUS06
+Question: How do your development and deployment processes support your sustainability goals?
+
+>>> ANSWER: NONE
+>>> RISK: HIGH
+>>> CONFIDENCE: 92%
+
+NOTES (copy to WAT):
+No sustainability goals or processes are evident; the team considers the pillar irrelevant to their workload.
+
+JUSTIFICATION:
+The participants explicitly state that sustainability is not a focus for their organization and provide no evidence of practices such as rapid sustainability improvements, workload updates for efficiency, increased build environment utilization, or use of managed device farms. This indicates a complete lack of alignment with the sustainability best practices.
+
+Best Practices Gaps:
+  ✗ Adopt methods that can rapidly introduce sustainability improvements
+  ✗ Keep your workload up-to-date
+  ✗ Increase utilization of build environments
+  ✗ Use managed device farms for testing

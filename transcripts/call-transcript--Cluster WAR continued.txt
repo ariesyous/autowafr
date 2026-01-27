@@ -1,0 +1,876 @@
+Cluster WAR continued
+
+Aries Youssefian with Cluster Systems
+Recorded on Jan 12, 2026 via Google Meet, 1h 25m
+
+
+
+Participants
+
+VeUP
+Aries Youssefian, Solutions Architect
+Tommy Miserendino, CSM
+Chris Chun, Account Executive
+
+Other
+Fozail Ahmad, DevOps Specialist
+Mathieu Bezkorowajny
+
+
+
+Transcript
+
+0:00 | Aries
+hey, Chris. Welcome back to Canada. 
+
+0:02 | Chris
+Thank you. I was for those of you guys who don't know I was in Korea visiting my family, so that's why I say welcome back. 
+
+0:12 | Fozail
+Welcome back. Yeah, I hope you had a good time with family. 
+
+0:15 | Chris
+100 percent 100 percent. I always go back around the holiday season like every year… for the last couple of days, when I run out of holidays, I work remotely, it's just brutal working Asia hours like working in Asia, working north American hours. Yeah. 
+
+0:32 | Fozail
+Is your family based in Seoul? Yeah. 
+
+0:36 | Chris
+Exactly. Yeah, they're all in Seoul. I'm like the only one out in North America. So, I try to make a trip every year just to get some face time with the folk that's nice. Yeah. How's the holiday season been for you? Man? Very. 
+
+0:52 | Fozail
+Good. I didn't go very far. I just went to Montreal to visit my family. 
+
+0:57 | Aries
+It's supposed to be nice. 
+
+0:58 | Fozail
+Yeah, it was nice. It was very nice. I got a week with them. So it was very nice to catch up with everyone. I had a lot of friends back in town. I went to university. They're doing a lot of their, a lot of them have left, but they all come back for the holidays. It's always nice to see everyone. 
+
+1:09 | Chris
+There we go. 
+
+1:10 | Fozail
+But yeah, it was great. 
+
+1:14 | Aries
+Awesome. So, I'm happy to get right into it. I do need to need a few minutes. I've just been on back to backs all day and I just need to pull up our notes. 
+
+1:27 | Fozail
+Take your time, take a breather. 
+
+1:28 | Aries
+Okay, good. Thank you. I appreciate you guys. I feel like Monday. Hey, Tommy. I was just saying first month of first couple of weeks of January are always like crazy busy. Everyone's back, right? 
+
+1:43 | Chris
+100 percent. 
+
+1:44 | Fozail
+Absolutely. 
+
+1:47 | Aries
+How y'all doing today? Sorry, I was a little bit. 
+
+1:49 | Chris
+Late. I was fighting with headphones. It's a Monday. 
+
+1:51 | Aries
+You know, we're just letting Iris. 
+
+1:53 | Fozail
+Read his notes. And then we're going to get into it that's basically where we're at. 
+
+2:00 | Aries
+Very cool. Glad I didn't miss much. No. 
+
+2:08 | Fozail
+I think we're just going to follow up on our extended review. And then I can't remember why we invited you, Chris, but there was a specific reason why you had to be here. I. 
+
+2:18 | Aries
+Think I just invited Chris because he's been, he just got back and I was like, we've been working with cluster. You should come back and just say hi. 
+
+2:28 | Chris
+If I'm unwanted, I'll drop. 
+
+2:34 | Aries
+No, no, no, of course. You're wanted. Okay, let me just wrap this up and I'll pull up. So there is last time we spoke last week, we went through the security pillar, first, gone through the whole thing there. As a result of that conversation, it became obvious that the overall team was interested in a more in depth war because there are the other, I went through the whole war process as well. I went through all the pillars and said we're just going to focus on security in the process of answering questions around war. We felt it might be valuable to just do all of the pillars. That's why we carved out two hours today, whether we need all of it or not. I don't know. I'll obviously try to be as quick and efficient as possible as I normally try to be. But we do have that time. So I will go through like a conversational sort of like approach instead of draining a list of questions back to you guys and we should hopefully by the end of this call, have enough so I can complete the war for your main prod account. Okay? Any questions? Anything else outside? Oh, okay. One more thing. So before I forget, I am working with Chris to flesh out the automated update process for openwebui, as well as the cost savings. We're still evaluating moving to an ecs, an ec two instance type in ecs, so we can save money. So I think we're just making those changes and we should have, I should have an answer for you on how soon we could deploy that probably midweek if not end of this week. Yeah. Go ahead, Matthew. Yeah. 
+
+4:07 | Fozail
+Did you also talk about enabling a war model? 
+
+4:11 | Aries
+Oh, yes. Yeah. All the models will be enabled. Yes. Sorry, that's good. There's basically our customer repo, we're gonna just make all those changes at once and then we're gonna then have I'm gonna have one package? I'll probably just bring Chris on the call and we'll work through with him so, he could walk you guys through it. We want it to be like one click. So in the future, so in the future, you'll have all the models and for any time another update comes, you can make the update and we'll change the instance type which might require redeployment, but all of your data is going to be stored in the postcards anyway. So there's no issues. 
+
+4:42 | Fozail
+Okay. All right. So, I mean, when you say we have to install a model that our account had limitations, you. 
+
+4:49 | Aries
+Know, your accounts, good, your account, you're like Matthew's already working with all the models, it's an open web UI. Our bedrock access gateway. We manually enabled, we turned off all the models and whitelisted only the ones we were using, which I believe is gpt oss. 
+
+5:02 | Fozail
+And nova? 
+
+5:03 | Aries
+Light and nova pro, we also did whitelist the anthropic models. But once you guys join anthropic, sorry, once you guys joined ignite, anthropic, Aws, pulled those from you, which is why we sent up the follow up documentation to get anthropic API's right? 
+
+5:19 | Fozail
+Yeah. So that's referring to, I, 
+
+5:21 | Aries
+mean, so you have access to it, it's just not an open in open web UI because of an engineering decision we made. So, so it's the fix is simple. We're just going to remove, we're just gonna whitelist everything. We're not going to have a blacklist period. 
+
+5:33 | Fozail
+There's nothing. I think you're saying we have access to anthropic. But you just said we don't Amazon. 
+
+5:38 | Aries
+Don't sorry, you don't have access to anthropic through the account that you are with us on via ignite. You have access to every model outside of anthropic on that account, okay? 
+
+5:51 | Fozail
+Which is mostly Amazon model, no, or? 
+
+5:53 | Aries
+No, no, you got, you have tons of models. You have like models from a 20, you have the gpt oss, you've got nova, you've done the Amazon, you've got Kimmy, you've got quen, you've got the… bedrock list of models is quite extensive. Yeah, in reality, most people just like pick a model and they just work with it, but, you have all the models you can play with. Okay? 
+
+6:16 | Fozail
+Okay. Yeah, that's fine. But I think we already discussed that we were gonna, we were gonna get keys for both anthropic and gemini, yes, last. 
+
+6:24 | Aries
+Week. Yes. We also discussed how open web UI as it exists is not there's you have. You can go to any other LM provider, and hook up its API tokens. I showed you how to do that using admin settings. So if you go to gemini or you go to anthropic directly and you grab an API key from them and their endpoint, you can configure it, create a model, start chatting with it. You can clone your existing Colette model and have it use those other models as foundational. So, you could evaluate the responses for the prompts you're using right now to like run the business. So, absolutely all of that, but there's no actions for us that's I think I went through. I showed, you guys said you would wire that up if you need any help. Happy to hop on the call anytime? No? 
+
+7:04 | Fozail
+No, no. You'll report. Just very simple again. 
+
+7:08 | Aries
+Always happy to help. Okay. Any other? Did I miss anything else? Thanks for keeping me honest there, Matthew. I apologize. I didn't mention, the model thing. 
+
+7:19 | Fozail
+No, I think that, was it. Okay. I can think of, I've been wise. I spoke for Chris Christian that's it. So… I don't know if there's anything, for us and I've been wise for that. Awesome. 
+
+7:35 | Aries
+Awesome. Okay. Awesome. All right. Let me pull up my list of questions again. I should… just, you guys have like you guys ever have like 200 tabs open and you're like, I don't know which ones I should keep versus, and then you just open another one happens. 
+
+7:56 | Fozail
+Very often and then just open. 
+
+7:58 | Aries
+Another one because I. 
+
+8:02 | Fozail
+think actually personally for me, you have a pretty beefy machine. It slows down my machine after a while. So then I have to start closing. 
+
+8:10 | Aries
+You start closing when you have to. Yeah? 
+
+8:12 | Fozail
+When, when I start getting weird bugs because every tab is supposed to be sandbox, but I'm convinced there's impacts cost have impact. So, no. 
+
+8:23 | Aries
+I believe you. I agree with you. Okay… great. Great. I got my list of questions here. Let me just copy paste it here. Okay? Sorry. 
+
+8:42 | Aries
+All right. So… okay. So we went to security actually, let me pull up the war as well. The remaining pillars are… you have operational excellence which is it focuses on building your software correctly, kind of gaining insight into your operations and continuously improving it. You've got reliability folks, which is basically as think of it like just sre, making sure that you can keep your application online. And while it's going through issues, this is also we kind of start getting into the dr. This is kind of why we said maybe we should just do a full war because we started talking a lot about dr in the context of security. And I was like, well, you know, we're not really evaluating dr let's just talk. Let's just do the reliability pillar. Next, we've got performance efficiency. This is on ensuring everything is being used efficiently. And then cost optimization, which arguably Anthony is driving independently. I don't know if he'll be able to join this call. You might join partial part of the way through. But if not, we can just, I can either sync up with him or we, can, I can make note of your answers. And the final pillar is sustainability which is the it's a focus on environmental impact and sort of carbon neutrality kind of ensuring you're using less if you can. Yeah, go ahead, Tommy. Yeah. 
+
+9:59 | Tommy
+Just before we get too far away from it on the cost optimization piece, the intention is when we have these regular syncs like bi weekly, Anthony's gonna come and basically do a cost optimization review on each of those sessions. So like if we kind of gloss over it in this, it's because we're going to be routinely checking and keeping you up to date on like what the spend is. And the purpose of that is just to look for things like anomalies or stuff that you may have missed or if we want to report on like we're like in Q2, we were talking about that LLM project. You know, what the impact of that would be with tags. We can kind of isolate that. And so that kind of like ongoing touch point is what's what we're going to be doing for cost optimization? Sorry, aries back to. 
+
+10:44 | Aries
+You, no, no, thank you. Thank you for clarifying that. Absolutely, there's gonna be ongoing as a part of ignite. This is just in the context of the pillar for the well architected review. We can by the way you can do these architecture reviews at a regular cadence as well, which is always good. Okay. So let me pull up the tool. So I make sure I've. 
+
+11:06 | Mathieu
+got everything here. 
+
+11:14 | Aries
+All right. Okay. Am I missing anything here? No performance efficiency? Yeah, I got that. Okay. All right. So let's start at the top. Let's start with operational excellence. So our focus here is on like I said, building software, correctly gaining insights and continuously improving our operations. So my first question is around organizational alignment. So how do your teams currently define their shared goals and determine which customer needs to be prioritized first? 
+
+11:47 | Fozail
+Customer wise, who do we prioritize? I would say it's really top down. So it really comes mostly from Fred. I think you met him, right? And if it's above Fred, it would be basically David, which is our senior vice president basically who runs the company day to day. So they decide which customers need to be prioritized before anyone else. 
+
+12:13 | Aries
+What about internal? There's? Also the concept of an internal customer versus external? 
+
+12:17 | Fozail
+Oh, yes. Internally, again, like our biggest stakeholder is Fred and there's also Nadal who now like Fred has sort of moved up and he's managing multiple teams. So he has like Nadal is sort of the manager of V1. There's, Yannick who manages V2, and they also report to Fred, but they're not managers. They're more like project managers, all that to say, like it's really like our like project managers and Fred who runs director of software, right? So they're the ones who really determine, you know, right now, do we focus on delivering something for internal versus external? But we also don't deliver a lot internally. Like most of the things we develop are for customers. We're not developing too many in house tools. Matthew, am I correct to say that? 
+
+13:05 | Mathieu
+Repeat that question? 
+
+13:07 | Fozail
+I think most of our delivery, what we're doing is tools for customers. If we're not even being delivered internally, it's generally taken care of by it. Like we don't really deliver software to our company. Well, I. 
+
+13:19 | Mathieu
+would argue that it's probably close to 50 50 because there's a lot of features I add to hub that are for internal use. 
+
+13:29 | Fozail
+Okay. That's what I'm asking you. That's what I'm asking you. 
+
+13:31 | Mathieu
+Yeah. So, yeah, there's doing by inaction, doing more and more tools for the internal use. I think that's our, that's quick gains like easy gains because the software is so ancient so that any improvement can help the team a lot especially with the number of customers we have right now. So I don't know. I think it's I think traditionally it's mostly customer oriented, but it's more and more about internal tools. Now, like Colette is a perfect. 
+
+14:09 | Aries
+Example, I was going to say Colette's an internal tool, yeah, but it will eventually I think potentially be something externally used, maybe not the Colette model but the platform itself. 
+
+14:18 | Mathieu
+Yeah, but the policy is to eat our own dog food for now. 
+
+14:22 | Fozail
+Yeah. 
+
+14:23 | Aries
+So, okay. I have a better question then. So how do you guys, how do you balance competing interests? Like the pressure to release a new feature quickly versus the need to optimize for cost or reliability? Because, you know, you guys are splitting, you guys have version two and version one, but the timeline around version two is lengthy. So you still have the support operational… like onus as well, right? So how do you guys balance it? 
+
+14:47 | Mathieu
+All, I think the past one or two years has been a great learning experience for us because when I started over two years ago, it was all about, you know, adding new features and making the product better and more bells and whistles, but with the growth that, we had to support more and more customers having various problems. So I'd say now in 20 26, I think we're more and more focused on making the platform more stable and making each release like not being a drama. I talk from the POS side, but, you know, that's not exactly what I do but from the, each day each week meeting, I think where the focus has been more on making a more stable product instead of adding some random feature every time I. 
+
+15:38 | Fozail
+Think also internally, I mean, Matthew, you do a lot of web dev, but I would say there's also a push to make our internal processes more stable as well. And there was a huge push to stabilize the way we manage API requests and like how to train people how to use our back end tools. Like the API portal. We have an API portal or like now, I just saw an email come from one of our, I guess investors who was like we need to pull data from your back end system so we can update our customer support systems, you know, live. So there is a push now for more stability and process improvement. So this future, Matthew is very correct about that. We can also as I told you earlier now that the product is very much shifting into, you need to be very stable and maintainable. And we're not necessarily pushing to create the newest features because that's all going to go into vtoop. 
+
+16:27 | Aries
+So, is there ever been any? Okay right here? I'll just ask the question what's the current process then for reviewing lessons learned from past operational events and how are those insights shared across your various teams? 
+
+16:41 | Fozail
+We have a sprint review that we have every week. We don't write too much documentation to be honest about lessons learned. It stays, we do write notes on some of our stories on zoho. But otherwise, it mostly stays within our minds… and who was there in the meeting? 
+
+17:04 | Aries
+Is there any potential failure scenarios that you stage or do you perform any? Have you ever performed a pre mortem to test the team's response to an operational event? No, no. 
+
+17:23 | Aries
+What kind of do you dedicate or mandate to the developers to experiment with new services without any fear of impacting production. 
+
+17:34 | Mathieu
+Amazon services? 
+
+17:35 | Aries
+Yeah, or cloud. Yeah. Any cloud services? I. 
+
+17:38 | Fozail
+think, Matthew, you're pretty free to do whatever you want in your account. 
+
+17:40 | Mathieu
+Yeah. When I joined, there was a big push to, it was kind of a staging environment for B tube. So there was a lot of push to try a new like especially lambdas, sqs, dynamodb… so I did this for a couple of integrations for B1 kind of on my own. And I kind of used my experience to designed B tube. And still, it's still pretty open. I mean, we're not going to try something new only for trying something new. But if there's a match, there's no resistance. Are. 
+
+18:25 | Aries
+You are, you let's talk about monitoring for a second in terms of like, so when we're beyond basic up or down monitoring, is there any telemetry like traces or logs that you collect to help the team proactively find patterns or anomalies before users report them? 
+
+18:51 | Mathieu
+Yeah. So we've been trying to set up datadog before it's too huge. There's too many metrics and most of the problems we have, they haven't been detected by datadog. It's kind of something I have to work on. And also, yeah, we have various logs both on the other servers and on each POS. We have some tools on our hub service where any employee can inspect logs from the POS. But it's a manual process like basically, if something fucks up, you need to basically look at the dates and see what happened on the logs. We have both there's some files there's both database logs on the POS that, you know, every time something breaks and they blame the cloud. I have to go to the POS logs and say, no, actually it's the POS that broke. Yeah. So lots of manual process. So, yeah, trying to learn datadog, to basically consolidate all of that and eventually set up silrs, so that if there's something wrong, it shouldn't happen. Maybe I should get an email or something? 
+
+20:27 | Aries
+You guys are still pushing changes to veeone, right? Yeah. When you push those changes, is there any process to ensure that the changes are small and reversible? If the change doesn't go as planned? 
+
+20:40 | Fozail
+Sorry, Matthew, if you can mute yourself for two seconds, because I can't hear, yeah. 
+
+20:44 | Aries
+Matthew, sorry, there's a bit of a background noise from your side. I would say. So when you're making these changes to veeone, prod, if the change is there like a process that you have right now to test and ensure that the changes you're making are reversible and they're small in case something doesn't go as planned. 
+
+21:03 | Fozail
+I let Matthew cover the backend stuff. Frontend. We try to release every week. So try to keep the changes small. So we try to, we've had instances where we've done very big updates. They went well, but also many instances, we did very big updates and they went really badly, but in general, we try to push for very small updates once a week and then we stage them. So it takes about three weeks to get our updates for the POS pushed out to all the clients. And in this way we're able to catch like round one, round two, round three stable. And then our highest value clients which are franchises, they're last. So this way we escalate the update across multiple groups. So this way there's multiple opportunities for clients. Of course, we do test a little bit with clients but it is easy to downgrade them and whatnot as well. 
+
+21:52 | Aries
+I see. Yeah. 
+
+21:54 | Fozail
+For backend Matthew? 
+
+21:56 | Mathieu
+Yeah. So basically Wednesdays are my release days. So basically any changes I want to put to production, I do it with them all at the same time. I have a release note that I share with everyone and if I broke anything, I can take Wednesday, Thursday, hopefully if by Friday, I still have some problems starting to get nervous, but it usually doesn't happen. And then we start the process. I try to keep that schedule but of course, there are some exceptions like if something is badly broken on a Monday, I'm going to fix it. No problem. But for any new feature, it's usually on Wednesday. 
+
+22:48 | Fozail
+Also the day we update is very critical. In general, we don't update on weekends… right? 
+
+22:54 | Aries
+Right. In terms of operational readiness, do you have a checklist to ensure that a new workload or a major update is ready to go live? 
+
+23:09 | Fozail
+Again, I'll speak from the POS side, there is a release checklist that. 
+
+23:15 | Aries
+I believe. Oh, sorry. Okay. I misheard the release checklist being a thing, my apologies. 
+
+23:20 | Mathieu
+Sorry, I. 
+
+23:21 | Aries
+misheard the, I didn't know there was a release checklist. 
+
+23:24 | Fozail
+There is a checklist. But again, that's only testing our POS software. So there's a whole bunch of functionality and certain things that we check. We also have one UI automated. 
+
+23:32 | Mathieu
+Test that. 
+
+23:33 | Fozail
+Tests the system as well. Again in terms of testing on the backend systems, Matthew, you would know better. How much testing we do both when we're pushing an update and how we verify that the update was successful, Matthew, I'll let you take that one. 
+
+23:47 | Mathieu
+Yeah. I try really hard to try to grab someone and deploy the changes first on our staging server and validate… it's. Not always the case because people are busy and they really just want to test stuff when it's in production. So, I have to be reactive and do the release and wait for feedback. Sometimes lots of times. But if I get a chance to have someone review it, I'd take it, but it's not always that easy. 
+
+24:27 | Aries
+Do you measure? So, I understand you measure the health of the operations through you're? Working on doing it through datadog. But aside from technical uptime, do you also measure, excuse me… do you also measure how quickly your team is responding to either tickets or deployment failures? It's more of the human cost. Do you measure that at all? Okay. Well. 
+
+24:53 | Mathieu
+We do have a ticketing system, yeah. 
+
+24:56 | Fozail
+It could be theoretically measured, but we don't measure it. 
+
+24:59 | Mathieu
+Well, it could, maybe they do. We don't know, but it's part of the support. 
+
+25:03 | Aries
+That's okay. 
+
+25:04 | Mathieu
+Like on the dev side, we have our sprints and our tasks… we do have to enter timesheets for each task, but I don't know if we would have to ask Nidal if they plan to do something with it, but I don't know if they are doing something with it right now. 
+
+25:26 | Aries
+Do you guys ever have full on service outages? 
+
+25:34 | Mathieu
+Last time it happened like the POS itself, it's designed to keep working, whatever happens like if it's offline that's kind of a bummer because some people work offline and then they realize like their online ordering is not working or they can't get reports, stuff like that on the cloud side and the hub side, I think we have one major Aws outage last year. I think we had that for a couple of hours where the C central was down for cloud just for a couple of hours, but we didn't have like those situations where it's like days not yet. 
+
+26:21 | Fozail
+We once had datadog, take one of our hubs down as well? I was able to respond to the C and I saw the email, but it could have been bad. Let's say if I didn't have the email? 
+
+26:34 | Mathieu
+Yeah. The worst we had was a couple of hours, I think. 
+
+26:40 | Aries
+Okay. So actually that's a good follow up. So, like when that incident happened and it impacted your customers, how did you communicate or keep them informed? Did you just email them? Did you call them text them? 
+
+26:52 | Fozail
+We generally don't update customers that there's been something that's happened. We just tell our internal customer support that something has happened, and then they're aware like if a customer calls in, if there's something that's going wrong, and we haven't told them, then they're going to escalate to like, hey, customer saying this is broken. Otherwise, if they already know, then they're like, yeah, it's being fixed. 
+
+27:14 | Mathieu
+Okay. 
+
+27:20 | Mathieu
+How? 
+
+27:20 | Aries
+Do you, I know you guys are doing it right now? How do you capture feedback from the operations teams to identify which procedures are slow, manual, prone to error that need automating or even your developers as well? I'm assuming the sprints is one opportunity, but maybe so, so, the developers actually, I don't I already know, I have enough to answer this like maybe on the customer support side of operations, cause I know they're kind of like downstream kind of like your customers in some ways, right? So, how do you capture feedback from them on what's working well versus what isn't? 
+
+27:51 | Fozail
+It's really like Nadal is our point contact. So a lot of people sort of reach out to her to be like, hey, this is working. This is not working. They just, it's very informal that they do talk to her. Obviously, there are tickets that are raised and assigned to us or bugs and stuff like that. That's also how we know, so they can raise tickets to us or they can speak directly to Nadal to let her know this, is that or give us feedback and to Fred, both Fred and Nadal mostly and Matthew, I don't know how many people come speak to you directly, but you would know better, 
+
+28:23 | Mathieu
+Less and less. I think everyone got the message that Nadal is basically the point of entry to talk to us, but I'm always open. I mean, if it's a simple question or, you know, a bug or something that doesn't work, I'm always happy to help, but we need to follow the process because if it's just like this is broken, fix it. You know, it does need to know basically. 
+
+28:53 | Aries
+Nice. Okay. Okay. I think on the reliability, sorry, on the operational excellence side, we're good to go. Let's see here… Chris, did you need to drop out? I know it's almost one. 
+
+29:13 | Fozail
+Yeah. 
+
+29:14 | Chris
+No, thank you very much. I do have another customer call I need to hop on to him. So it was great connecting with you guys again. And hopefully next time it will be, the smarter Chris on this call instead of me… take care guys. 
+
+29:30 | Aries
+Oh, God. That's fine. Okay. So let's switch to reliability. So, right now… how do you, how do you currently adjust your traffic to handle sudden spikes and user traffic without manual intervention? I'm assuming you are using auto scaling, no. 
+
+29:52 | Fozail
+We just over provision the shit out of our stuff… like at peak times, our infrastructure I think is pretty right sized at non peak times over provision. Okay? 
+
+30:06 | Mathieu
+Yeah. Well, the good news is the load is pretty constant, on the hub, on the cloud. Yeah, I did see us increase of usage around four PM and the restaurants start opening up, but we don't have like 10 X increase or like a one point five, two X. So it's not something like, you know, it's like a black Friday and everyone wants to shop at the same time. It's like 4,000 restaurants. So they all have their own schedules. Some are like breakfast restaurants, some are over open for lunch, some are bars that open very late. So, the load is pretty distributed during the day. 
+
+31:00 | Tommy
+I'll make sure to mention that to Anthony as well when he's doing cost optimization to see, you know, if that you mentioned over provisioned and that's one of the things that he kind of looks for. He's our cost optimization Guy. And so I'll let him know. I'll make a note of that to, when we talk about y'all behind your back next, you know, we'll make sure we get that point across. 
+
+31:23 | Fozail
+Yeah. I mean, another thing I noticed is, and Matthew, maybe you can concur or let me know if you think differently. But sometimes our metrics seem to almost indicate that we are over Amazon metrics almost always exclusively say we're over provisioned. They have a lot of captures those metrics more granularly so it can see certain sudden spikes. So, it shows like that. We're using it better. But I almost have a suspicion that I think in the past, we have tried to downgrade our machine and we've always had issues like service lapses. So like the machines seem over provision and maybe just a lack of us understanding, what stuff is failing in our machine and we're not configuring it properly, but generally like we have them quite large just because that's when we realized service is most stable. Matthew. I don't know what you're describing it Matthew? 
+
+32:16 | Mathieu
+Yeah. The other issue, well, it's a nice problem to have is that, our client pool keeps increasing. So something that wasn't problematic a year ago becomes problematic now. And then we discover like, well, this instance where we have a hard cap on the number of video connection. It was a 4,000 or maybe it, was it 4,000 or 2000? We broke it and it was a kind of an investigation to figure out that because, yeah, we've got over 4,000 POS connecting to our VPN network. So, yeah, it's a nice problem to have, but that is basically what happened for pretty much every part of our infrastructure. We had something that worked well for a couple of years, but with the increase of clients, we had to learn that, okay. Yeah, this part of the infrastructure needs to be upgraded. 
+
+33:22 | Fozail
+Yeah. So I would say like there's a possibility that we don't understand if we're sizing correctly, or we're over provisioning just to avoid certain problems. Maybe we can solve with another solution. But I would say that occasionally like, yeah, we over provision because that's when we realize the service is stable, right? 
+
+33:38 | Tommy
+Right. And that's very common. That's a very common strategy. We throw horsepower at it. We just want it to work. You know what I mean? Yeah. So yeah, I'll mention that to Anthony that's pretty common. So, one thing that comes to mind is depending on like how specific where that overage happens, it might be like an instance type thing. Maybe there's like if we're maxing out on memory or something, we should go to a more memory intensive one of the same size and maybe that'll give you that leeway, but that's something we can dive into a little bit more technically with Anthony. Very cool. Thank you for sharing that. 
+
+34:18 | Fozail
+All those things I've seen very rarely. Have I seen it's just because we have so many field devices that it is just always very tough to nail down the right instance to make sure we're properly utilizing it. And like, yeah, I mean. 
+
+34:37 | Tommy
+And you can drive yourself crazy trying to find the perk. You know what I mean? At some point it is what it is. You know what I mean? This is what we need to operate. So there is an end to that road. 
+
+34:49 | Mathieu
+The situation is really that any of our clients could ddos us if they wanted because there's so many things that they can do. And it did happen for some clients where there was some bugs in the code that would repeatedly do the same operation over and overload their servers. So that's something I'm trying to monitor on my end, but it's kind of hard to, you know, monitor a far 1,000 device that try to do stuff on your server. But yeah, it is what it is. 
+
+35:26 | Tommy
+Let me think more on that. That's an alarming sentiment that any client can ddos us. Yikes. You know what I mean? That's a big exclamation mark there. Let me think more on it. I'll chat with our team internally and see, you know, like we may have like a partner solution around security that might be able to help with that, you know, or at least give us a little bit more insight into like… remediation around that, but let me check in on that. Sorry. I'll throw it back over to you. Yeah. 
+
+35:56 | Mathieu
+But I did implement some range limiting, I think that helps. So, basically, you know, an API call that's supposed to happen every minute. If you do it, you know, more than five times in a minute. Well, I'm going to give you a 10 minute cooldown, something like that, just to be sure that if a bos goes rogue and starts doing infinite loops, it doesn't affect our server cool. 
+
+36:28 | Aries
+So, I understand that bos terminals can work offline, but have you designed the other components of the system to remain functional even if there's significant data loss or latency between them or potential network disconnection? And then it kind of comes back later? 
+
+36:42 | Fozail
+Matthew, that's purely you. 
+
+36:44 | Mathieu
+Yeah, everything is pretty much organically connected, especially components like the online ordering. It needs to connect to the cloud to hub and the bos. So, yeah, if any of those connections are lost, the whole system cannot function. So like cloud get more comments on. But yeah, the design is really that we have multiple source of troops for different things and we basically bundle them, then we get our answer. So it's really hard for the system to work without with anything offline. Okay? 
+
+37:33 | Aries
+Understood. So if the environment became completely unavailable, what are your specific objectives for? How quickly you need to be back online and how much data loss is acceptable? 
+
+37:46 | Fozail
+It's not defined how much data loss is acceptable. It has happened. 
+
+37:50 | Tommy
+Like I remember at one. 
+
+37:53 | Mathieu
+Point, Frank, most of the data is on the POS itself. Like all the customer transactions, the menu, the, whatever settings. The only thing we have online is really the client metadata, like the address and the subscription. And then we have, what do we have else? Yeah, basically, it's more about metadata than actual data. 
+
+38:22 | Fozail
+Yeah. I mean, we have backup services. We did occasionally discover things were not being backed up properly. We fixed that, you know, direct S, three upload. We talked about that last time. And so I don't know if we have any slas defined. To be honest, I don't think we have any slas defined if our backend was completely knocked out. Like, I don't want to think about that because like it would just be, it would just be completely unplanned. We'd be like, okay, how do we redeploy cloud? How do we redeploy hub? Remember, there's no automation on all the infrastructure. So just be like let's get into the let's get it up and online, that's it the, 
+
+39:03 | Mathieu
+good news and the bad news is that all of our data is in a single RDS cluster. So we have them all multiple database in that cluster. But the way it was done is that we have inter database joins in some of our queries. So it has to run in the same server. Basically, it's one server. It's not a cluster. Well, maybe, is this a cluster fozai? It? 
+
+39:31 | Fozail
+Is a cluster? It's a multi user? 
+
+39:34 | Mathieu
+Oh, okay. Okay. So, but from the developer point of view, it's just one domain name, one IP. So, yeah, everything connects to that and updates their own database and then go look at the other database. So, in one way, it's more efficient because we don't have to go to API calls. Yeah. And it's like it's centralized. So basically, if it goes down, we have to restore all the backups, but yeah, it gives us less flexibility and then, yeah, we have this big deadline… next year for the upgrade to one eight point four and we basically have to have everything upgraded at the same time to be able to work with eight point four. So, yeah, it's a I'd say it's really a monolithic database works well, but it's not very flexible. 
+
+40:32 | Aries
+Okay. If that, with that said, okay… let's switch gears a little bit just to network planning. So when you look at your network topology, have you accounted for future expansion and assured, there's no overlapping IP space between anything on Prem versus what you have in the cloud? 
+
+40:50 | Fozail
+We had a little of that when we were doing Colette, I don't know if you remember. 
+
+40:54 | Aries
+Oh, that's right. Yeah, you're right? That was. 
+
+40:57 | Fozail
+The first time we did that honestly between on Prem and Amazon zero planning. Okay, that's fine. Yeah. 
+
+41:05 | Aries
+Totally. Okay. There's no right or wrong answers here, but there is more homework to do after the, yeah. 
+
+41:12 | Fozail
+I know. 
+
+41:13 | Aries
+And it's okay. There's so many things. 
+
+41:15 | Fozail
+that I want to do and. 
+
+41:17 | Aries
+I think. 
+
+41:19 | Fozail
+In two years, I've like Fred asked me a couple of years, like as we do takes off and like, I think we'll need to hire more people on the backend side, but we'll see especially on the Amazon management side, but we'll see. Yeah. 
+
+41:34 | Aries
+No, I totally hear you. I mean, we're you know, we're here to help you guys out as well. We want to make sure we can accelerate as much of that. 
+
+41:44 | Fozail
+As possible, the problem right now is that there are certain IP ranges that are already overlapping. Oh, really? Okay. It's an easy way to fix it right now. So, yeah. 
+
+41:54 | Aries
+You're going to have to do a migration network migration, which is just going to involve a little bit of downtime, not too much, but we can talk about that another time. Oh, this is a good question. Do you guys keep track of Aws service quotas to ensure that there's not an unexpected scaling event that doesn't get blocked by default limit? Is that really something that you guys are exposed to though because you guys have been operationally? 
+
+42:18 | Fozail
+Eventually, that will eventually definitely be something that we'll be exposed to for V because our lambdas are going to spike once it becomes live, our lambdas are going to spike at random times. We're going to need the ability to scale them and whether we need reserve concurrency, X, y and Z that's 100 percent because it's fully serverless. Same thing for Aurora right now, it's serverless which is incredibly expensive. We plan on eventually going towards a model where I think with Aurora, you can shift to an instance model as well, right? So, yeah. 
+
+42:51 | Aries
+Yeah. 
+
+42:51 | Fozail
+So, there's that's going to come up? 
+
+42:56 | Aries
+You guys aren't using ipvsix anywhere, are you? 
+
+42:59 | Fozail
+I don't think so. No. Okay. It is enabled. I think on some of our vpcs but. 
+
+43:09 | Aries
+Okay. Let's after we're done the reliability, I'm going to propose a quick 510 minute break just to get coffees and refresh ourselves. So we're almost done. Let's see. Okay, let's talk about change management a little bit. I mean, I'm trying to answer this, but I kind of want to, this is a different scenario. So, if you had a sudden 10 X spike in users tomorrow, what automated mechanisms are in place to add resources exactly where they're needed and remove them when they're not. I'm assuming the answer to this is there's no automated resources? 
+
+43:40 | Fozail
+V1, no, V2. Yeah. V2 is all lambda, oh. 
+
+43:45 | Aries
+V2 is a fully automated. V1 is manual provisioning, gotcha. 
+
+43:51 | Fozail
+That's the reason we want lambda. Yeah. And we knew that eventually we could go to an ecs model where it's auto scaling because most lambdas, you could repackage them as containers. My understanding. So anyway, all the backend is written as functions that we could just scale. 
+
+44:06 | Aries
+Well, so on the lambda side, this is already built because it's already infrastructure is coded. Let's call it, yeah already defined. But V1, how much of that is defined using iac? Is there any automation in iac? The only random? 
+
+44:21 | Fozail
+Functionality that uses lambda is iac. All of our core servers are manually provisioned. 
+
+44:27 | Aries
+And on the V2, we're ensuring that infrastructure changes are predictable. There shouldn't be any configuration drift over time because of that. 
+
+44:35 | Fozail
+No manual changes allowed at all. 
+
+44:38 | Aries
+It's going to be interesting because unfortunately, because we're combining V1 and V2 into one war, you're going to get the V1 flags that are kind of resolved in V2. So we'll address that later, but I'm just calling it out right now. Okay. Failure management, let's talk about failure management. Actually, I can answer this for you guys. No, you guys do not inject, you guys are not doing any chaos engineering, right? You're not injecting failures into systems, no? 
+
+45:11 | Fozail
+We have clients for that. 
+
+45:13 | Aries
+Yeah, exactly. Yeah. I worked for a company once they were like, we don't do QA that's our customer's job. And I was like, man and I was doing customer success there. No. But every week we learn about a feature that nobody uses but some clients decide to use it and they. 
+
+45:30 | Fozail
+break something. So it's great to do QA for us. The configuration space for our software is ridiculously large. Yeah, the amount of settings that they have, I think it's like five menus… and each of them have intense like 50 factorial possible combinations of settings. So it's ridiculously large. I. 
+
+45:54 | Aries
+Remember when I was talking to Donna last week, she was asking me how she was ranking the different models and one specific scenario she's like I asked Colette backed by nova as well as, or gpt versus anthropic. I was like, how do you do a two for one discount on a product? And everyone was like all the other models like gpt kept saying use, I think it was like a coupon or something like that, but only Claude was able to say use combos, right? And that was like that was like a big like that's how I knew Claude was like way more intelligent than like technically the other way would have worked, but combos is the best way to actually do it. And I was like, see, these are like the kind of things you kind of get by, like being in the trenches, really understanding the product, right? And then you compare it to what the LLM is synthesizing. So, yeah. Okay. 100 percent here. You guys let's switch. Okay? You know what? Let's take our break. Now, we're done with reliability. So I'm going to, I'm, going to put, I'll put six and a half minutes on the counter. So, is that you guys want more time? 
+
+47:02 | Fozail
+That's fine with me. Yeah, six and a half is good like 55. 
+
+47:06 | Aries
+Yeah, we'll come back here at the top of the hour. Let me, I'll share my timer screen here. Okay. Let's all let's all, I'll meet you guys back here. Perfect. Take care. 
+
+54:01 | Aries
+I'm sorry, guys. I need another couple minutes. I'm so sorry, are you okay with that? It's okay? 
+
+54:06 | Fozail
+Take your time. Yeah. 
+
+54:07 | Aries
+Yeah, I apologize. I'll be right back. I was just making a piece of toast. I hear it right now. I'll be right back. 
+
+57:30 | Aries
+So, I'm happy to pick it up again. I just, I'm just going to keep my cam off for a second. I'll wait until Matthew's back as well. 
+
+57:40 | Fozail
+All right. 
+
+57:51 | Aries
+Hello? Okay. No, I found it. Never mind. Sorry. I cleaned up some tabs and I thought I deleted our questions, but they're still here. Okay. So we have completed the operational excellence and reliability pillars. Let's move on to performance efficiency. And so this is on using our performances efficiently and maintaining that efficiency as the technologies are evolving. And if I go back to… I just want to make sure these are the most up to date questions we have. Yeah. Okay. So let's talk about, let's… talk about architectural choices. Okay? So when you were deciding on your high level architecture, what was the primary driver for your current choice of cloud resources and patterns? Did performance data or benchmarks play a role in that decision? 
+
+58:50 | Fozail
+I think there was some performance benchmarking done when this was provisioned. This is before both me and Matthew joined the company. If I'm correct? But the biggest metric back then was cost. It had to be, incredibly low cost. Back then our company, I'm talking veeone had, razor, thin margins and so literally an extra 50 dollar resource. Why, you know what I mean? So, so we took you as much as possible on ec twos, not rely on any serverless services and provision everything ourselves open source projects, whatnot right? Like we use openvpn, we're not using any managed VPN where, you know, we did as much as we can in a cost manner, you know, V2, obviously, we have more resources now, and so there's a lot more flexibility in what we choose. So we're we realized with V1 really there's this, it's great when we're running a very lean architecture and we only paid for the bare minimum to be on the cloud. The only downside is that it takes a lot of developer expertise and a lot of debugging if you ever want to scale X, y and Z. So we shifted everything as much as we can to serverless or at least cloud native, right? Everything containers. So we can just lift and shift if we need to, technically, it's lambda, which is not container just yet. But again, I know lambda is easy to adapt container. So everything has been designed in a serverless manner now basically. 
+
+1:00:28 | Mathieu
+So V, 
+
+1:00:30 | Aries
+one, it was made to be lean and mean, but now it's a bit difficult to wrangle where. So V2, you've gone full serverless with a focus on lambda fully. 
+
+1:00:40 | Fozail
+Aws Kool Aid for V2 honestly? 
+
+1:00:44 | Aries
+I think the, okay, that answers that question when we go into like compute strategy. Because when you're compa, when you're comparing even for V, two instances versus containers or serverless. How did you determine which specific blend or technology decision supports your performance and cost requirements? Like? 
+
+1:01:03 | Fozail
+How did you, just, what was the? 
+
+1:01:05 | Aries
+Criteria that led to you saying, okay, lambda is the way to go versus saying serverless like on ecs for example? 
+
+1:01:13 | Fozail
+Because lambda required the least amount of configuration. So, we just want to get running up as soon as possible. And then, and that was some of the recommendations from Amazon's experts at that point as well. We didn't do a war with them, but we did have a, some type of architectural review with them. So, and then we said, hey, if we want to bring down our cost, eventually, we'll go to ecs, but in the moment, we didn't even want to like bother with like any type of provisioning of resources, we just wanted to scale as soon as seamless as possible. I. 
+
+1:01:47 | Aries
+Mean configuration and engineering is a cost as well. So, you know, if you're saying lambda is what, sorry, if you're saying lambda is what got you to where you need to be fastest. Makes sense? Yeah, go ahead. Yeah. 
+
+1:01:59 | Mathieu
+Something I noticed on the server side is that there was a lot of stuff that was migrated to S tree as a cost saving measure. So, yeah, that was a pattern that basically anything every time we had something that was all stayed on a server. And then we realized probably this tree would be cheaper. It was done especially for the online ordering part. From what I've heard, every client had their own server for online ordering. And this was condensed to one front end that's hosted on S tree to confront. And then one back end server that does a little hack to be able to support all those clients. So lots of saving in cost, lots of headaches in operations. 
+
+1:02:58 | Mathieu
+I see. I. 
+
+1:03:00 | Aries
+See actually that's a good that's a good segue. So, in terms of, how are you deciding how to manage and match your storage and database choices to what the application actually needs in order to access it? And then, and even in the context of like relational or non relational data on the database side, do you look at no SQL versus SQL or do you just kind of default to a specific choice? Doesn't regardless of the requirement? 
+
+1:03:26 | Mathieu
+Right now? 
+
+1:03:28 | Fozail
+Which database to choose? Is that basically, I know. 
+
+1:03:31 | Aries
+It's I kind of combined two questions into one. The, the first let's do the first, let's do it separately. So, my. 
+
+1:03:37 | Mathieu
+SQL is kind of the default especially since that's what's running on the OS. So for compatibility issues, yeah, simpler for that, we do have one postgres for the online degree. But the reason was that it was done as a school project. So those students decided to go with the hyped stuff. And I did use dynamodb when I started with lambda because it was the easiest stuff to do. In retrospect. I'm not sure because kind of a different paradigm there's some stuff I thought was easy to do and it's not that easy to do in dynamodb, but I think it's also used for V too. Dynamodb. 
+
+1:04:27 | Fozail
+Dynamodb. No, we were going to. 
+
+1:04:31 | Mathieu
+Then do what's. 
+
+1:04:33 | Fozail
+the name Mongo? Mongodb? 
+
+1:04:36 | Mathieu
+We went. 
+
+1:04:37 | Fozail
+To Mongo for our non signal data and we went with. 
+
+1:04:41 | Mathieu
+mysql. 
+
+1:04:42 | Fozail
+As well for our structured data… we'll use both for me too. I. 
+
+1:04:50 | Aries
+Understand. Yeah… based on all the other conversations, I think I have enough here to move forward into cost optimization because I feel like I don't want to circle the drain and repeat questions here. A lot of these are, the performance efficiency is really just ensuring that you guys, it's trying to evaluate how much emphasis and strategic planning you put on whether things are right? Sized, what strategy informs the choice of… data store. And if this is really an area of competitive advantage for you guys. Because even from my perspective, you've already identified a lot of the things in V1 and you fixed them for V2. I don't want to pollute the well necessarily with this exercise because I do want to pull out actual insights and not stuff that's like this is V1. So, who cares? This is not a big issue. But the thing that has me a little bit concerned is the length of time that it's going to take for V1 to get sunsetted. I think last time we spoke, it was over a year for sure, right? 100 percent. 
+
+1:05:55 | Fozail
+Yeah, that's impossible. Yeah. 
+
+1:05:58 | Aries
+Exactly. It's. 
+
+1:06:00 | Fozail
+three years. 
+
+1:06:00 | Aries
+Honestly? 
+
+1:06:01 | Fozail
+Okay. 
+
+1:06:01 | Aries
+So minimum of three years. So I'm also trying to be mindful three years is also a very long time in Aws land. So there is an aspect of as things evolve, even the instances you have right now, I will eat my hat if Aws does not release, even with what you have running like oranges to oranges type comparison, you will have an opportunity to right size and improve and get more bang for buck for what you're spending right now. That's just how Aws works. It's like they're always releasing services which are cheaper and better. But they also extend that to like, hey, if you're on this old instance type or using this old storage class, we want to get you off that onto this new one but it's the same. It's just infrastructure. Do you kind of see what I'm trying to say here? As long as that resonates with you guys, and you accept that the findings from the war might seem a little bit out of place, some of them we can ignore. And so what we'll probably do just thinking out loud is once we're done and I present the war to you, we'll do a review and we'll say this is not applicable. This is V1 V1 V1. Not applicable model and I'll go back and I'll mark those questions or options as not applicable. So it doesn't pollute the actual high resolution impacting sort of issues at it, high resolution issues when it comes up HRIS, because, yeah, I want it to resonate with you guys. It's like, yeah, this is something that we will do versus like it's okay. 
+
+1:07:34 | Mathieu
+We're going to three years. 
+
+1:07:35 | Aries
+Later, we can kick the can on this. 
+
+1:07:40 | Aries
+Okay. Like Tommy said, cost off. I'm not going to spend too much time on. I'll probably just have a quick sync with Anthony and we'll talk about the conversations you guys have had up until this point. You actually already answered some of the questions. One of the questions here was on dynamic supply, like when are people touching the system? And you said, well, you know, like it's restaurants, and then, you know, when are people eating food? Like having their meals? Those are periods of high traffic. Is there any specific, actually? Is there any specific times when resources could be stopped or scaled back automatically? 
+
+1:08:19 | Mathieu
+The window is pretty small because like I said, we have bars that closes at three a M, and we have breakfast restaurants that start at six a. M. So we think that's disruptive. We basically have a window of three hours. So that's when we do our backups and all the. 
+
+1:08:39 | Aries
+task. 
+
+1:08:41 | Mathieu
+intensive process. Yeah. 
+
+1:08:44 | Fozail
+Yeah. Add in the fact that we are trying to sell more and more across Canada and the U. S. With the time zone. It's almost like there's when bars are closing in the U. S, we might have restaurants opening here on the east coast. So, yeah. 
+
+1:09:00 | Aries
+Ah, so you're saying at two a M in San Francisco, it could be like five a. M here. Yeah, breakfast restaurants are starting up in New York, for example. Yeah, interesting. Yeah, I never thought about that. That is interesting. So, you have like these, yeah, yeah. 
+
+1:09:15 | Mathieu
+Yeah, canonically, it's been like four a. M or you decide like you're going to run all the stuff that every processing so that's a disruptive appliance. But that window is really short because there are a lot of stuff to do. We have to do the backups. We need to do the updates. Oh, yeah. The updating process is another thing that's kind of a, so every time there's a new release, we have to get bpos to fetch it and then install it and then reboot and we try to debate that as much as possible. So, yeah, it's where I don't have a lot of time, my time, for doing stuff like that. Yeah. 
+
+1:09:55 | Aries
+Right. It's just the. 
+
+1:09:57 | Fozail
+Variety of restaurants we have, like there's no one type of restaurant we sell to because of that or just such a random assortment, of, I think based on payments, Matthew, we can have a good idea of our spikes actually because payments gives us a good idea. We have custom metrics on datatron where we track payments. We get a good idea, but most of the spikes are during weekends… because there's so many more restaurants. 
+
+1:10:25 | Mathieu
+But at the same time, it's on the activity of the POS itself yeah. 
+
+1:10:30 | Aries
+But every. 
+
+1:10:31 | Mathieu
+Tool needs to be online to help them. So basically the live backups need to work, the cloud needs to be operational so that the clients can edit their menu outside and view the report. So they decide the restaurant business doesn't have a fixed schedule. The restaurant owner can decide to look at its reports at two a. M at the end of the day. So actually, 
+
+1:11:03 | Aries
+with that said, if we were to look at the financial awareness of the Aws costs, I know that inside they're tagged at a high level, but is there any sort of showback mechanism? Do you currently attribute Aws costs to specific departments or product owners? So they're aware of what the cost is? Oh, okay. So there's nothing, is. 
+
+1:11:26 | Fozail
+that something that you would want to do or want to be able to. 
+
+1:11:29 | Aries
+Do absolutely. I. 
+
+1:11:30 | Fozail
+absolutely want to eventually be able to, for me one, it's good to know our cost. Obviously, we want that. We also need to know how much each of our individual backend services are costing us. We already have some of that in place, but, you know, to make it complete vtoo big thing again, I mean everything is tagged. So it's better. But also in vtoo, we don't necessarily well. I guess, yeah, we can tag it in a way where each lambda function can be broken down. So we can know these lambda functions sort of offers part of our API. So we'd like to know how much each part of our API is costing us. Let's just say, right, like each super resource, right? We have like our main URL, and then generally, we have one lambda per root resource. So this way it'd be easier to track how much each of those are costing. And then we have some like we're excited to collect. Now, we also have some, we have an account for business intelligence where they develop their own bi stuff, but that is in its own account. So it's actually easy. And I already warned them, hey, what you want to guys do is going to cost us 500 dollars. And the bi team was like, okay, but like they just said, okay, and that's it, it's still like built through us. No one really asks but that's it because it's very informal even the way the billing works in the company. So it's not like they have a budget and then they allocate the cost centrally. We're not using sap to answer your question. 
+
+1:12:54 | Mathieu
+Very cool. 
+
+1:12:57 | Aries
+Okay. Let's switch gears to our final pillar, which is sustainability. 
+
+1:13:04 | Fozail
+So sustainability… let's see here where's. 
+
+1:13:12 | Aries
+my sustainability question, where did it go? 
+
+1:13:25 | Aries
+Sorry, apologies. 
+
+1:13:35 | Fozail
+Okay. So. 
+
+1:13:41 | Aries
+I'm trying to infer how much of this I can get out of the conversations we've had so far. I don't see these are funny questions to ask. This is the newest pillar. They added it like a couple of years ago as a part of like the dei stuff. And then like trump came in and now it's like it's all dropped. No one even talks about sustainability anymore. But, okay. So, but the real focus here is on reducing energy consumption and there is some overlap with the finops and the efficiency stuff. The only questions I think I have. So I have two, I'll ask two and I have a feeling I know what the answer is, but it's okay. It's I think worth the discussion because by the way, all of the… is there any sort of like carbon pricing or any sort of commitment towards the environmental sustainability from your company? So therefore, I wouldn't expect this to resonate strongly with you guys. I know for other shops who do have commitments to it, they want to, we can track this. Now, you can actually look at what your Aws footprint costs, carbon wise. You could also look at Aws itself is moving towards carbon neutrality and in fact being what's the term carbon negative where they're actually like part of the costs are into carbon credits. So Aws by existing is actually good. I know GCP and azure are also doing the same thing. So this is all kind of following that whole, yeah. 
+
+1:15:02 | Fozail
+Right now, we're just from my own opinion, this is very unfiltered. I just think we're too small. We're not really right now, like concerned with that like our clients, they just want their restaurants to. 
+
+1:15:15 | Aries
+Work. And you know what? Yeah, I was going to say I could. And Matthew, I'll come to you, I was going to say I can mark this whole pillar as does not apply that's perfectly. Okay. Like if you did a war with us anytime before, we wouldn't even ask you questions from this pillar because it's but they added it to the main one, the beefy one which is like 80 90 percent of all wars because of their commitment at the time to, you know, what was a very big like corporate wide thing now? I think it's again given the size as well. And that's why I said earlier, I was like, I have a feeling I know what the answers are going to be, but yeah, go ahead, Matthew… just. 
+
+1:15:49 | Mathieu
+One observation. We don't even have a recycle bin at the office. So just to show you the commitment we have. 
+
+1:15:57 | Fozail
+I think. 
+
+1:15:58 | Mathieu
+for the next few years, it's going to be the compliance to the language law that's going to be the priority. So, yeah, environment's going to be second. 
+
+1:16:08 | Fozail
+That's funny. Well. 
+
+1:16:11 | Mathieu
+It's true. Have you seen one? No, I. 
+
+1:16:13 | Fozail
+haven't it's a funny thing that you mentioned. 
+
+1:16:18 | Aries
+I'm going to put this in here. Client does not recycle client also does not believe in recycling. 
+
+1:16:29 | Fozail
+Anyways. 
+
+1:16:31 | Aries
+OK. That's good. Honestly, that's a wrap for mine. I have everything I need to complete the war. That… was fun. That was a funny way to end it. I appreciate the humor. Matthew… if it makes you guys feel better, I'm also impartial, I live in a condo. So in Canada, we have the organic recycling at the condo. We don't have an organic recycling program. So, when I met my now wife, she's like how do we compost? We need to compost? I'm like we don't compost here. Everything goes in the garbage. And I'm like the only reason I even recycle, I only really recycle cardboard because it doesn't fit in the garbage. And so, I'm like this is a pragmatic utilitarian household. It's whatever allows us to spend the least amount of time with waste disposal that's our policy here. 
+
+1:17:23 | Fozail
+Even for recycling, it kind of bothers me because people recycle they'll just put anything in recycling. They'll recycle it. I'm like that's not the way recycling works. There's. Very specific objects that can get recycled. So I only recycle the things that are obviously recyclable. Everything else is in the garbage. 
+
+1:17:40 | Tommy
+If it's not aluminum, or glass, it's not going in the recycling. 
+
+1:17:44 | Fozail
+It's not. 
+
+1:17:45 | Aries
+You're right? 
+
+1:17:46 | Fozail
+And most plastics even don't get recycled. No, you can't yeah. 
+
+1:17:53 | Aries
+No, you guys are completely right. So yeah, anyways, I was saying this to my wife. We went for a walk. She's saying she wants to switch. We use these flossers, the plastic ones. She was thinking of switching to a wooden one for her environmental impact. And I'm like, are you kidding me? You and I go through like maybe like a couple 100 of these things a year and we're going to switch to wood meanwhile like Miley Cyrus is going to hop on her private jet and fly to Europe and that's like our whole lifetime of using plastic flossers just got wiped without one move. Yeah. So I. 
+
+1:18:28 | Fozail
+think this is funny. I'm not saying creating a lot of garbage is great, but it's a lot better to just enforce people to store their garbage responsibly. Yeah. And I think in the back of the day, we would just take our garbage and just toss it right? But like, no, like if you compact it and you put in a proper liner and you make a good landfill, like, okay, you know, it's not great, but it's better than, you know, when we used to just toss that shit in the water and be like not our problem anymore… it. 
+
+1:18:57 | Tommy
+Often is like set expectations with, like we were saying before, what is recycling? Like what should it be? And then like if you want to recycle more, that's cool, but you should be buying more glass and more aluminum and stuff like that. So. 
+
+1:19:10 | Fozail
+Yeah, I think the best solution and I know this sounds crazy. It's like it's not like, I'm not saying go communist but mandate recyclable containers that you have to go return recovery rate on aluminum cans which have deposits or glass is really high because it adds up like, you know, five cents, 10 cents thing. So fucking recycling any, anything like imagine ice cream, like if we just had a standardized container. Yeah, once you're done, you bring it back and you get your money back like fucking. 
+
+1:19:37 | Aries
+Recycling. Well, so, I think I am. 
+
+1:19:39 | Tommy
+Too. Yeah. 
+
+1:19:40 | Aries
+In Quebec, you guys do pay for pop cans, you pay for, in ontario, we don't I don't think anywhere else in Canada, we know. So Quebec's already a little bit ahead recovery. 
+
+1:19:49 | Fozail
+Rate is something like 90 percent for aluminum caps and some. 
+
+1:19:53 | Mathieu
+People from ontario are coming in to cash out their containers. Yeah. 
+
+1:20:00 | Aries
+That's your, if you live on the border, yeah, absolutely. It's. 
+
+1:20:02 | Fozail
+they're trying to crack down at the end of the day like almost people are abusing it. And the problem is that it's not free money like you pay it when you buy it. So, all of a sudden people start like taking more money out of the program than it's generating. They're going to be like what's going on over here? We never collected this much. How can we return this much? 
+
+1:20:20 | Aries
+Well, someone paid it like, you know, it should be, it should be abused. It's like what's the alternative? We just dig it in and put in a hole in the ground. Yeah. 
+
+1:20:26 | Tommy
+Yeah, yeah. 
+
+1:20:28 | Fozail
+I mean, because then there'd be no way to game it. If everyone pays the tax, then whoever wants to recover the cannon is fine. So, yeah. 
+
+1:20:37 | Aries
+In Europe, they have the bottle caps that are attached to the bottle. I thought that was a pretty innovative solution. Also. I think this is what we just did in the last few minutes was the complete opposite of what I think Aws had in mind of what the initial intention was of introducing a sustainability pillar. It just all aired our collective grievances about how much we hate this sustainability stuff and how we refuse to recycle. 
+
+1:21:03 | Tommy
+That's great. 
+
+1:21:08 | Fozail
+Sounds good. So, when can we, like, how does this work? What are the next steps I would? 
+
+1:21:13 | Aries
+Like probably two to three business days. So probably end of the week, Friday, I'll have the war packaged and submitted. We're going to do two things. I'm going to not submit it yet. I'm going to package it. And then I'm going to have like a readout doc because the war is going to be like over 100 pages. I'm going to have a readout doc for us to highlight. And then I just want to do a quick sync to see like what, and I'll have these pre flags so we can be efficient with our time, what is applicable versus what's not applicable because I have a feeling some of the V1 things are going to come up and you're going to be like, well, no, because for V2, this is a solved problem and we'll note that and then I'll have a version locked and loaded and then Tommy can submit on your behalf and we will then at that point, we're done, we will have a list of resolutions and we can work through that at whatever pace we seem is appropriate for you guys. And like, you know, in terms of like all those things you were mentioning fazail earlier, I was like, I'd love that. I'd love that. It's like we'll have like at least a written record of it that you can point at anytime you're like, hey, you know, here's something we want to work on potentially as a part of it. 
+
+1:22:19 | Tommy
+I basically use that as like a checklist for y'all for the year of where, you know, where is this priority? What are we going to be doing just to kind of help y'all, aries, you said you would be able to have this done by the end of the week by? 
+
+1:22:34 | Aries
+Friday? 
+
+1:22:35 | Tommy
+Yeah, that's great. So, I want to review this with everybody. However, I noticed that you are out of office next week, no? 
+
+1:22:45 | Aries
+I'm not, I'm in the office next week. Are you really? Oh, Monday, Tuesday, Wednesday, we're talking a rumor. 
+
+1:22:51 | Tommy
+About you? 
+
+1:22:52 | Aries
+No, no, no, I'm in the office. I think next week, Monday, Tuesday, Wednesday, I'll be downtown because Aws is maybe that's what I'm thinking we're doing some sko stuff with the Aws, but I should be available for like calls like a half hour, one hour call. I'm happy to take that as long as it's like before three PM in the afternoon. I think all the kickoff stuff is like three PM onwards, right? 
+
+1:23:17 | Tommy
+So, next week, we have two times scheduled. One on Wednesday and one on Thursday, we can take one of those times and just kind of review this and use that or if y'all want to move a little bit faster than that, we can try and work something out like you said, the first couple of days are a little stretched… but I'm just throwing that out there like we have two meetings next week to go over this. Unless you guys want to move a little bit quicker with getting those results and talking about it after aries is able to put it together. 
+
+1:23:47 | Aries
+I'm okay. With Wednesday, it's up to you guys wait this Wednesday or, next Wednesday? 
+
+1:23:54 | Fozail
+Next Wednesday? 
+
+1:23:56 | Tommy
+We have a time at 12 central. Yeah, we're already there. You know what I mean? So we're pretty good. 
+
+1:24:04 | Fozail
+That works for me. Yeah. Awesome. 
+
+1:24:07 | Tommy
+I'll just update that title. So this. 
+
+1:24:09 | Aries
+week, so, and so if by, so maybe next Wednesday I can grab Chris for that call potentially, I'll tell I'll keep that. I'll keep that as optional. I'll put it as optional for that then. 
+
+1:24:23 | Fozail
+We'll have some updates for Colette as well at that point, right? I guess. 
+
+1:24:28 | Aries
+Yeah. Well, that's what I'm saying like by then I'll have a lot more confidence. We'll have everything if it's available sooner, I'll just share it with you guys and we can always hop on the phone ad hoc if we need to. That sounds good to me too. Wednesday is a good time slot that gives us that gives us just over a week and a half to, before we see each other again. Okay. Awesome. Well, I'm happy to thank you guys for joining. Anything else. Sorry, Tommy, anything else from your side for a nope? 
+
+1:24:55 | Tommy
+Nope, just about to sign off. Give everybody back to their day. Thank you so much. I think this is really good and we'll kind of use this as like a blueprint moving forward. 
+
+1:25:02 | Fozail
+Perfect. Thank you so much. Everyone. I really appreciate it. Take. 
+
+1:25:05 | Aries
+Care. I forgot the… name of the other one. 

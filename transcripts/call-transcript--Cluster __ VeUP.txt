@@ -1,0 +1,1407 @@
+Cluster <> VeUP
+
+Tommy Miserendino with Cluster Systems
+Recorded on Jan 8, 2026 via Google Meet, 1h 36m
+
+
+
+Participants
+
+VeUP
+Tommy Miserendino, CSM
+Aries Youssefian, Solutions Architect
+Anthony Marconi, FinOps
+
+Other
+Fozail Ahmad, DevOps Specialist
+Mathieu Bezkorowajny
+
+
+
+Transcript
+
+0:00 | Fozail
+a bit more busy around four P. M, I guess, yes… errors. 
+
+0:08 | Tommy
+Good morning, guys. How are you? 
+
+0:10 | Fozail
+Good morning. Going fine and you? 
+
+0:14 | Tommy
+Doing great. Okay, aries is running about five minutes late. Okay? So he'll be here soon. I'm glad I extended the time though because I think that'll be good, but we're going to go over the security stuff today and then we're going to wrap up with diving into that ecs efs issue. Anthony will be joining us. He's also back to back today. So, you know, classic Thursday. I'm not sure if that's the busy day for you all too, but that seems how it is for me at least. 
+
+0:48 | Fozail
+Yeah, we were just talking about that seems like the office was busier today and I'm sounding happy it's probably because it's Thursday. Yeah. 
+
+0:56 | Tommy
+First week back, it's a Thursday, you know, everything just kind of comes to a pass. Yeah. Let me see. Let me pull up. Y'all, I got you here. 
+
+1:14 | Tommy
+I was talking to Anthony this morning, no updates from the vegas side, just to kind of keep you abreast of where that is. But we are staying on top of that. I'm going to give him probably another day before I start bugging him. And hey, we need to do this now, but in the meantime, you know, we, I think Anthony still has access to like cost and usage report and what is it cost explorer? Is the native Aws one? So we can at least, you know, go through and look for more efficiencies there. One thing that kind of dovetails into like our priority for like cost optimization. One thing, you know, in my experience, that kind of goes hand in hand with that is a good tagging strategy. Are you all using tags today? Or is that something that like, you know, we'd like to go into it? Makes it way easier to kind of organize costs by, well, I mean, really however you want to do it, some companies I've worked with, they do it by like team, they do it by like individual developer, they can do it by project and it's just a matter of putting in like service control policies that like if we spin up an instance or some sort of resource that it has like a requirement of at least one tag, you know? So things like that would be able to slice and dice. Have you all thought about like a tagging strategy or is that something that I? 
+
+2:42 | Fozail
+Think we might have missed it. We might not have been there, but we have a tagging strategy we use. Okay, we have reserved tags. They're already. I think we already gave Anthony, but they're already. How do you say even an off cost explorer? Those are like cost allocation tags. 
+
+3:02 | Tommy
+So they've. 
+
+3:04 | Fozail
+been running it for quite some time. 
+
+3:05 | Tommy
+That's awesome. Great. Yeah, it was just, I was thinking about that we have. 
+
+3:09 | Fozail
+All new resources. We occasionally do miss older resources, but that's also why we really wanted the Vega cloud where they can show us the resources that are costing us. And then we can also track down. I find that Google's tools are not very good at helping us identify untagged resources. That's one thing. I mean, we actually have developed a tool, but we have kept that on hold because we were expecting, you know, your tool would just seem like a very professional tool. We don't want to maintain another product. So we were hoping for that to come in and we can, 
+
+3:43 | Tommy
+you know, go… based on that. That makes sense. Yeah, I was thinking about you all yesterday after our call and just like trying to get, you know, I was talking to ares about just informing him what's been going on and it occurred to me that, hey, maybe they could benefit from a cloud or a tagging strategy if they haven't implemented one already. So, yeah, thanks for that. I'll check that off my mental list for you all. I mean, we. 
+
+4:09 | Fozail
+can obviously improve it. We can review it, but it's there's not much to a tagging strategy. You can just air a set of tags, use them and that's about it. 
+
+4:16 | Tommy
+Right. And that's basically it a lot of customers. It seems like a daunting task like when you don't have one, but if you have one, it's like, yeah, no, it's pretty simple, you know, it's cut and dry stuff. Yeah. So, very cool. Hey, ares. 
+
+4:32 | Aries
+Good morning, everybody. How are we? 
+
+4:35 | Fozail
+How are you? Ares? Good, good. 
+
+4:36 | Aries
+Hey, Matthew. Hey, Fazal. Hey, Tony. 
+
+4:38 | Fozail
+How were your holidays? Oh, 
+
+4:40 | Aries
+it was, I ate a lot of chocolate that's what I like to. 
+
+4:43 | Tommy
+Talk about that's. Good. 
+
+4:44 | Aries
+Just stayed at home. Saw the family. How was your holidays? 
+
+4:48 | Fozail
+Very good. Actually, it was very good. Happy to hear that I had one week off, spent a lot of time with family and that's really what I was hoping and sort of, you know, wanting. So, yeah, yeah. 
+
+5:01 | Aries
+Did you guys get a hangover holiday or holiday hangover? Like after a week, you're like this is weird. I want to go back to work or is that just me? 
+
+5:08 | Fozail
+A little bit where I would get my slack but I was sort of happy to have some time to work on my personal projects. Yeah, there you go. Okay. 
+
+5:18 | Aries
+Awesome. So we can get right into it. So, Tommy, before I go ahead, is there anything you want to propone no. 
+
+5:26 | Tommy
+We've talked about all the stuff that I wanted to talk about yesterday. I really wanted to dedicate this time specifically to the security and then uncovering that efs ecs issue. Okay? 
+
+5:36 | Aries
+Awesome. So the first part of this discussion, I believe we're going to focus on conducting a more so on the well architected framework review. We'll just focus on the security piece and we'll do that first. And then we'll move to architectural stuff across efs ess on the Colette solution. And then is there anything else scheduled for this call? Tommy? Was Anthony going to come in at the end and then do the finops stuff or did you guys already sort that we? 
+
+6:04 | Tommy
+Sorted that yesterday, but we were going to use Anthony or we were going to have Anthony's opinion on just to kind of give context on the efs ess or ecs efs issue. Okay? 
+
+6:17 | Aries
+Awesome. Hey, Anthony. Nice to see you. All right. Okay. So let's get into it now. We can, probably, and we have an hour and a half together that's great. Okay. So… so typically, with, let me ask, so Matthew, have either of you done a well architected framework review before? 
+
+6:38 | Fozail
+I'm sorry, a, what a. 
+
+6:39 | Aries
+Well, architected framework review a war? No? 
+
+6:42 | Fozail
+We have not, it's a. 
+
+6:44 | Aries
+Very hostile term war which just stands for well architected review. Basically the process of doing it. Now, there's it's an interesting process. What it does. Is it first of all, Chris, before when we first signed the project, I think that was promised as a way to get you guys some credits. So when we do the war, a war is kind of like a focused discovery session with a focus on some pillars. And I'll I'd like to actually show the perfect, thank you Anthony. Yeah. So Amazon and I'm just going to pop into my, I like to show off the well architected tool to give you guys an idea because the war is a great, it's available to you guys as well. And there's quite a few different frameworks you can pick from. So I'm going to do the war. I'm going to run this one and usually it's the responsibility of the partner to run them. But customers, I like to always let customers know just so they can poke around it's available within the, your dashboard. So you go to your dashboard, you go to your well architected tool and we will define a workload. I'll just call this. I'll just call this cluster for now. Cluster POS, we'll change this later description. Cluster POS, is? 
+
+8:05 | Fozail
+This within our account? 
+
+8:06 | Aries
+No. So I'm going to, I don't need access to your account at all to do this. I can file the war from my account. What I would like from you guys are the account ids that you, are we're going to be focusing on as we answer questions? I think. 
+
+8:19 | Fozail
+It would be production. 
+
+8:22 | Aries
+Cluster production, I'll put myself here. 
+
+8:30 | Fozail
+I can give you the account id. I'll just pull it up in a minute. 
+
+8:32 | Aries
+Okay, perfect. And everything's in CA… there are. 
+
+8:37 | Fozail
+some resources in us, east one. 
+
+8:41 | Aries
+Okay. But not a lot awesome. Yeah. Do you have workloads running anywhere else on Prem or otherwise? 
+
+8:51 | Fozail
+Nothing production running on Prem. Cool. 
+
+8:55 | Aries
+Okay, perfect. Thank you. Is this the only account id? 
+
+8:58 | Fozail
+Yeah, that's really the one we want to. Okay? 
+
+9:01 | Aries
+Awesome. We'll keep this one. We'll skip everything else here… next. Okay? So this is what I really wanted to show you guys. I'll show you guys the whole thing. And then I'll stop sharing my screen because I have my own sort of format to do this where it's a lot less let's call it boring because this is really like a, it can appear as a checkbox activity. And I think some less let's call it salacious companies might do that. They might like operationalize this just to maximize credits. Our goal is not to do that. We're going to do this once to get you the five K worth of credits for your side on Aws for us though it just gives us an opportunity. When I say us, I mean, like you and I, we get an opportunity to kind of get some insights into the security posture, so we have places we could focus on and improve upon in the future. 
+
+9:54 | Tommy
+There's the, 
+
+9:55 | Aries
+default lens. It's the well architected framework. When you look at that link that… Anthony shared and it goes through the six well architected pillars. It's referring to this one, this is the official content and the official pillars. This is checked by default. There's a bunch of optional lenses. I always like to encourage customers to take a look through these. If any of these pique your interest. It gives a Aws view on how you could do a review on your account or your resources against the pillar or the theme. If there's sap. If there's data analytics, there's quite a few generative AI. This is a lens. I'm definitely interested in going through with you guys in the future. Just thought I'd share that we're just going to be doing the well architected framework in here. We're going to ignore all the others except for security as well because this is very slim, usually to go through all the pillars. It would probably be like two or three conversations like this over an hour because it's hard to get all that insight within just one hour. Any questions so far? Does this all resonate with you guys? It does. Okay. Perfect. Awesome. If I go here and I start reviewing, let me show you what the outcome of this will look like. By the way, look, we have all of these pillars here. Then you have these questions, all these questions and the answers and explanations behind them are all in Aws has great documentation. It's like a 900 page PDF that goes through why these are questions and how to answer them, and so on. And so forth. These are the default sort of, oh, by the way, you could create custom lenses as well. I thought I'd mention that in there, if customers feel like, hey, there's not a lens for me. I want to evaluate my accounts critically. I can create a custom lens, these ones… operational excellence, reliability, perf and efficiency and cost, opt, and sustainability. We're just going to go into each answer I'm going to select does not apply to this workload. And I'll justify it as saying security focused. I'm not going to do that now, but I'm just going to give you the just showing you so you can see on the security side, we're going to be going through these three questions. Like I said, I don't like to drain these questions. I tactually have other questions I ask and try to keep it more conversational after we're done this. I'll send you a PDF that. 
+
+12:16 | Fozail
+you have for. 
+
+12:17 | Aries
+reference. We'll take that PDF. We'll submit it to Aws to get you the credits and recognition for doing the war. At that point, we would consider it done. There might be issues that come up as a result of it. There's like, hey, there's five high impact things that we discovered. Those are up to you to resolve. We can work on resolving together over a period of time depending on how critical they are. Okay. If all… is good, I say we get into it. These three questions, they kind of fall into. I would say four logical themes. Let me just make sure our note taker's on. I know Gong's going, but I'm just going to crank this one on too. Okay? 
+
+13:09 | Aries
+There's four themes here. We have identity architecture, application security, the data itself, how we secure it as well as crisis slash response. I'm going to break this into a few parts. And then I'll ask a smaller set of questions and we'll hopefully walk through. Let's start with the humans, walk me through how a new developer gets access to the environment on their first day? 
+
+13:38 | Fozail
+We basically go to our SSL identity center and our root account, and we just add their email, and then we add them to some of our standardized groups. We have groups. Some are view only, some are developer group or admin group, depending on the type of rules. We have POS. We have Kaizen, we try to make groups for different use cases and each group has different access levels. So view only developer or admin. We have a couple of super admin groups, but most people don't get added to that, but yeah, generally, they just get added to a particular group. We try to avoid adding people's accounts individually, but there are some cases of that as well. Yeah. Okay. Once. 
+
+14:25 | Aries
+They're in how do they and your apps authenticate to Aws services? Is anyone using any long lived keys? 
+
+14:37 | Fozail
+There are some people who may be using long lived keys. We don't have visibility in that, but we recommend, and basically everyone who's new only can access Amazon. Well, it's introduced to our Amazon accounts through sso. They can only log in through sso, but the thing is no one's stopping anyone from creating Iam keys and we don't really monitor Iam keys or Iam users. 
+
+15:06 | Aries
+Okay. And for the Aws resources, I know anything that we deployed is using service roles, but are you using those service roles across your organization to authenticate with Aws? 
+
+15:22 | Fozail
+I'm going to try to get that question. 
+
+15:23 | Aries
+There's service roles, and… how do I put it? So an Iam service role you could apply to, for example, when Colette, when the open web UI app is authenticating with bedrock, it's not using a set of keys that we generated. It's using a, it itself is authenticated with Aws by virtue of it has a service role attached to it. So when it hits the internal metadata service to authenticate with bedrock, it just looks at that. It looks at that role. And I'm assuming there's like a certificate style network level, there's a network level encapsulation, which entitles it to that traffic, that API. So, are you using Iam service roles? I guess as a short. 
+
+16:10 | Fozail
+We're using it in most of our newer solutions and a lot of our lambdas and whatnot. Yeah, there are still some for our ecus. Some of them do have… there are some critical ones that are still using embedded keys actually, which is important. Some of them do have Iam… ecg profiles, whatever they're called, but some of them are also using embedded Iam user, long lived keys. Those. 
+
+16:39 | Aries
+Keys. Are they in, are they rotated in a secure storage? Sorry? No. Okay. 
+
+16:54 | Aries
+How do you decide what the developer's allowed to touch? If they move teams? Does their access update automatically? 
+
+17:01 | Fozail
+No, it doesn't because our users are stored manually, we don't there's no automatic updating of it. There's a corporate identity in Google and it's not really linking its attributes to Amazon. So if they change roles, we have to update it manually. 
+
+17:17 | Aries
+Okay. So, it's all manual. Do you have the root user credentials locked away? Do you use mfa on that? We don't. 
+
+17:24 | Fozail
+have that anymore? You guys, oh. 
+
+17:26 | Aries
+Yeah. Sorry, that's a, Anthony… what's our answer? Yeah, I'm sure. We do well, actually. 
+
+17:32 | Anthony
+Yes, and no. So, on the organization side, veup has access and control of the root account, but for each individual account, you still have root access to that. I don't. 
+
+17:44 | Fozail
+think we have root accounts on those anymore? 
+
+17:49 | Aries
+Root access. I think he means admin access, right? Anthony, you don't mean the actual root account? 
+
+17:52 | Fozail
+So, 
+
+17:53 | Anthony
+each individual account has a root account, oh. 
+
+17:55 | Fozail
+It does. But we, for the new accounts, we definitely haven't activated that root account. So, okay. So it's we have to work through a password reset process if we ever want to access it. Okay? And I think there are one or two that are old. I actually don't even know what their password is. To be honest. I, okay. So. 
+
+18:14 | Anthony
+There's a couple different ways to go with that. So it has to have a password recovery process, but that means that now you have to make sure you've controlled that email address and organization. Because if you ever lose access to that, somebody can do the password recovery process potentially and intercept your accounts. All. 
+
+18:33 | Fozail
+Production accounts have a group email that is only limited to me and Fred. No one else, no one else has access to it. Our developer accounts, some of them do have a little bit more broad, but I think even those email groups are only me and Fred in them. But in general, if anyone tries to access our root accounts using it's, either Aws dev or Aws root. No, we have Aws prod, Aws dev and Aws root. So those three aliases are generally only pointing to me and Fred. Okay? Excellent. 
+
+19:05 | Anthony
+So to recover an Aws root account or root login for an account, you need at least email access and the phone number associated to it. So, do you have a valid phone number associated to those accounts? Still not? 
+
+19:18 | Fozail
+That I recall. Okay. So. 
+
+19:21 | Anthony
+That would be one thing added onto that is to ensure that the, 
+
+19:27 | Fozail
+account? 
+
+19:32 | Anthony
+Contact information is up to date on each of those accounts? Okay? It may. 
+
+19:36 | Fozail
+not be actually, it may be very out of date, actually. So I'll double check that, and. 
+
+19:41 | Anthony
+So there's a couple additional things. So on each account, you have some additional contact information. If something goes wrong, specifically, security wise on that account that's who they would reach out to, yeah. 
+
+19:53 | Aries
+And Anthony, there's multiple accounts here. Okay? So I have the one that fazil shared. I don't have the same visibility you do if we can get a short list of those accounts, we can just, 
+
+20:07 | Anthony
+double click that. I actually posted the list of the accounts into our internal slack. 
+
+20:14 | Fozail
+Okay. Perfect. 
+
+20:15 | Anthony
+So, you have that list? So like on the, and I'm going to share my screen here. So on the organization account, the, 
+
+20:23 | Fozail
+root, we. 
+
+20:26 | Anthony
+Have this information here. So anything organization wide on the account, this is the information that they would use to reach out for operational or security issues. So I just want to confirm that this is correct. Yeah. 
+
+20:40 | Fozail
+This is definitely correct. That's my number and the email was okay. Excellent. 
+
+20:47 | Anthony
+So, I just want to make sure that on each of those individual accounts, there might be some additional contact information. Aws, Ambrose in the time will reach out using this. 
+
+20:59 | Fozail
+Moving forward the information, should we be using yours or should we be putting ours on the top for? 
+
+21:05 | Anthony
+Your individual accounts, yours for the root account? 
+
+21:09 | Fozail
+This is. 
+
+21:10 | Anthony
+Good for VMS. 
+
+21:11 | Fozail
+Okay. So I will do the to do because that hasn't been reviewed or updated ever. I would say. 
+
+21:20 | Anthony
+Okay, excellent. 
+
+21:27 | Fozail
+Thank. 
+
+21:27 | Aries
+you and I made a note of that in my report here. 
+
+21:32 | Fozail
+Okay. 
+
+21:32 | Aries
+Where was I? Okay. Actually, so, we're done part one. So we got through identity and access. Okay. We're going to move into the, how is it built and coded? Okay, good. So let's shift focus to the architecture and the code lifecycle. So we have the environments. Do you separate prod dev and staging into different accounts depends? 
+
+21:58 | Fozail
+On the product… a lot of our dev or version one of our product is actually in our prod account, right? Matthew, we have a lot of dev machines. Could you repeat that? 
+
+22:09 | Aries
+Sorry, I think maybe you spoke too quickly or broke up a lot of our dev is what a. 
+
+22:14 | Fozail
+Lot of our, so a lot of our, for version one of our product, a lot of our dev resources are in our prod account. We have not done too much account separation or any of that. I guess maybe a couple of products, but most of it is in prod for our new product. We separate everything. So there's a prod account, the dev account. We do have other accounts as well. Actually staging QA for our new products. We have multiple accounts. Now, we try to separate every environment. Okay? 
+
+22:44 | Aries
+For your main workload, how does traffic get from the internet to your application? And are you inspecting that traffic? 
+
+22:52 | Fozail
+Now it used to be directly to the instance. So we would have a DNS record that would point to generally another record that would point to the instance. Public IP. We are now shifted a lot of our public endpoints to elastic load balancers. So like TCP network style load balancers, not application load balancers, there are still some endpoints that point directly to the instance, but a lot of them have been updated. Okay? 
+
+23:25 | Aries
+And no inspection of egress, or ingress. 
+
+23:31 | Fozail
+No, I mean, we, no, we have datadog with cloud network monitoring, but that's just to I guess measure who it's connecting to and how much data is being sent that's about it. Okay, standard security groups to limit points and whatnot. Yep. Yeah, of course. How do you guys? 
+
+23:53 | Aries
+Handle do? 
+
+23:55 | Anthony
+You guys have waf on your external endpoints? 
+
+23:58 | Fozail
+No. Well, version two of our product. Yes, we use waf with… I believe waf is offered on Cloudfront. Yes. So. 
+
+24:10 | Anthony
+Yes, there is waf. 
+
+24:12 | Fozail
+On. 
+
+24:12 | Anthony
+cloud. Yeah, it's available on Cloudfront. 
+
+24:14 | Fozail
+There is waf on Cloudfront? Because our public facing websites are now going to be hosted on S3 with well statically hosted S3 is their origin Cloudfront bad, and Cloudfront is structured by waf, but we don't really have any publicly facing ec twos or endpoints for versions of our product. So it all goes to API gateways which are not protected by waf. I don't think they're able to be protected by waf. They don't offer waf for API gateway. And, yeah, our version one, which is just ec twos. Yeah, there's no waf. I mean, there's old balancers, right? So they also. 
+
+24:55 | Aries
+Have no waf. I mean, API, yeah, the API gateway doesn't I don't think it really makes sense to have a waf. It kind of is it's not really possible? It's built in. Yeah, it's built in it's. 
+
+25:07 | Fozail
+not really possible to put a waf and there are a lot of research on that because that was a security requirement. The best solution would actually be Cloudfront to protect it because in terms of like it won't ever be able to really knock out the service, but it could run up our bill. So, if you want like ddos protect or like sort of financial protection, you're actually better off using Cloudfront because Amazon has no native tool to protect your alb, or your API gateway, sorry. 
+
+25:34 | Anthony
+So, what I'm reading up is API gateway can use waf? 
+
+25:39 | Mathieu
+Right. 
+
+25:40 | Anthony
+I thought it could. I. 
+
+25:42 | Fozail
+Might be wrong. I didn't know that. Okay. Yeah. 
+
+25:44 | Anthony
+So, I'm just going to post this. 
+
+25:47 | Mathieu
+We can. 
+
+25:48 | Anthony
+All reference the same thing and it's one of the things I was validating. I was pretty sure it is, but it's waf blocks. 
+
+25:56 | Fozail
+No, sorry. That's the rest API. Sorry, that is also part of my research. We're using the HTTP API. It's so confusing. The API gateway has two main products, rest API HTTP,, API, HTTP, it's also rest API, but whatever. But the point is we're not using rest API. We're using HTTP API and they don't have waf… got it. Thank you. 
+
+26:20 | Fozail
+They introduced it, but I'm almost certain that I spent a lot of time on that, but it's always. 
+
+26:26 | Anthony
+Good to recheck that because we just had reinvent and as soon as I. 
+
+26:30 | Fozail
+figure out, yeah, that's what I'm thinking they might have introduced it exactly. So. 
+
+26:40 | Mathieu
+Okay, good. Good. 
+
+26:42 | Aries
+Discussion, I'm just taking my notes here. So the next. 
+
+26:46 | Mathieu
+thing, so we just, 
+
+26:47 | Aries
+talked about how traffic gets to and from and whether you're inspecting. So, how would you handle OS patching or container image updates? 
+
+26:56 | Fozail
+OS patching is fully manual. Matthew just spent a lot of time on that. Okay? 
+
+27:01 | Mathieu
+Yesterday, I rebooted a server that hasn't been rebooted for almost three years. 
+
+27:07 | Aries
+Oh, wow because it. 
+
+27:09 | Mathieu
+Was not load balanced. But finally, for cloud, we have our dual ec two. So I was able to pull… out the first one from the load balancing pool and finally upgrade it. So that was a relief. 
+
+27:30 | Fozail
+So we don't really manage. We don't have any sort of configuration management for any of our instances. We also don't really have anything for our images. The images, we don't really build our own images for production. The only images we build are the images we use to build our software. So we do build like, for gitlab, we build images but that's built locally and it's maintained. And then we push it up to gitlab. It never touches Amazon. Interesting. Yeah, because we have on premise runner to build our code. Yeah. So we just build our image there, and then we push it to gitlab container registry and then gitlab pulls that image when it's running our deployment jobs because we don't want to install the software we use. Mostly we're not using the hardened images, but we're using base images that are very secure like ubuntu and stuff like that. So we shouldn't have any vulnerabilities sneaking in hopefully and they're rebuilt every two weeks basically given our take, the images are rebuilt and then they're built from scratch. So like if ubuntu was built and then there were some problems and whatever. Then within two weeks we'd rebuild and if ubuntu published an update, then our software images are updated as well. So in. 
+
+28:43 | Aries
+the context of the deployment lifecycle, how do you ensure the code itself is secure? Like is there automated tests or security or dynamic analysis? 
+
+28:56 | Fozail
+In terms of actual code security, I wouldn't know for V1, Matthew, I mean, you do backend, I don't even know POS level security for V2. I don't even know actually how they make sure the code is secure, all the code for the resources related to, for V2, which is all lambdas. We're using this net lambdas. Again, I don't know how we ensure… the security to be honest. 
+
+29:22 | Mathieu
+In terms of automated testing, it varies a lot ironically, the more critical part are more legacy and add less of those. And the more recent projects have better practices but are kind of not as important. So the two most important services we have is hub and cloud. These don't have much in terms of testing. And in terms of, you know, analysis tools and stuff like that, we have nothing. So something we could easily integrate into our pipeline. 
+
+30:07 | Fozail
+Just have. 
+
+30:07 | Mathieu
+Didn't have the opportunity yet, but yeah, it would be some probably something like a good thing is. 
+
+30:14 | Aries
+Get love, I mean, it might be worth checking on gitlab if they have any automated analysis even on the container infra, but I'm. 
+
+30:24 | Fozail
+just calling. 
+
+30:24 | Aries
+Just throwing that out there. I'm gonna, I'm noted that there's no automated testing. This is for sure gonna come up as one of the HRIS there's and there, and you're right? Matthew, there's a lot of stuff. You can integrate even Aws native, throw it right into your build pipeline. It can, it can do scans for you and it's quite inexpensive. 
+
+30:43 | Mathieu
+We're looking for time. 
+
+30:44 | Aries
+We're good. We're actually right on time. We got through the first two, I allocated 15 minutes for each and that's despite me being five minutes late. So we're looking good. Any questions so far? 
+
+30:55 | Fozail
+Everything. 
+
+30:56 | Aries
+Good. Okay. So, the next? 
+
+30:59 | Mathieu
+Section. 
+
+31:00 | Aries
+Is on data protection and we're gonna talk about what we're protecting. 
+
+31:06 | Mathieu
+Yeah, just because the last. 
+
+31:08 | Aries
+section is kind of big. I just want to review the answers so the requirements. So, right. Yeah, prod everything's separated for the main workloads. You have your, yeah, you got DNS pointing to public ips on ec twos, you got some things moving towards nlbs and albs, you got data dog in place for infra monitoring, but not like layer three, layer four monitoring, on the wire and OS, patching, everything's pretty manual. They. 
+
+31:35 | Fozail
+All do have SSM agents by the way that's. 
+
+31:39 | Aries
+okay. I'll make a note of that. Yes, all. 
+
+31:41 | Fozail
+Ec. 
+
+31:43 | Mathieu
+twos? 
+
+31:43 | Fozail
+Essentially, they're all production or dev, instance SS majors deployed so that. 
+
+31:47 | Mathieu
+is one sort of way? 
+
+31:49 | Fozail
+We can go and, 
+
+31:50 | Aries
+are using you're just using Amazon Linux too across everything. 
+
+31:55 | Fozail
+Mostly, ubuntu. 
+
+31:56 | Aries
+Why did you go through ubuntu? Over Amazon Linux… familiarity? I can't. 
+
+32:02 | Fozail
+speak to the previous developer. This was done quite a long time ago. Yeah, even me personally, I like ubuntu. I like. Yeah, yeah. 
+
+32:10 | Mathieu
+Yeah, first of all, I didn't make the decision, but I think overall as a developer, we find ubuntu much more user friendly, okay. 
+
+32:18 | Aries
+There's nothing wrong with it. And like I have, I also use debian and ubuntu. I've been a bunch of users since like I was in college, but just on Amazon, al, two, it's very close to like it's more of a red hat sort of centos style. So, it's got like dnf as its package manager. And so on, the main reason people use it is because it's like 100 percent supported by Amazon whereas ubuntu, Amazon at some point will be like, hey, okay. This is that's if you continue with ubuntu based images at some point, they might be like, hey, okay. This is kind of we can only help you up until here. Now, you got to go to canonical and get support. Whereas al, two, it's like full end to end. They'll give you support if there's anything kernel related or so on. So forth not to say, I don't know if that's something that's ever hit you guys, but I know certainly bigger customers that's why they make that decision. Yeah. 
+
+33:07 | Mathieu
+Absolutely. One other thing, I don't really like about the red hat is the, I mean, the, there are more conservative about updates for, you know, packages. So for php and stuff like that, ubuntu is more keen to get the latest version once, they do release. I understand the point of view over that, you know, they want long term support. So they can't afford to update all the packages every two years. But like I said, as a developer, it's much more attractive to have the latest and greatest and more a variety of packages. And also, you know, if it's, a library or whatever it's it has more chance of being supported for ubuntu than red hat or even Amazon Linux. So that's some of the view. But in the end, it doesn't really matter. We have a couple services. We have a couple servers that run Amazon Linux and, you know, it's kind of different but it's not an issue. Yeah, it's just a preference. Yeah. And I appreciate you sharing. 
+
+34:18 | Aries
+That, yeah, I mean, at the end of the day, you know, you got to work with the tools you enjoy working with too. I fully understand. I just thought I'd caveat that little, as we were talking about OS patching and maintenance one. 
+
+34:28 | Mathieu
+Thing we can, I, 
+
+34:28 | Fozail
+can add as a very important theme is that there's a lot more motivation but also a lot more resources to do things right? For version two right now. Version one, it's the focus right now, stability but not necessarily radical improvement. So, let's say, ideally, if I was there, I'd be like let's refactor our main cloud and hub back end services for version one and put in a container, whatever we could do that. But it's just me and, 
+
+34:57 | Aries
+Matthew. Yeah, I. 
+
+34:59 | Fozail
+See that's Matthew, actually, I'm just infrastructure. So like there's just not as many developers now. I think the team, a lot of people have been pulled to V too. Yeah. Right now, it's maintaining stability and critical security, but not necessarily like the greatest Amazon practices. I don't think that's gonna, it's a priority per. 
+
+35:17 | Aries
+SE. I appreciate you sharing that because look at the. 
+
+35:23 | Mathieu
+V1. 
+
+35:23 | Aries
+Is like on maintenance mode. Let's call it. V2 is the growth. V2 is the future? V1 is on maintenance because we're kind of answering the questions across both. I have, I suspect all the high resolution stuff that comes up that's like you got to fix this for this war to be complete is going to be on stuff that we do not plan on refactoring. So I think that's important. What I'll probably do is I'll split this maybe into two wars V1 legacy and V2 and V1, you can sit with and be like, hey, it's okay. We know about this stuff. We're cool doesn't matter. This is something we're maintaining and do you have, a sunset date scheduled? No? 
+
+35:59 | Fozail
+We don't but I am going to warn you, it's one of those things where… our big it's our only money maker. It's on it's it, we have stopped developing a lot of big features. Now, it's really just critical updates or maintenance, but I do not foresee us switching for another minimum three years this. 
+
+36:23 | Mathieu
+Is one of those things? 
+
+36:24 | Aries
+Where the company years because. 
+
+36:26 | Fozail
+It's such an ingrained product I. 
+
+36:28 | Aries
+see. Okay, I. 
+
+36:28 | Fozail
+don't see us being able to push customers to upgrade to a V2. We're probably just going to leave it running but we're going to be like, hey, if we want to develop new partnerships, we want new features. All V2 essentially, it's going to become a product that's going to stay stuck in time in terms of future set, but it's still going to be fully maintained because I don't see it being possible to shift. 
+
+36:48 | Aries
+Yeah, 1,000 clients. 
+
+36:49 | Fozail
+Related software. We've only developed like a quarter of the functionality that our current product has. So by the time that it's one to one matching our existing solution, it's going to be at least two, three years from now and then developing the tools to migrate everyone honestly really realistically five years. Okay? 
+
+37:07 | Aries
+So, if that's the case, then I'll keep it as one and what we'll try to do is let's just see what the results are, and we'll keep that in mind as we move forward. It's. 
+
+37:18 | Fozail
+a weird situation where we don't have the human personnel honestly to do all these major changes. Yeah, but at the same time, like we want to make sure it's stable and secure, yeah, not spend too much time refactoring for the moment. 
+
+37:30 | Aries
+I, you know, it's it sounds strange but it's actually not in my experience. This is, this is pretty normal. I just wasn't expecting three years. I thought it'd be like, yeah, this summer, V2, we're gonna go live and force everyone off, but, I understand. I think. 
+
+37:46 | Fozail
+We might stop even selling if everything goes well. We might stop selling version one a year from now, but we're not gonna migrate everyone that's for sure. Yeah. Well. 
+
+37:57 | Aries
+You guys have your job security laid out for you, which is good. I like to see that. Okay. So let's okay. I appreciate all that. Yeah, and no, no, don't apologize actually, it's very, I really appreciate the insight. I'm just trying to be mindful of time so I can get through the rest and I want to spend time on efs and ecs but that's again. 
+
+38:18 | Fozail
+Like I said. 
+
+38:18 | Aries
+This, the conversation there's the tactical let's get this war done. But then there's the stuff. 
+
+38:23 | Fozail
+We all also discuss. 
+
+38:24 | Aries
+Which is very relevant in the context of the work we do together. So this is that's very relevant. I appreciate you sharing that. Okay. Let's talk about data protection. So, these are our crown jewels, your data, your customers data, you know, prod how you manage it. So if I were to look inside of your data stores, your S3 or RDS or ebs, do you treat all the data the same or do you have a classification scheme? Like are you able to say this is public? This is confidential. This is classified. We. 
+
+38:48 | Fozail
+Don't have any extensive classification. I don't believe we expose any data… except for one bucket publicly if I'm not wrong. Yeah. So we, obviously, we don't expose data publicly in general via buckets or database, direct database access, right? So, with that being said, we don't have any way of classifying the, we don't have a very, how you say proper policy to assign security access level. Most people can access most of our SD data. And then in terms of database data, RDS, if we have the master password, which I believe is not easy to get always anymore, they make it harder but, or maybe they don't camera, but. 
+
+39:34 | Aries
+The, the like the actual like a plain text login for the RDS instance. Yeah. I. 
+
+39:42 | Fozail
+think the password is not easy to retrieve. So you could create. 
+
+39:45 | Aries
+You could create a local user and on the in, on the database. But the best way to authenticate with it is either through the RDS proxy, depending on the engine you're using. 
+
+39:54 | Fozail
+We wouldn't want it, but we don't. 
+
+39:57 | Aries
+and yeah. So if you can't use an RDS pro, anyway, RDS proxy is only supported on a handful of engines like postgres. Would be the main one. If you don't use that, then obviously, like, a machine image, sorry, a machine service role is better than using a like an im service rule. Sorry, rather than using, the credential. But I'm assuming the credential is what you're using right now, which is cool. 
+
+40:17 | Fozail
+So it's just a network. It's all the same vpc, yeah, it's. 
+
+40:20 | Aries
+it's all internal, it's totally fine. Yeah. I got you. Is sorry. Go ahead. I didn't mean to interrupt that. 
+
+40:26 | Fozail
+Was really for V2, our machines are all our same thing for S3. We have no class. We have no classification for S3 in terms of sensitivity or even life cycle management like we, some buckets have, but that's ad hoc because we don't have. And… in terms of data, it's much more difficult to access our data for V2 because it's in a database that's not publicly accessible at all and you have to go to a jump box which you technically, it's username and password, is easier to find. It's accessible to all those of us to the account, but we try to limit who can access the account. Is that jump? 
+
+41:08 | Aries
+Box accessible to anybody on the internet for. 
+
+41:11 | Fozail
+the moment? Yes. Okay. Thank. 
+
+41:13 | Aries
+You for sharing. 
+
+41:14 | Fozail
+That, the thing is we don't have a corporate VPN which is very annoying and we have a remote workforce. So it's very hard to… channel everybody through one secure network to another. Yeah… we have a management VPN for V1 that was something that was thought out by people in the past who are very good at this type of stuff. So there is, I mean, it's annoying, but we have a management VPN. So to access any of our machines, we cannot use the public ics. We have to jump box into the public machine into the machine like the bastion. And then from there, we can go to all of our machines. There's also there's. 
+
+41:54 | Aries
+also like, you have actually quite a bit of stuff where you don't need a VPN like you could use cognito to authenticate a user, give them a short live token, and then you could use something like workspaces or there's like a jump box or you could have the jump box access. I forgot the name. It's like a web based. 
+
+42:12 | Fozail
+We're also trying to transition to using the SSM agent. 
+
+42:14 | Aries
+Yeah, or yeah. 
+
+42:15 | Fozail
+Just so. 
+
+42:17 | Aries
+Many ways to access without using a jump. And I just, 
+
+42:20 | Fozail
+want, I, we haven't done the work at Matthew. I don't know if you actually figured out a solution, but I ideally just want to do it where you can actually still use SSH. But in the background, it's there's a way to do it where it's like you're SSH, ing, but it's actually, you authenticate with im, and then it opens up an SSM session and you, the user doesn't even realize that they're not sshing actually. 
+
+42:39 | Aries
+You also have fleet manager. That was what I was referring to. You have fleet manager, so you can set up fleet manager. So when the users log in, fleet manager is like RDP inside your browser. So it's great. It's like you don't even have to have people rdping into a remote box to even get into fleet manager. You have to sign in through cognito, you can attach an mfa. And then once they're signed in, they press fleet manager. Boom, like everything is happening. Nothing is going over the internet. It's all in your local vpc. Amazon is handling anything public and that's going through its own network. We do. 
+
+43:13 | Fozail
+This with the manager. And. 
+
+43:15 | Aries
+there's also the cloud shell. I love recommending people use cloud shell. You can, you can talk to all your resources. You can set up a little intermediary vpc in there as well. So, I've like 15 years ago, I was, I had a web hosting company if you can believe in college. And I had a bunch of jump boxes and I would always get hit up by Russian and Chinese bots. I had to, I had to Geo block those countries because half of my traffic was consumed, half of the cpu on those boxes consumed by RDP sessions coming in and the same with SSH sessions. So, I, and I think I don't think anything's changed. There's more malicious traffic scanning anything public and they'll just keep hammering it unless you have like a fail to ban type interface and then they'll just mask and keep going. And so that's why I hate, I'm like zero trust don't put anything on the. 
+
+44:05 | Anthony
+Internet? 
+
+44:07 | Fozail
+We unfortunately do have some things that are unfortunately accessible. Ideally. I would have always wanted it that all of our users be on a corporate VPN. Yeah. 
+
+44:16 | Aries
+All. 
+
+44:16 | Fozail
+of our resources were IP blocked or corporate VPN. Yeah, it reduces a huge threat factor. Obviously, somebody can still break into your corporate network, but because. 
+
+44:25 | Aries
+that's so that's the thing a VPN is also like it's a solution from like it's not modern either. Like VPNS are also like, I haven't had to log into a VPN for the last like 10 years. The only time I logged into VPN is when I worked at SCB bank. That was it like everyone else? Like even internally here? Like everything is zero trust. We use our Google sso to authenticate with everything. And behind that is another, we have another entry id on Microsoft. So, so as long as you can get into those, there's a zero trust there's like an app page where we can access all the things we need that's. 
+
+44:59 | Fozail
+what I would want as well personally? Yeah. 
+
+45:01 | Aries
+Yeah. And it's I'm telling you that's the easiest to set up and manage. When you get into VPN land, a VPN is like a little pet you got to maintain as well and the access to it and everything else that's a pain you've already set up. You're idp, your idp and, your, the roles and the users like all of that cascades directly into like these services. I'm talking about a cognito and fleet manager. So, okay, I don't want to get too deep into that. I noticed I'm eating up some time, but that's that, that's like a very low hanging fruit thing that we could definitely knock out like within this quarter. So, I thought it just drilling in on that a little. Okay. I've got, I think, I understand what on let's talk about just quickly encryption. Do you use encryption at rest? 
+
+45:43 | Fozail
+Well, I mean, we use Amazon keys, whatever like whatever Amazon provides by default. We are not encrypting ourselves. 
+
+45:50 | Anthony
+And it's encrypted. 
+
+45:51 | Aries
+At rest by default? 
+
+45:54 | Fozail
+Yeah. 
+
+45:54 | Aries
+Okay. We'll just leave it at that, but Amazon manages the keys you're not using like self managed keys that's fine. 
+
+45:59 | Fozail
+Nowhere, nor do we use keys? 
+
+46:02 | Anthony
+When services talk. 
+
+46:03 | Aries
+To each other. So we're talking like app to DB, is that traffic encrypted and over like TLS and which by default it is. But do you have, do you enforce that or, do you check for that? 
+
+46:14 | Anthony
+We're talking like network? 
+
+46:15 | Aries
+Level encryption? Yeah. 
+
+46:16 | Anthony
+No, there's no. 
+
+46:18 | Fozail
+HTTP now, everything is HTTPS. 
+
+46:22 | Aries
+Okay. 
+
+46:24 | Fozail
+Okay. For V1, Matthew… sure. Everything is a GPS. Yeah. Okay. Yeah. Even within our vpc, yeah, for V2, definitely, everything within our VPS is still encrypted. So, when the lambda talks to the database for vpc, it's all encrypted. 
+
+46:39 | Aries
+It's I would say it's enforced manually right now. Yeah, I don't think you have any like extra tooling to go in and do like I, security posture management or something like that. Okay. Gotcha. Okay. Final final section, this is more crisis mode. So this is detection incident response. So let's say developer accidentally committed a secret key to a public GitHub repo 10 minutes ago. How would you find out? 
+
+47:10 | Anthony
+Developer would have to say? 
+
+47:12 | Fozail
+Other than that, I… don't know, we'll find out some. 
+
+47:18 | Anthony
+Way or another. 
+
+47:20 | Fozail
+So, 
+
+47:20 | Aries
+if. 
+
+47:24 | Fozail
+somebody commits to a public repo generally. 
+
+47:28 | Anthony
+Not with an R. 
+
+47:28 | Fozail
+Purview, which means they're sort of, you know, exposing that, but we have no way of finding out to be honest. 
+
+47:34 | Anthony
+Anthony, what were you going to say? Aws does scan public repos for keys and it, I've actually like last week, I got a notice that one of our customers had one of their keys. They publicly exposed one of their Aws keys. Aws, let me know. They actually blocked that key from being used to spend it. And I worked with a customer for them to reset their keys or to refresh their keys and test the system. So, for publicly accessible, Aws does scan, but… there's no, you know, guarantee or SLA on them doing that as a service, they just do it to make, you know, help… but everything should be private as you said it is. But even if it is a private repo, because sometimes developers kind of push things back and forth and they don't always pay attention. I would have a local policy in place to make sure that nobody stores keys for any authentication within your repository and that you use. 
+
+48:44 | Fozail
+Most developers never get long lived credentials. 
+
+48:49 | Anthony
+They can. 
+
+48:51 | Fozail
+But they've been told explicitly including. 
+
+48:55 | Anthony
+Myself, Matthew with Lewis. 
+
+48:56 | Fozail
+Lua, all the people who are doing back end work across both products that we cannot use long lived credentials. We use. You want to test your Amazon stuff because on your computer, go to, you can get the temporary access credential to eight hours. 
+
+49:11 | Anthony
+So, so really? 
+
+49:12 | Fozail
+We essentially never want anyone committing credentials because they're not supposed to develop with them. 
+
+49:19 | Anthony
+Good answer. I like that answer. 
+
+49:21 | Aries
+Yeah. I mean, the, anyone. 
+
+49:24 | Fozail
+Can violate this policy. There's no enforcement. We made very clear not to do it. 
+
+49:29 | Aries
+It's trust. 
+
+49:30 | Fozail
+Yeah, it's trust. It's based on trust. I don't know. I think the, 
+
+49:34 | Aries
+verify part is what we're kind of trying to get to here. But, yeah, there's a lot of trust. 
+
+49:39 | Fozail
+Ideally, what I really want to do is, you know, I want to get a list of all the Iam users and credentials that are there and see how and when they're being used because I know there's a couple of those Iam users that have totally nondescript names that are actually being used in production. 
+
+49:55 | Anthony
+Okay. 
+
+49:56 | Aries
+So, basically, I'd like. 
+
+49:56 | Fozail
+to have those being using Iam instance profile or whatever rule based and get rid of those credentials and then eventually start locking the user's credentials so that we can get rid of most long lived credentials. We do have some gitlab jobs that use long lived credentials. I don't know how to make it rule based yet. 
+
+50:16 | Aries
+I think there's a simple way. I made a note of that you want just a quick way to, if I could give you a script that you just run in an account that doesn't change anything. It's just like here's, all your users here's. The last time they were accessed boom. 
+
+50:30 | Fozail
+If you want. 
+
+50:31 | Aries
+I mean, if you have cloudtrail enabled, you can even say this is the last thing they did as well. We have. 
+
+50:35 | Fozail
+Extensive cloudtrail, like I believe I enabled all network edition level cloudtrail. Yeah, for every account. 
+
+50:42 | Aries
+How long are you? Again? This isn't really a question that's relevant to this, but how long are you holding onto those logs for cloudtrail? 
+
+50:49 | Fozail
+I actually don't remember, but it was relatively long I had made. 
+
+50:53 | Aries
+Yeah, I was going to say I. 
+
+50:54 | Fozail
+don't think we even delete. 
+
+50:56 | Aries
+them, keep it good. Okay, even better. I was going to say try to retain it for seven or more years, especially if you have, you know, employees and payments and anything relevant to customers. Yeah. 
+
+51:07 | Fozail
+Especially with payments, a lot of like, yeah, we're not a financial processor, but we do a lot of financial data. 
+
+51:13 | Aries
+So on. 
+
+51:14 | Anthony
+Your cloudtrail logs. So I believe we did look at this previously that you do have multi region multi account trails configured. Do you have those all configured to a centralized account or is the trail configured in each? I believe we? 
+
+51:29 | Fozail
+Have an organization trail. So it goes to our organization bucket. 
+
+51:32 | Anthony
+Okay. Excellent. Is that organizational bucket locked down? And do you have version control associated to that? Is. 
+
+51:40 | Fozail
+it locked down just as much as the organization account is locked down, that's the most secure account we have because basically, no one gets access to it. And I'm the one that created it. So I know that no one has access to it. Unfortunately, there are Iam keys for it for one user for automation. Maybe that's a risk factor I want to remove, but they're there are reads, fine. 
+
+51:59 | Anthony
+Writes not because the last thing you want is somebody to be able to go and make a change and then go in and modify the log. 
+
+52:05 | Fozail
+Yeah. So we could do that, but I haven't done that, but the bucket itself is the basic bucket. There's no lifecycle management. There's no write only there's, no even versioning because versioning helps. If someone modified rollback, you know, none of that. I don't know. I actually don't know. 
+
+52:21 | Anthony
+Okay. I did post in chat a little bit about doing credential reports. 
+
+52:26 | Fozail
+Okay. 
+
+52:29 | Anthony
+So, there are a few things that you can search for to pull out, you know, CSV of access, who, what when, where, why? 
+
+52:41 | Fozail
+No, no, no, no good. 
+
+52:43 | Aries
+I appreciate the, I appreciate the context and the sidebar. Okay? 
+
+52:47 | Anthony
+Going back to. 
+
+52:49 | Aries
+Okay. So, okay. 
+
+52:53 | Anthony
+In the hypothetical? 
+
+52:53 | Aries
+Scenario where a developer needs a credential, you kind of find out after the impact unless, yeah, there's no like automated detection like my, there's a guard duty and security hub as well, which can do some proactive scanning for those kinds of things. But yeah. So, okay. So, hypothetically, though, let's just say this does happen and you do get an alert like, hey, you know, maybe a white hat Guy saw it and was bringing it to you or maybe some guys actually maybe did some damage. Do you have a playbook for what happens next? Like who gets the call? 
+
+53:24 | Fozail
+Me and I just, I. 
+
+53:27 | Anthony
+just go based on what? 
+
+53:28 | Fozail
+I know which is deleting those keys and. 
+
+53:30 | Aries
+And. 
+
+53:30 | Fozail
+then reviewing all the users that may have been created. But yeah, it's I. 
+
+53:36 | Aries
+I don't know. So, let me ask you this. Let's say you were sick and you were gone or like something happened, you're not in that week or that month and this, and then a security incident happened. Is there, is there a, is there like a playbook? Is it like I'm trying to understand, is there a playbook for documentation? Okay? 
+
+53:55 | Fozail
+We have people who know bits and pieces like Matthew understands a little bit of deploying stuff that might be, I think you're still learning like Amazon concepts. We have. Louis was very similar to Matthew. He used to work on the products that Matthew took over. He understands the cloud a bit more, but again, from a developer experience, the only person who has a security understanding is Stefan. He's a Guy who you, who I replaced, we keep them on contract. 
+
+54:20 | Aries
+And. 
+
+54:24 | Fozail
+he's like he's legacy. He's there if we message him, but he doesn't really do anything day to day and he would be really the backup of her. All else fails. We'd go to step out because he's the one who actually understands a lot of like cloud management, not just cloud development. 
+
+54:42 | Fozail
+But unfortunately, there's no rule book either. If something happens, it's only me and Fred getting emails. So, if I don't catch it and Fred catches it, Fred reaches out to me and if he can't get a hold of me, the only person I think he would fall back on is like Matthew or Stefan or Louis, but that's about it. Okay. 
+
+54:59 | Aries
+Understood. And, and in terms of like there being like an incident response plan or incident management plan, in the event of a catastrophic incident, there's nothing documented like, hey, in case this happens, this is what we will do like we will. 
+
+55:12 | Fozail
+We have zero disaster recovery planning done per SE… and like, oh, we have backups of our databases that we don't really test if I'm not wrong. And we have, yeah, we have backups of our database that's about it and critical buckets are version, but that's about it. 
+
+55:32 | Anthony
+And I'm going to call out on this from looking at, your spend and where things are located, you've got backups of your databases but only within the same region database. 
+
+55:42 | Fozail
+Exists. Yes. 
+
+55:45 | Anthony
+Yes. 
+
+55:46 | Fozail
+So, we have, yeah, that's a huge thing. We have zero cross region like safety like if something goes down, we have no, and even just in general, like if we have a catastrophic failure in one of our machines, we have no automated way of scripts or backup to automatically spawn that machine in another region like that's. Not, yeah, we don't have good disaster recovery planning. I'm going to be honest here. Okay? 
+
+56:15 | Aries
+So that, the, so if we were to do a full well architected review, we drill more into this. This would, this is on the reliability and the operational excellence pillars. But because they're just kind of focusing on security, I'm really just kind of focused on, you know, if data is lost, if there's a, if there's like, you know, that's but so, so that's kind of like that's kind of my focus, but I'm just making some notes here. There may be, if you guys are interested, I would love to do a more thorough or it does require more time from you guys though. 
+
+56:47 | Fozail
+That's literally my job. Yeah, yeah. 
+
+56:52 | Aries
+No, I'm happy to, I'm happy, to schedule more sessions and we could, we can complete this today because we were, we're good. We can do. 
+
+57:01 | Fozail
+Deep dives and individuals. 
+
+57:02 | Aries
+Yeah. And then, and then I think maybe like two, two more sessions like this, you could probably get through the rest of the items in the war. So, so we'll if that resonates with you guys, I'm happy, to continue facilitating that. I think that you get a lot of benefit out of that based on the conversation so far. 
+
+57:20 | Fozail
+Yeah. 
+
+57:21 | Anthony
+Okay. So. 
+
+57:30 | Anthony
+Do you guys have… break glass? 
+
+57:35 | Aries
+Root accounts in case your sso, idp and everything goes down and you can't get into the account? 
+
+57:40 | Fozail
+I have one… I am user on the route with admin credentials, and that is in case all else fails, we can log in as an im user in our route and use that to create other stuff because the organization account has cost down roles that would allow us to. 
+
+57:58 | Aries
+Assume. 
+
+58:02 | Anthony
+I believe we're able to. 
+
+58:03 | Fozail
+Assume or do certain activities to create roles on other accounts. I know my break glass. Sorry, I haven't set up ability for anyone on the route to jump into other accounts. But what I do have is position wide stack sets. And so my break glasses if all else failed, I log into root as my user. I am user password and whatever. And then I update our stack set, deploy across account role that I can assume. 
+
+58:29 | Anthony
+Okay. 
+
+58:31 | Aries
+Nice. Yeah, that works. 
+
+58:33 | Fozail
+Okay. 
+
+58:34 | Aries
+I think for the war side we are, I'd say we're done. I have everything I need on the security side if, before we switch, I just wanted to quickly go and I got my, sorry, my microphone just. 
+
+58:47 | Fozail
+Switched. 
+
+58:59 | Aries
+I wanted to take a quick break to use the bathroom, and I think we've been sitting here for an hour anyways. I think you guys could just want to take a quick break. So how about we reconvene here at 12 six. Is that good? 
+
+59:11 | Fozail
+Sounds good to me here? 
+
+59:12 | Aries
+I'll be back. 
+
+1:05:06 | Aries
+Sorry. All right. Okay. So, I, what I'll do is I'll after this call is done, I'll start filling. So, actually, today's time. 
+
+1:05:19 | Fozail
+Oh, 
+
+1:05:20 | Aries
+sorry, I had to use some background noise. Sorry. 
+
+1:05:24 | Mathieu
+About that. I just wanted to mention something I had a discussion with the POS developer. 
+
+1:05:29 | Aries
+On. 
+
+1:05:30 | Mathieu
+the POS side, it's even worse. So, like I mentioned, everything is running on mysql five months ago. 
+
+1:05:39 | Fozail
+Okay. And, 
+
+1:05:40 | Mathieu
+pretty much all of the credentials, are totally what? 
+
+1:05:46 | Aries
+Sorry, I couldn't hear. 
+
+1:05:47 | Fozail
+You there all credentials? 
+
+1:05:49 | Mathieu
+Are hard coded. Oh, 
+
+1:05:51 | Aries
+okay. Yeah. 
+
+1:05:52 | Mathieu
+So, every customer has the same database password? 
+
+1:05:55 | Fozail
+Which. 
+
+1:05:57 | Mathieu
+is interesting. And every… we have some Aws that are shared with our customer and every customer uses the same. So, basically, the, 
+
+1:06:12 | Fozail
+customers? 
+
+1:06:13 | Aries
+Have access to their it's not really if the customer is new that, they could see the whole dump the whole database. 
+
+1:06:22 | Mathieu
+No, not the database, but for S, 
+
+1:06:24 | Aries
+three. Oh, 
+
+1:06:25 | Fozail
+Matthew, if I may correct you, yes, we have long lived credentials that we do provide to the POS, they are able to access S3, but they're only able to, they're only able to list all our updates that's meant to be sort of public again, if those credentials are stolen, but also credentials that they, that are public pretty much public, but they only allow users to upload to our backup. Okay. Well, the risk factor over there is just that people can upload garbage data, okay? 
+
+1:07:07 | Aries
+Sorry, I just left my glasses. I'm sorry, one second. 
+
+1:07:09 | Fozail
+Okay. 
+
+1:07:16 | Fozail
+You're talking about, right? Matthew, the two updates and backups that we're talking about? 
+
+1:07:21 | Aries
+All right. So, okay. No, I appreciate that. So, it's not, the blast radius is a little bit more. It sounds like it's a little bit more. It's. 
+
+1:07:28 | Fozail
+very locked down. We are our keys that are, they are technically public. Those Amazon keys are public. They're not rotated because they don't need to be rotated, right? We have done it in a way where, well. 
+
+1:07:40 | Aries
+The risk is lower. So, so yeah, it's low. It's not zero. It's not risk free. But, yeah. Okay. Okay. So, from my perspective, like I said, I will fill out these questions. I'll fill out the answers based on the discussion. What I'll also do is I'll kind of create. So, the standard doc from Aws is like pretty text heavy. I like to create something that's a little bit more palatable. And, and I think what would make sense is we schedule another hour next week to go through as much of the other pillars as we can. And whatever's left over, we schedule another hour after that usually full transparency, like a full war takes like it's about three to four hours of customer time depending on how complicated things are, sometimes more, sometimes less. And then, you know, just like a day on my side two days, to fill out the questionnaires. And then the same thing, I like to present back a document that's actually readable like a couple of pages, with the high impact. So, this is what we saw is what she needs to do versus the a full war report with all the pillars filled out is like 300 pages. It's no one's going to read that. So, how does that sound? Does that sound good? 
+
+1:08:50 | Fozail
+That sounds that sounds good to me. Yeah. 
+
+1:08:52 | Aries
+On. Okay. So, Tommy, are you still, I don't know if Tommy stepped away or still with us, Tommy? 
+
+1:08:57 | Tommy
+Oh, I am lurking in the background. 
+
+1:09:00 | Aries
+Does that sound good based on? Did you want to coordinate the followup sessions? I just want to make sure you heard the last little bit there. 
+
+1:09:07 | Tommy
+Yeah, absolutely. So, one cool thing that's kind of, with our schedule is, we meet every two weeks, but when I first got introduced to y'all, I got a little excited and, I scheduled, I think two different meetings on the same week. We can continue that because what I think it was, a useful flow or we can extend one of those meetings to do both finops and continue this project or if you would like two separate meetings just to kind of keep our heads separate on it, you know, just however y'all, want to do it. I. 
+
+1:09:41 | Fozail
+Would I would separate finops from, our, well, our review right now just because it becomes a lot to remember and keep? 
+
+1:09:50 | Tommy
+Track of that's. Fine. Yeah, that's however y'all, want to do it. So, we will pick up this conversation or, the, or continue this. The next time we'll talk about. It will be the 20 second, and I'll change the title of that meeting just, to reflect that. 
+
+1:10:07 | Aries
+So, no, I want to, I mean, Fazal, Matthew, I want to meet with you guys next week to keep this process going. I don't see anything on the books. Is that possible? I think Tuesday? 
+
+1:10:19 | Fozail
+Generally is good for me. Tuesday, Thursday, it's Wednesdays always end up somehow being busier for me, so. 
+
+1:10:24 | Aries
+Tuesday, so, Tuesday, the only availability I have unfortunately, the thirteenth is 415 onwards, and I have a block from 10 to, I have a block from 10 am to 12, and then I have 415 onwards. 
+
+1:10:42 | Fozail
+Okay. How about? 
+
+1:10:43 | Aries
+Monday? Actually, Monday's much better. I could do what time works for you Monday, 
+
+1:10:48 | Fozail
+I would say, let's do something from one PM onwards. 
+
+1:10:54 | Aries
+I could carve out. I could do one to one 30. Is that good? Half an hour? Yeah, sure. No, no one to, sorry, one to two 30. My apologies. Yes, yes, one to two 30. Sorry. Okay, more continued. 
+
+1:11:06 | Fozail
+And Fazal. 
+
+1:11:08 | Aries
+Matthew… Tommy and I'll put Anthony on here as optional? 
+
+1:11:15 | Fozail
+Okay. Description. 
+
+1:11:21 | Aries
+Yeah. 
+
+1:11:30 | Aries
+So, that's for Monday, the twelfth one to one 31. Sorry, geez I keep saying that one to two 30. So cluster. 
+
+1:11:39 | Fozail
+Work continued? 
+
+1:11:40 | Aries
+Okay. I just updated the name, so, Tommy, you should get an invite for that as well. 
+
+1:11:44 | Tommy
+Oh, yeah. 
+
+1:11:46 | Fozail
+And, okay. 
+
+1:11:48 | Aries
+And, okay, we have, I would say 15 minutes left. I know we wanted to kind of dig into some of the cost stuff that we've we, that, that's resulting from Colette, Anthony did message us. Unfortunately, Anthony had to drop so he couldn't join us, to deep dive in. So, my take here all my understanding of the situation and feel free to correct me if there's something I'm missing is the costs are too high. In fact, the specifically on ecs, fargate, the, it's I think it's something like 700 a month when our original forecast was like less than 400 a month. So I'm looking at. So, okay, there's two things here. One, I, we looked at the cost yesterday. We suspect, I suspect as well as Chris that Chris egloff, that the, because our original designer estimates didn't include those, the 10,000 plus documents which are getting indexed, that those, the process of indexing with the with even with titan, and RDS and the PG vector. It's still there's just higher computational costs to it. But that you don't have to index every time. Given that, I think I gotta dig in. I'll we'll do this on Monday if we have time or we can even do it. I'll do it with Anthony asynchronously is, I wanted to dig into, the cpu credentials? Sorry, not the credentials, the actual wait time. What I'm thinking to save money in the short term is we switch from fargate to ec two instance launch option. So it's still ecs, it's just in a fixed instance. And the specific model I was thinking, let me look up my notes here. I think it's a C5 that's what I was thinking. Yeah. 
+
+1:13:37 | Fozail
+We use C5 extensively actually. 
+
+1:13:39 | Aries
+Yeah, I was thinking let's do a, what did I write here? We actually even. 
+
+1:13:47 | Fozail
+Had good experience with C5 a sometimes. Yeah. 
+
+1:13:50 | Aries
+C5 actually, C5 a is even cheaper go with C5 a and… I don't know where my notes went. But long story short, yeah, we basically switch to a, at least eight to six gigs of ram and at least eight cores. And that should be enough to like, I don't know. I'm kind of like ballparking it too, cause, that will save you money right away. I think a C5 costs like 152 100 a month. Yeah. And you can, and you can fix that and we can get rid of the burst as well, in the short term. Just because I don't know, what the ratifications would be on the architecture if we have part of it running is ec two, and then another part of which is bursting into fargate. Technically, it shouldn't be an issue, but we architected the whole thing to prevent, any race conditions so you can scale it out. That's the first step. I'm waiting to just hear back from Chris to see what, his thoughts are on that. And then we'll have to schedule some time, to either help you guys make the change or we'll. 
+
+1:14:56 | Fozail
+well, I don't mind doing the change as long as like for me, it's really just understanding like why the clock is so high to begin with. Yeah, it's a little big surprise. Like, cause I thought like, I just thought that, you know, it would operationally the containers we have don't like maybe training time, it needs to burst up whatever, but seems to have a consistent baseline of almost what like 17 dollars a day? And that seems high, you know? So that's why I was like, well, can we maybe scale it down during when we're not doing the computationally intensive things. You know what I mean? So, that was my biggest question I really had, I. 
+
+1:15:35 | Aries
+I think the fargate cost, like I said, I just think it got, I think because the scale of the like, we labbed and we've deployed this solution, it, it's not expensive. It's I think, but we also didn't have it wired up to PG vector, with all that indexing. And, but in my mind there's either there might be a misconfiguration, which I'm pretty sure is not the case, cause we've got this deployed that the same code base which is deployed into your environment is the same way we're deploying to other environments. So, and we're not seeing the same impact there. But what we did for you, is that semantic search, which is good. I'm glad it's working but I think, the trade off we didn't anticipate was the higher cpu. Cause remember every time you're going out there, it's having to go out and do a little bit more computational and on the fargate product because it's billing you per cpu. Like, it doesn't care. It's like it gives you, the memory is fixed, but the cpu can go to whatever metric you want it to be. And I think, if it's consuming too much especially at idle, then the best thing is to constrain it with just a simple ec two instance. And then that way, 
+
+1:16:44 | Fozail
+for me really surprising at idle. I mean, the one thing if I see a spike, you know, during let's say if I saw 17 dollars a day and drop to five on the weekend, I'd be like, you know, what it's being used? Fine. It's just consistently that. So I think it's a baseline situation, which is why I was a bit. 
+
+1:17:00 | Aries
+Yeah. Well, another thing is it should be scaling to zero as well. It like technically no one's logging into it and there's no. 
+
+1:17:08 | Fozail
+We're locked out anyway of all the models for 30 days as, you know, so. 
+
+1:17:12 | Aries
+So, okay. So, yeah. So, so. 
+
+1:17:15 | Fozail
+Let's. 
+
+1:17:17 | Aries
+I want, the model thing. I'm not getting positive feedback regarding us being able to the based on my understanding, and all. And I wouldn't you know, this is developing quickly but I got a note from the CEO saying our CEO, Christian, saying the last time he got and this is before we went into holidays. So things could change this month was anthropic. Is the pricing on bedrock is the same as the pricing on anthropics own website, right? So if you think about it for us to resell that anthropics making less money through Amazon, then they would directly from, you know, people like yourself going directly to them. So for us as a reseller, where we get like a small amount of margin based on the resale amount. I, it's like Amazon. I guess there's just not enough. The juice isn't worth the squeeze for anthropic. So, so the response I'm getting is anthropic is only prioritizing multi 1,000,000 dollar PS deals which is where the anthropic usage is going to be high. Like we're talking over a 1,000,000 a year, which is, which seems like an absurd like to me when I hear that, I'm like, okay, I don't know that you're just telling me majority people are not going to be using this then because the reseller model is like we everything you consume, we're billing you for it, but we have to pay that ourselves. If we're going to be, if we're going to start locking things out, that's it's just it's a bit of a strange scenario. So, while I was hoping to have more positive news or insight, it seems like it's the opposite. To be quite honest. I just want to be transparent. So, my same advice, the document I sent over to you guys before the holidays, nothing's changed. Like if you really need access to anthropic, you absolutely can go directly to anthropic sign up for them and get their API key and just integrate it. Like all the stuff we set up for you. It doesn't care. It's like, yeah, just give us the API key that's all it needs as long as it has access to, the API of the inference provider. I mean, you could even use other providers there's like there's grok, 
+
+1:19:23 | Fozail
+yeah, I wouldn't mind just like if we're not gonna get prioritized, and right now, the cost was not that high and his cost is basically the same. I really see no issue. I'm just, I mean, maybe Amazon might not like that. 
+
+1:19:39 | Aries
+Amazon doesn't care. They're just like it's not like at the end of the day, you guys have a business to run. You're getting the most value out of opus, keep using opus. It's expensive. It's definitely like, you know, it costs like 15 bucks per 1,000,000 tokens, output versus like the one or two dollars coming out of the other models. But if you feel like it's that much, you're getting that much more fidelity out of it, use it 100 percent, it's. 
+
+1:20:01 | Fozail
+just a lot of usage. We can get out of it before the company says it's not worth. 
+
+1:20:06 | Aries
+The cost good. And. 
+
+1:20:09 | Fozail
+So really for us, like if we can get the adoption right now that we're in one of our handoffs, adoption was still low and this is not really helpful right now. I'm a bit worried because if we don't get this out properly again, like I was never working, we don't have to use it, it's a crappy thing you guys built. So for me like if it means now that I go with Fred and we create an unswapping account or heck, I wouldn't throw in gemini in there. You know, we can do those two together, put the model back in and then get people to use it again. I think it's worth it because right now, again, our bedrock bill when we were quote unquote using it a lot was like three dollars a month. I don't care like good. I'm. 
+
+1:20:50 | Aries
+happy to hear that. I think it can really the. 
+
+1:20:52 | Fozail
+Bill can go as high as like 300 before people started being like, are we getting value out of this? So? Okay. So, I. 
+
+1:21:02 | Aries
+the next steps, the next phases and this is what I was going to present you to you guys in the future in the next few weeks was so we've had the demand to connect open web UI, these models to slack. That's that's a clear thing we're working on. So, so being able to bring Colette into slack is I think gonna make things easier because I think your users right now all work in slack, right? Yeah. So, if they can just like at Colette or message Colette directly, I think you probably get ins like overnight like people just they don't have to log into another tool and blah blah, blah, it's like boom, you just directly start chatting if you can upload documents into slack. All of that sync. So there is a library I found we're working with it, to evaluate it further. I'm gonna actually today, I'm having a call with nadale, she scheduled time with me as well. I'm gonna keep an open dialogue with her and any other users. I'm gonna ask her if there's anybody else on your team who you feel like, you know, could benefit from talking to me, giving feedback. I'll extend that. It's really important to us as well just to make sure that this stuff is successful. In my experience, it's it is successful because it's so useful. It's just a matter of us doing what we have to do to get it to the users. We have to meet the users where they are, even though we might have great technology if it's not presented in a way that's palatable, and ingestible. Then they're not going to, they're never going to get a chance to see it really helpful. 
+
+1:22:26 | Fozail
+Thing right now is that we sort of hold the keys especially Fred, where Fred's like I'm going to start with my new people, go talk to them first. Go talk to Colette first. That was the reason we created it to avoid having stuff getting escalated. Yeah, and we start getting garbage escalated. We're gonna be like, well, go figure it out with Colette before you come bother us, you know, yeah, which we want to just be sure that it's working right now. One thing. So, I'd say low hanging fruit right now. Let's maybe even a half an hour session. Me and me, Fred, and, you put on our credit card details, create gemini, create opus because I want to try gemini. I've heard great things about them for the past two months now. 
+
+1:23:02 | Aries
+If we, 
+
+1:23:02 | Fozail
+add gemini, we add cloud, we add those couple models. Honestly. At this point, we can almost put, Nadal has kept saying Amazon models suck. And so I'm not gonna, I'm. 
+
+1:23:11 | Aries
+just like it's cheap. 
+
+1:23:13 | Fozail
+Right now, I'd rather pay the money to get people hooked. It's like a drug. 
+
+1:23:16 | Aries
+I got you. I hear you. Yeah, yeah, I. 
+
+1:23:18 | Fozail
+Really want to get people hooked. So for me, let's just throw money at it too to get people on the good models, yes? Matthew. 
+
+1:23:24 | Mathieu
+Yeah. And also bedrock is really cheap, like I use bedrock extensively. 
+
+1:23:31 | Fozail
+Doing image. 
+
+1:23:32 | Mathieu
+Recognition and stuff like that in batch from all over. 
+
+1:23:35 | Fozail
+The. 
+
+1:23:36 | Mathieu
+the knowledge base like multiple times. And it was like 15 bucks for last month. So didn't understand. So we have this 700 100 dollar infrastructure. So to use large angle language models, I think we can afford, the best ones. A. 
+
+1:23:53 | Aries
+100 percent. That's my point. So. 
+
+1:23:54 | Fozail
+Again, if we can't get opus and I'm sorry, if we can't get on tropic or gemini models. Let's create an account, let's get in aries anytime if you don't mind, I'd like doing this one, no. 
+
+1:24:05 | Aries
+Of course, I don't know. I'd be happy to, I'd be happy to extend my time. I. 
+
+1:24:09 | Fozail
+Think it's gonna be like half an hour if it's a matter of configuring it on production and then let's just add those models and we'll just copy paste the system front, connect that knowledge base to that. And then, you know, yeah. 
+
+1:24:19 | Aries
+Yeah, yeah, absolutely. In fact, yeah, yeah, you could clone, you don't even have to copy paste anything. You just clone the model. And underneath it, you just pick a different foundational model that backs it. So, yes, absolutely. Let's do that. We'll do that on anthropic. We'll do it on gemini. Any any time you guys want. I mean independently, you guys can just go and sign up yourselves. So just make sure you sign up and get that. And then honestly, you guys can add the like, I mean, I don't have access to your environment, but, if I flip over here, I'll just show you guys like I have my lab here. If I go to, sorry, you got to go to the admin panel. Yeah. And then you go to settings. 
+
+1:25:00 | Mathieu
+And you go. 
+
+1:25:01 | Aries
+To connections here. Yeah. Okay. So here here's, my I'm running my bedrock access gateway locally that's what this is. But I, you can see I also have it connected to grok as well. I'm grabbing models from there. So to add another connection, you just put in, the base URL. So, so gemini, actually, I gotta check, I think gemini does present itself through an open AI compatible API. I would confirm that, but I know opus does for sure. So you just put in your base URL from opus. You put your API token here. Is it per? 
+
+1:25:34 | Fozail
+Model or is it going to be for anthropic in general? So. 
+
+1:25:37 | Aries
+This, this model, this provider type is just, it's really just looking to the API spec, the models, it'll automatically cascade. So you can leave all of this empty. And, after you press save, you would then go into your models list and you would see, I mean these are coming from, these are coming from Amazon. So ignore these. But you would see, the models all showing up here, but. 
+
+1:26:00 | Fozail
+How would they differentiate themselves? Because already, we may have had other ones, right? And I see times. 
+
+1:26:07 | Aries
+Yeah, that's a good point. They'll have different names. You kind of have to pay attention to the, if it makes it really difficult, what you could do is you could disable the ones here. We could disable. 
+
+1:26:18 | Fozail
+all the Amazon ones. Yeah. 
+
+1:26:20 | Aries
+You could just disable all the Amazon ones that aren't working, disable all the anthropic ones on Amazon. You got to go and, click. Another thing. I think we have a script which is doing this as well. You can always take backups by the way of your database. This is really the main thing for all things open web UI. If you were to lose everything as long as you have this database, you could restore the entire, all your configurations, all your models, everything from this even. 
+
+1:26:44 | Fozail
+The config and. 
+
+1:26:44 | Aries
+everything. Yeah, everything. And you can export the config as well. See here, you can download it as a flat Json as well. 
+
+1:26:53 | Mathieu
+So, I mean, we can, I mean, maybe we. 
+
+1:26:54 | Fozail
+could just do that. We don't even need you if we run into problems. We'll. 
+
+1:26:57 | Aries
+yeah, that's what I'm saying like I'm happy to, I'm happy to facilitate, but it really is. I just want to show you. It is a simple process. 
+
+1:27:02 | Fozail
+I'll do that. And then I'll re sync with Fred and Adele as well because I, for me like we spent, you know, we spent a lot of time spent a lot of resources. I want it to be used and Fred is already thinking about vtu and there's no way it's going to work for vtu because it's not working for Vu, can? 
+
+1:27:17 | Aries
+I, there's one more thing. I know. I don't if you guys are okay to go over just for one more minute, the other thing is you guys use Freshdesk for your ticket responses right now? No. 
+
+1:27:25 | Fozail
+Zoho. 
+
+1:27:26 | Aries
+Zoho. Sorry. So in zoho, I wanted to also pilot connecting Colette to zoho. So when tickets come in, there's a stub which sends the whole content to the ticket to Colette with maybe a prompt. And then Colette's response is already dumped in. So that's before. So when the first, when the first agent looks at the ticket, there's already a Colette response in there internal as an internal node? 
+
+1:27:47 | Fozail
+Okay. I know, Matthew didn't deploy it to prod. But in dev, you tested the live population or knowledge base, right? Matthew, 
+
+1:27:57 | Mathieu
+oh, it's in prod. Oh, 
+
+1:27:59 | Aries
+it's in prod. Oh, nice. Yeah, dev said. 
+
+1:28:00 | Mathieu
+Fred said do everything in prod? Because I want to look at it. 
+
+1:28:04 | Fozail
+Oh, so we already made a change. I don't know if, you know, our knowledge bases are updated live. 
+
+1:28:08 | Mathieu
+Yeah, yeah. 
+
+1:28:09 | Aries
+That's so are you pulling it? You're not pulling it through Colette, though you're just doing it through zoho. I guess, right? Yeah. 
+
+1:28:16 | Mathieu
+I'm pulling all the content. Well, first phase was the knowledge base. So I have a multiple processing like I'm actually using nova to remove all the crap and generate the markdown and also get the PDFS extract the text from the PDF. Yeah, and also the images. So we have a short description on what's going on the image because there's a lot of images in the knowledge base pointing at stuff. So I thought it was important. So this is automated. So every night at one one am, we look at the modification date of the articles in zoho knowledge base. And if it does, we update it into the open web UI knowledge base. And last Friday I did the tickets. So for the tickets, same principle, we just, I'm… doing a filtering of like all the tickets because there's a lot of them. Yeah. And basically, yeah, I pipe in through a nova two and say, just detect if there's a important information and summarize it. And so far it looks good. I'm just fighting a bit with the open web UI, to use the proper citation format for articles and tickets so that it's clickable and then dimension it. So it does it one of two times it does it right? But I was thinking maybe looking into functions to open web UI to customize the results because right now the results is all over the place. And also we still have those only those four models available actually three and it's nova one. So I saw that you had a lot of models and I, it would be fun to be experiment with all the other ones to see like what I saw your note about updating the environmental? 
+
+1:30:35 | Anthony
+Variable of. 
+
+1:30:36 | Mathieu
+Ecs and doing mapping. I found the page about environmental variable on ecs, but I didn't find out how to update them. 
+
+1:30:54 | Mathieu
+For me personally, I would like to experiment with all the models to see what they're capable of. So that that's one update that you asked for us to do it for us. So that in the end, I think we're going to go with entropic, maybe, gemini, but it's more for my internal use and stuff starting to use bedrock a lot for a lot of stuff like… scripting automating stuff. So it would be nice to be able to test them to see their capabilities. So, yeah, just modify the… does the mapping, yep, and maybe focus on the Canadian availability. 
+
+1:31:50 | Anthony
+So. 
+
+1:31:50 | Mathieu
+I think as a policy, I think we want to run everything in central. So I know that it's a lot less models, yeah, but at the same time, if we go the direct way with entropic and gemini, what's left in bedrock, we can use for smaller tasks. But, yeah. 
+
+1:32:11 | Anthony
+Okay. Listen you guys. 
+
+1:32:13 | Aries
+Have to do whatever makes sense for you guys. And I want you to experiment from our side. We'll unlock all the models. And yes, I'll I'm waiting for Chris to just make the change. I want. Again, I think we, what we did is we just put in the specific models we want to just unlock and also all of them show up the same way it does when I just showed you in my lab. So give me, yeah, give me, Chris said he was working on that. Let me, let me get an update with them. But by next week, we're talking on Monday, I'll have a better update around, how to make that change for you guys. Obviously, from our perspective, we're incentivized to keep you on bedrock, but I also like, I don't I want you like gemini anthropic, they're not on bedrock. So what am I? Well, you gotta go to the source and get them. And if you really like those models, I personally love gemini as well. No one from Aws is here so I can say that. 
+
+1:33:02 | Fozail
+The other. 
+
+1:33:03 | Mathieu
+part was wondering is upgrading open web UI itself because every time I log in, I got this message at the. 
+
+1:33:11 | Aries
+Top right? 
+
+1:33:12 | Mathieu
+Corner. So like, I know like I have to upgrade to change the image and then regenerate the container. But since it's in production, I didn't really want to do it. So if you could add like clear instructions on how to do it so that we don't disrupt production. Yeah, there. 
+
+1:33:45 | Aries
+Simple process. I think there's you just have to pull the latest image, but I'll double check with them because we're pulling. We're pulling the image itself from open web UI zone, container registry on GitHub container registry. So. 
+
+1:33:57 | Mathieu
+I. 
+
+1:33:59 | Aries
+think that's the, because, all the configuration is ephemeral, but I'll check, I'll have answers for both of these things on next week? Okay. No, I know we've gone over. I want to, I want to be, I mean, 
+
+1:34:10 | Fozail
+we're just a lot of improvements and we can't do that. But for me, Ari's, at least short term fin ops work. It'd be good to know how we can reduce that. Like I said, we want to burst up the AI cost. I don't care. 
+
+1:34:21 | Mathieu
+Yeah, infrastructure. 
+
+1:34:22 | Fozail
+Cost the basic compute. Yeah. 
+
+1:34:28 | Aries
+So, yeah, let me just, I want to get it down as soon as possible, but at the same time, I don't want to create like a special snowflake in your environment that I have to. Now, it's gonna be difficult for me to reconcile. So if we can, if this month, if it's okay to keep the keep things as is I'm going to try to get a solution within two weeks. How about that? I think that's fine. I just don't want to, by the. 
+
+1:34:49 | Fozail
+End of the month, we can have an idea of how we can improve that cost. I'm happy with that because now we're at like, yeah, if we can have it by the end of the month, that'd be great because also, it stops us from always, it stops us from running, keeping a long running dev instance, but I cannot justify to the company and be like, hey, I'm gonna pay 700 dollars a month to keep a dev instance. We want to try new things. I mean, so, so, yeah. 
+
+1:35:11 | Aries
+That's yeah, I actually, you know what? I just was just chatting with Chris. He's, he's Chris is saying if you just redeploy the cdk stack, I'm like, wait, I wrote this down in the playbook for you guys. So. 
+
+1:35:25 | Mathieu
+The handoff documentation. 
+
+1:35:27 | Aries
+There should be something in here about updating. 
+
+1:35:31 | Anthony
+infrastructure standard. 
+
+1:35:32 | Mathieu
+Operating procedures. 
+
+1:35:35 | Anthony
+Scaling monitoring. 
+
+1:35:37 | Aries
+Store, no, I don't have anything for updates. So I'll update. Okay. So I will clarify this process with Chris and I'll include in the documentation and I'll update it. Like I said, just, give me a week or two. I'm with you number one priority. Let's get the cost down on infra, and let's explore how we can get access to more foundational models and all the other things around the slack and zoho stuff. We'll continue to thread there. And next week, we will continue our process of doing a full war. And the outcome of this is I will submit the small war just for the security side and I'll send that to you guys if not by today by tomorrow. 
+
+1:36:13 | Fozail
+Sounds good. Thank you so much. Awesome. All right. 
+
+1:36:15 | Aries
+Tommy, why don't we went over anything? Is that anything for your side? Nope. All great. I think this is really productive. Thank you all for your time today talk. 
+
+1:36:23 | Fozail
+To you guys later. 

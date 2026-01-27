@@ -1,0 +1,27 @@
+┌─────────────────┐       ┌──────────────────┐     ┌─────────────────────┐
+│  Transcript(s)       │────▶│  Info Extraction       │────▶│  Coverage Analysis  │
+│  (.txt files)        │       │  & Structuring           │     │  (per pillar)       │
+└─────────────────┘       └──────────────────┘     └─────────────────────┘
+                                                                 │
+                                    ┌─────────────────────┴─────────────────────┐
+                                    ▼                                           ▼
+                        ┌───────────────────┐                      ┌────────────────────┐
+                        │ Insufficient Info       │                      │ Sufficient Info          │
+                        │ → Notify user           │                      │ → Continue               │
+                        │ → Partial review?       │                      └─────────┬──────────┘
+                        └───────────────────┘                                   │
+                                                                                        ▼
+                                                          ┌──────────────────────────────┐
+                                                          │  Answer Generation                    │
+                                                          │  - Answer + Justification             │
+                                                          │  - Confidence score                   │
+                                                          │  - Supporting quotes                  │
+                                                          │  - Notes for WAT                      │
+                                                          └──────────────┬───────────────┘
+                                                                         │
+                                              ┌──────────────────────────┼──────────────────────────┐
+                                              ▼                          ▼                          ▼
+                                   ┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
+                                   │  Report (docx)         │      │  WAT Answers           │      │  Future: API to       │
+                                   │  Executive style       │      │  (.txt export)         │      │  WAT directly         │
+                                   └──────────────────┘      └──────────────────┘      └──────────────────┘

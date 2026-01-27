@@ -1,0 +1,796 @@
+{
+  "framework_version": "2024",
+  "pillars": [
+    {
+      "id": "operational_excellence",
+      "name": "Operational Excellence",
+      "code": "OPS",
+      "description": "The ability to support development and run workloads effectively, gain insight into their operations, and to continuously improve supporting processes and procedures to deliver business value.",
+      "questions": [
+        {
+          "id": "OPS01",
+          "question": "How do you determine what your priorities are?",
+          "best_practices": [
+            "Evaluate external customer needs",
+            "Evaluate internal customer needs",
+            "Evaluate governance requirements",
+            "Evaluate compliance requirements",
+            "Evaluate threat landscape",
+            "Evaluate tradeoffs",
+            "Manage benefits and risks"
+          ],
+          "keywords": ["priorities", "business objectives", "compliance", "governance", "risk", "tradeoffs"]
+        },
+        {
+          "id": "OPS02",
+          "question": "How do you structure your organization to support your business outcomes?",
+          "best_practices": [
+            "Resources have identified owners",
+            "Processes and procedures have identified owners",
+            "Operations activities have identified owners responsible for their performance",
+            "Team members know what they are responsible for",
+            "Mechanisms exist to identify responsibility and ownership",
+            "Mechanisms exist to request additions, changes, and exceptions"
+          ],
+          "keywords": ["organization", "ownership", "responsibility", "team structure", "accountability"]
+        },
+        {
+          "id": "OPS03",
+          "question": "How does your organizational culture support your business outcomes?",
+          "best_practices": [
+            "Executive sponsorship",
+            "Team members are empowered to take action",
+            "Escalation is encouraged",
+            "Communications are timely, clear, and actionable",
+            "Experimentation is encouraged",
+            "Team members are enabled and encouraged to maintain and grow their skill sets"
+          ],
+          "keywords": ["culture", "empowerment", "escalation", "communication", "experimentation", "skills", "training"]
+        },
+        {
+          "id": "OPS04",
+          "question": "How do you design your workload so that you can understand its state?",
+          "best_practices": [
+            "Implement application telemetry",
+            "Implement and configure workload telemetry",
+            "Implement user activity telemetry",
+            "Implement dependency telemetry",
+            "Implement transaction traceability"
+          ],
+          "keywords": ["observability", "telemetry", "monitoring", "tracing", "logging", "metrics"]
+        },
+        {
+          "id": "OPS05",
+          "question": "How do you reduce defects, ease remediation, and improve flow into production?",
+          "best_practices": [
+            "Use version control",
+            "Test and validate changes",
+            "Use configuration management systems",
+            "Use build and deployment management systems",
+            "Perform patch management",
+            "Share design standards",
+            "Implement practices to improve code quality",
+            "Use multiple environments",
+            "Make frequent, small, reversible changes",
+            "Fully automate integration and deployment"
+          ],
+          "keywords": ["CI/CD", "deployment", "version control", "testing", "automation", "code quality", "environments"]
+        },
+        {
+          "id": "OPS06",
+          "question": "How do you mitigate deployment risks?",
+          "best_practices": [
+            "Plan for unsuccessful changes",
+            "Test deployments",
+            "Use parallel environments",
+            "Deploy using immutable infrastructure",
+            "Automate testing and rollback"
+          ],
+          "keywords": ["deployment", "rollback", "blue-green", "canary", "immutable infrastructure", "testing"]
+        },
+        {
+          "id": "OPS07",
+          "question": "How do you know that you are ready to support a workload?",
+          "best_practices": [
+            "Ensure personnel capability",
+            "Ensure consistent review of operational readiness",
+            "Use runbooks to perform procedures",
+            "Use playbooks to investigate issues",
+            "Make informed decisions to deploy systems and changes"
+          ],
+          "keywords": ["runbooks", "playbooks", "operational readiness", "training", "documentation"]
+        },
+        {
+          "id": "OPS08",
+          "question": "How do you understand the health of your workload?",
+          "best_practices": [
+            "Identify key performance indicators",
+            "Define workload metrics",
+            "Collect and analyze workload metrics",
+            "Establish workload metrics baselines",
+            "Learn expected patterns of activity for workload",
+            "Alert when workload outcomes are at risk",
+            "Alert when workload anomalies are detected",
+            "Validate the achievement of outcomes and the effectiveness of KPIs and metrics"
+          ],
+          "keywords": ["KPIs", "metrics", "baselines", "alerting", "anomaly detection", "dashboards"]
+        },
+        {
+          "id": "OPS09",
+          "question": "How do you understand the health of your operations?",
+          "best_practices": [
+            "Identify key performance indicators",
+            "Define operations metrics",
+            "Collect and analyze operations metrics",
+            "Establish operations metrics baselines",
+            "Learn expected patterns of activity for operations",
+            "Alert when operations outcomes are at risk",
+            "Alert when operations anomalies are detected",
+            "Validate the achievement of outcomes and the effectiveness of KPIs and metrics"
+          ],
+          "keywords": ["operations metrics", "SLAs", "SLOs", "operational health", "incident metrics"]
+        },
+        {
+          "id": "OPS10",
+          "question": "How do you manage workload and operations events?",
+          "best_practices": [
+            "Use a process for event, incident, and problem management",
+            "Have a process per alert",
+            "Prioritize operational events based on business impact",
+            "Define escalation paths",
+            "Enable push notifications",
+            "Communicate status through dashboards",
+            "Automate responses to events"
+          ],
+          "keywords": ["incident management", "event management", "escalation", "alerting", "automation", "dashboards"]
+        },
+        {
+          "id": "OPS11",
+          "question": "How do you evolve operations?",
+          "best_practices": [
+            "Have a process for continuous improvement",
+            "Perform post-incident analysis",
+            "Implement feedback loops",
+            "Perform knowledge management",
+            "Define drivers for improvement",
+            "Validate insights",
+            "Perform operations metrics reviews",
+            "Document and share lessons learned",
+            "Allocate time to make improvements"
+          ],
+          "keywords": ["continuous improvement", "post-mortem", "retrospective", "lessons learned", "feedback loops"]
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "code": "SEC",
+      "description": "The ability to protect data, systems, and assets to take advantage of cloud technologies to improve your security.",
+      "questions": [
+        {
+          "id": "SEC01",
+          "question": "How do you securely operate your workload?",
+          "best_practices": [
+            "Separate workloads using accounts",
+            "Secure account root user and properties",
+            "Identify and validate control objectives",
+            "Keep up to date with security threats",
+            "Keep up to date with security recommendations",
+            "Automate testing and validation of security controls in pipelines",
+            "Identify and prioritize risks using a threat model",
+            "Evaluate and implement new security services and features regularly"
+          ],
+          "keywords": ["account separation", "root user", "security controls", "threat modeling", "security automation"]
+        },
+        {
+          "id": "SEC02",
+          "question": "How do you manage identities for people and machines?",
+          "best_practices": [
+            "Use strong sign-in mechanisms",
+            "Use temporary credentials",
+            "Store and use secrets securely",
+            "Rely on a centralized identity provider",
+            "Audit and rotate credentials periodically",
+            "Leverage user groups and attributes"
+          ],
+          "keywords": ["identity", "IAM", "SSO", "MFA", "credentials", "secrets management", "federation"]
+        },
+        {
+          "id": "SEC03",
+          "question": "How do you manage permissions for people and machines?",
+          "best_practices": [
+            "Define access requirements",
+            "Grant least privilege access",
+            "Establish emergency access process",
+            "Reduce permissions continuously",
+            "Define permission guardrails for your organization",
+            "Manage access based on lifecycle",
+            "Analyze public and cross-account access",
+            "Share resources securely within your organization",
+            "Share resources securely with a third party"
+          ],
+          "keywords": ["permissions", "least privilege", "access control", "IAM policies", "SCPs", "resource sharing"]
+        },
+        {
+          "id": "SEC04",
+          "question": "How do you detect and investigate security events?",
+          "best_practices": [
+            "Configure service and application logging",
+            "Analyze logs, findings, and metrics centrally",
+            "Automate response to events",
+            "Implement actionable security events"
+          ],
+          "keywords": ["logging", "CloudTrail", "GuardDuty", "Security Hub", "SIEM", "detection", "investigation"]
+        },
+        {
+          "id": "SEC05",
+          "question": "How do you protect your network resources?",
+          "best_practices": [
+            "Create network layers",
+            "Control traffic at all layers",
+            "Automate network protection",
+            "Implement inspection and protection"
+          ],
+          "keywords": ["VPC", "security groups", "NACLs", "WAF", "Shield", "network segmentation", "firewall"]
+        },
+        {
+          "id": "SEC06",
+          "question": "How do you protect your compute resources?",
+          "best_practices": [
+            "Perform vulnerability management",
+            "Reduce attack surface",
+            "Implement managed services",
+            "Automate compute protection",
+            "Enable people to perform actions at a distance",
+            "Validate software integrity"
+          ],
+          "keywords": ["patching", "vulnerability scanning", "hardening", "EC2", "Lambda", "containers", "AMI"]
+        },
+        {
+          "id": "SEC07",
+          "question": "How do you classify your data?",
+          "best_practices": [
+            "Identify the data within your workload",
+            "Define data protection controls",
+            "Automate identification and classification",
+            "Define data lifecycle management"
+          ],
+          "keywords": ["data classification", "sensitive data", "PII", "data discovery", "Macie", "data lifecycle"]
+        },
+        {
+          "id": "SEC08",
+          "question": "How do you protect your data at rest?",
+          "best_practices": [
+            "Implement secure key management",
+            "Enforce encryption at rest",
+            "Automate data at rest protection",
+            "Enforce access control",
+            "Use mechanisms to keep people away from data"
+          ],
+          "keywords": ["encryption at rest", "KMS", "key management", "S3 encryption", "EBS encryption"]
+        },
+        {
+          "id": "SEC09",
+          "question": "How do you protect your data in transit?",
+          "best_practices": [
+            "Implement secure key and certificate management",
+            "Enforce encryption in transit",
+            "Automate detection of unintended data access",
+            "Authenticate network communications"
+          ],
+          "keywords": ["encryption in transit", "TLS", "SSL", "certificates", "ACM", "HTTPS"]
+        },
+        {
+          "id": "SEC10",
+          "question": "How do you anticipate, respond to, and recover from incidents?",
+          "best_practices": [
+            "Identify key personnel and external resources",
+            "Develop incident management plans",
+            "Prepare forensic capabilities",
+            "Automate containment capability",
+            "Pre-provision access",
+            "Pre-deploy tools",
+            "Run game days"
+          ],
+          "keywords": ["incident response", "forensics", "game days", "containment", "recovery", "IR plan"]
+        }
+      ]
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability",
+      "code": "REL",
+      "description": "The ability of a workload to perform its intended function correctly and consistently when it's expected to.",
+      "questions": [
+        {
+          "id": "REL01",
+          "question": "How do you manage service quotas and constraints?",
+          "best_practices": [
+            "Aware of service quotas and constraints",
+            "Manage service quotas across accounts and regions",
+            "Accommodate fixed service quotas and constraints through architecture",
+            "Monitor and manage quotas",
+            "Automate quota management",
+            "Ensure that a sufficient gap exists between the current quotas and the maximum usage"
+          ],
+          "keywords": ["service quotas", "limits", "constraints", "capacity planning"]
+        },
+        {
+          "id": "REL02",
+          "question": "How do you plan your network topology?",
+          "best_practices": [
+            "Use highly available network connectivity for your workload public endpoints",
+            "Provision redundant connectivity between private networks in the cloud and on-premises environments",
+            "Ensure IP subnet allocation accounts for expansion and availability",
+            "Prefer hub-and-spoke topologies over many-to-many mesh",
+            "Enforce non-overlapping private IP address ranges in all private address spaces where they are connected"
+          ],
+          "keywords": ["network topology", "VPC", "subnets", "connectivity", "Direct Connect", "VPN", "Transit Gateway"]
+        },
+        {
+          "id": "REL03",
+          "question": "How do you design your workload service architecture?",
+          "best_practices": [
+            "Choose how to segment your workload",
+            "Build services focused on specific business domains and functionality",
+            "Provide service contracts per API"
+          ],
+          "keywords": ["microservices", "service design", "API contracts", "monolith", "architecture"]
+        },
+        {
+          "id": "REL04",
+          "question": "How do you design interactions in a distributed system to prevent failures?",
+          "best_practices": [
+            "Identify which kind of distributed system is required",
+            "Implement loosely coupled dependencies",
+            "Make all responses idempotent",
+            "Do constant work",
+            "Make services stateless where possible"
+          ],
+          "keywords": ["distributed systems", "loose coupling", "idempotency", "stateless", "queues", "async"]
+        },
+        {
+          "id": "REL05",
+          "question": "How do you design interactions in a distributed system to mitigate or withstand failures?",
+          "best_practices": [
+            "Implement graceful degradation",
+            "Throttle requests",
+            "Control and limit retry calls",
+            "Fail fast and limit queues",
+            "Set client timeouts",
+            "Make services stateless where possible",
+            "Implement emergency levers"
+          ],
+          "keywords": ["circuit breaker", "retry", "timeout", "throttling", "graceful degradation", "bulkhead"]
+        },
+        {
+          "id": "REL06",
+          "question": "How do you monitor workload resources?",
+          "best_practices": [
+            "Monitor all components for the workload",
+            "Define and calculate metrics",
+            "Send notifications based on defined thresholds",
+            "Automate responses",
+            "Conduct reviews regularly"
+          ],
+          "keywords": ["monitoring", "CloudWatch", "metrics", "alarms", "notifications", "automation"]
+        },
+        {
+          "id": "REL07",
+          "question": "How do you design your workload to adapt to changes in demand?",
+          "best_practices": [
+            "Use automation when obtaining or scaling resources",
+            "Obtain resources upon detection of impairment to a workload",
+            "Obtain resources upon detection that more resources are needed for a workload",
+            "Load test your workload"
+          ],
+          "keywords": ["auto scaling", "elasticity", "load testing", "capacity", "demand"]
+        },
+        {
+          "id": "REL08",
+          "question": "How do you implement change?",
+          "best_practices": [
+            "Use runbooks for standard activities",
+            "Integrate functional testing as part of your deployment",
+            "Integrate resiliency testing as part of your deployment",
+            "Deploy using immutable infrastructure",
+            "Deploy changes with automation"
+          ],
+          "keywords": ["change management", "deployment", "automation", "runbooks", "testing", "immutable"]
+        },
+        {
+          "id": "REL09",
+          "question": "How do you back up data?",
+          "best_practices": [
+            "Identify and back up all data that needs to be backed up",
+            "Secure and encrypt backups",
+            "Perform data backup automatically",
+            "Perform periodic recovery of the data to verify backup integrity and processes"
+          ],
+          "keywords": ["backup", "recovery", "data protection", "AWS Backup", "snapshots", "replication"]
+        },
+        {
+          "id": "REL10",
+          "question": "How do you use fault isolation to protect your workload?",
+          "best_practices": [
+            "Deploy the workload to multiple locations",
+            "Automate recovery for components constrained to a single location",
+            "Use bulkhead architectures to limit scope of impact"
+          ],
+          "keywords": ["fault isolation", "multi-AZ", "multi-region", "bulkhead", "blast radius"]
+        },
+        {
+          "id": "REL11",
+          "question": "How do you design your workload to withstand component failures?",
+          "best_practices": [
+            "Monitor all components of the workload to detect failures",
+            "Fail over to healthy resources",
+            "Automate healing on all layers",
+            "Rely on the data plane and not the control plane during recovery",
+            "Use static stability to prevent bimodal behavior",
+            "Send notifications when events impact availability"
+          ],
+          "keywords": ["high availability", "failover", "auto-healing", "redundancy", "static stability"]
+        },
+        {
+          "id": "REL12",
+          "question": "How do you test reliability?",
+          "best_practices": [
+            "Use playbooks to investigate failures",
+            "Perform post-incident analysis",
+            "Test functional requirements",
+            "Test scaling and performance requirements",
+            "Test resiliency using chaos engineering",
+            "Conduct game days regularly"
+          ],
+          "keywords": ["chaos engineering", "game days", "fault injection", "testing", "resilience testing"]
+        },
+        {
+          "id": "REL13",
+          "question": "How do you plan for disaster recovery (DR)?",
+          "best_practices": [
+            "Define recovery objectives for downtime and data loss",
+            "Use defined recovery strategies to meet the recovery objectives",
+            "Test disaster recovery implementation to validate the implementation",
+            "Manage configuration drift at the DR site or region",
+            "Automate recovery"
+          ],
+          "keywords": ["disaster recovery", "RTO", "RPO", "DR strategy", "pilot light", "warm standby", "active-active"]
+        }
+      ]
+    },
+    {
+      "id": "performance_efficiency",
+      "name": "Performance Efficiency",
+      "code": "PERF",
+      "description": "The ability to use computing resources efficiently to meet system requirements, and to maintain that efficiency as demand changes and technologies evolve.",
+      "questions": [
+        {
+          "id": "PERF01",
+          "question": "How do you select the appropriate cloud resources and architecture patterns for your workload?",
+          "best_practices": [
+            "Learn about and understand available cloud services and features",
+            "Use guidance from your cloud provider or an appropriate partner to learn about architecture patterns and best practices",
+            "Factor cost into architectural decisions",
+            "Use policies or reference architectures",
+            "Use benchmarking to support your choices"
+          ],
+          "keywords": ["architecture patterns", "service selection", "benchmarking", "reference architecture"]
+        },
+        {
+          "id": "PERF02",
+          "question": "How do you select and use compute resources in your workload?",
+          "best_practices": [
+            "Evaluate the available compute options",
+            "Understand the available compute configuration options",
+            "Collect compute-related metrics",
+            "Determine the required configuration by right-sizing",
+            "Use available elasticity of resources",
+            "Re-evaluate compute needs based on metrics"
+          ],
+          "keywords": ["compute", "EC2", "Lambda", "containers", "right-sizing", "instance types", "Graviton"]
+        },
+        {
+          "id": "PERF03",
+          "question": "How do you select and use storage resources in your workload?",
+          "best_practices": [
+            "Understand storage characteristics and requirements",
+            "Evaluate available configuration options",
+            "Make decisions based on access patterns and metrics"
+          ],
+          "keywords": ["storage", "S3", "EBS", "EFS", "storage tiers", "IOPS", "throughput"]
+        },
+        {
+          "id": "PERF04",
+          "question": "How do you select and use database resources in your workload?",
+          "best_practices": [
+            "Understand data characteristics",
+            "Evaluate the available options",
+            "Collect and record database performance metrics",
+            "Choose data storage based on access patterns",
+            "Optimize data storage based on access patterns and metrics"
+          ],
+          "keywords": ["database", "RDS", "DynamoDB", "Aurora", "caching", "read replicas", "indexing"]
+        },
+        {
+          "id": "PERF05",
+          "question": "How do you configure your networking solution?",
+          "best_practices": [
+            "Understand how networking impacts performance",
+            "Evaluate available networking features",
+            "Choose appropriate dedicated connectivity or VPN for hybrid workloads",
+            "Leverage load-balancing and encryption offloading",
+            "Choose network protocols to improve performance",
+            "Choose your workload's location based on network requirements",
+            "Optimize network configuration based on metrics"
+          ],
+          "keywords": ["networking", "latency", "bandwidth", "CDN", "CloudFront", "Global Accelerator", "placement groups"]
+        },
+        {
+          "id": "PERF06",
+          "question": "How do you evolve your workload to take advantage of new releases?",
+          "best_practices": [
+            "Stay up-to-date on new resources and services",
+            "Define a process to improve workload performance",
+            "Evolve workload performance over time"
+          ],
+          "keywords": ["evolution", "new services", "modernization", "continuous improvement"]
+        },
+        {
+          "id": "PERF07",
+          "question": "How do you monitor your resources to ensure they are performing?",
+          "best_practices": [
+            "Record performance-related metrics",
+            "Analyze metrics when events or incidents occur",
+            "Establish KPIs to measure workload performance",
+            "Use monitoring to generate alarm-based notifications",
+            "Review metrics at regular intervals",
+            "Monitor and alarm proactively"
+          ],
+          "keywords": ["performance monitoring", "metrics", "KPIs", "alarms", "baselines"]
+        },
+        {
+          "id": "PERF08",
+          "question": "How do you use tradeoffs to improve performance?",
+          "best_practices": [
+            "Understand the areas where performance is most critical",
+            "Learn about design patterns and services",
+            "Identify how tradeoffs impact customers and efficiency",
+            "Measure the impact of performance improvements",
+            "Use various performance-related strategies"
+          ],
+          "keywords": ["tradeoffs", "caching", "read replicas", "partitioning", "compression"]
+        }
+      ]
+    },
+    {
+      "id": "cost_optimization",
+      "name": "Cost Optimization",
+      "code": "COST",
+      "description": "The ability to run systems to deliver business value at the lowest price point.",
+      "questions": [
+        {
+          "id": "COST01",
+          "question": "How do you implement cloud financial management?",
+          "best_practices": [
+            "Establish a cost optimization function",
+            "Establish a partnership between finance and technology",
+            "Establish cloud budgets and forecasts",
+            "Implement cost awareness in your organizational processes",
+            "Report and notify on cost optimization",
+            "Monitor cost proactively",
+            "Keep up to date with new service releases"
+          ],
+          "keywords": ["FinOps", "cloud financial management", "budgets", "forecasting", "cost awareness"]
+        },
+        {
+          "id": "COST02",
+          "question": "How do you govern usage?",
+          "best_practices": [
+            "Develop policies based on your organization requirements",
+            "Implement goals and targets",
+            "Implement an account structure",
+            "Implement groups and roles",
+            "Implement cost controls",
+            "Track project lifecycle"
+          ],
+          "keywords": ["governance", "policies", "cost controls", "account structure", "tagging"]
+        },
+        {
+          "id": "COST03",
+          "question": "How do you monitor usage and cost?",
+          "best_practices": [
+            "Configure detailed information sources",
+            "Add organization information to cost and usage",
+            "Identify cost attribution categories",
+            "Establish organization metrics",
+            "Configure billing and cost management tools",
+            "Allocate costs based on workload metrics"
+          ],
+          "keywords": ["cost monitoring", "Cost Explorer", "CUR", "tagging", "cost allocation", "chargeback"]
+        },
+        {
+          "id": "COST04",
+          "question": "How do you decommission resources?",
+          "best_practices": [
+            "Track resources over their lifetime",
+            "Implement a decommissioning process",
+            "Decommission resources in an automated manner",
+            "Enforce data retention policies"
+          ],
+          "keywords": ["decommissioning", "resource cleanup", "lifecycle", "unused resources"]
+        },
+        {
+          "id": "COST05",
+          "question": "How do you evaluate cost when you select services?",
+          "best_practices": [
+            "Identify organization requirements for cost",
+            "Analyze all components of your workload",
+            "Perform a thorough analysis of each component",
+            "Select software with cost-effective licensing",
+            "Select components of this workload to optimize cost in line with organization priorities",
+            "Perform cost analysis for different usage over time"
+          ],
+          "keywords": ["service selection", "licensing", "TCO", "cost analysis", "managed services"]
+        },
+        {
+          "id": "COST06",
+          "question": "How do you meet cost targets when you select resource type, size, and number?",
+          "best_practices": [
+            "Perform cost modeling",
+            "Select resource type, size, and number based on data",
+            "Select resource type, size, and number automatically based on metrics"
+          ],
+          "keywords": ["right-sizing", "resource optimization", "cost modeling", "auto scaling"]
+        },
+        {
+          "id": "COST07",
+          "question": "How do you use pricing models to reduce cost?",
+          "best_practices": [
+            "Perform pricing model analysis",
+            "Choose Regions based on cost",
+            "Select third-party agreements with cost-efficient terms",
+            "Implement pricing models for all components of this workload",
+            "Perform pricing model analysis at the management account level"
+          ],
+          "keywords": ["pricing models", "Reserved Instances", "Savings Plans", "Spot", "on-demand"]
+        },
+        {
+          "id": "COST08",
+          "question": "How do you plan for data transfer charges?",
+          "best_practices": [
+            "Perform data transfer modeling",
+            "Select components to optimize data transfer cost",
+            "Implement services to reduce data transfer costs"
+          ],
+          "keywords": ["data transfer", "egress", "VPC endpoints", "CloudFront", "Direct Connect"]
+        }
+      ]
+    },
+    {
+      "id": "sustainability",
+      "name": "Sustainability",
+      "code": "SUS",
+      "description": "The ability to continually improve sustainability impacts by reducing energy consumption and increasing efficiency across all components of a workload.",
+      "questions": [
+        {
+          "id": "SUS01",
+          "question": "How do you select Regions to support your sustainability goals?",
+          "best_practices": [
+            "Choose Region based on both business requirements and sustainability goals"
+          ],
+          "keywords": ["region selection", "carbon footprint", "renewable energy"]
+        },
+        {
+          "id": "SUS02",
+          "question": "How do you take advantage of user behavior patterns to support your sustainability goals?",
+          "best_practices": [
+            "Scale infrastructure dynamically",
+            "Align SLAs with sustainability goals",
+            "Decrease resources required to fulfill requests",
+            "Implement a sustainability-focused data classification policy"
+          ],
+          "keywords": ["user behavior", "scaling", "SLAs", "data classification", "efficiency"]
+        },
+        {
+          "id": "SUS03",
+          "question": "How do you take advantage of software and architecture patterns to support your sustainability goals?",
+          "best_practices": [
+            "Optimize software and architecture for asynchronous and scheduled jobs",
+            "Remove or refactor workload components with low or no use",
+            "Optimize code for efficient resource utilization",
+            "Optimize the impact on customer devices and equipment",
+            "Use software patterns and architectures that best support data access and storage patterns"
+          ],
+          "keywords": ["software patterns", "async processing", "code optimization", "efficient architecture"]
+        },
+        {
+          "id": "SUS04",
+          "question": "How do you take advantage of data access and usage patterns to support your sustainability goals?",
+          "best_practices": [
+            "Implement a data classification policy",
+            "Use technologies that support data access and storage patterns",
+            "Use lifecycle policies to delete unnecessary data",
+            "Minimize over-provisioning in block storage",
+            "Remove unneeded or redundant data",
+            "Use shared file systems or storage to access common data",
+            "Back up data only when difficult to recreate"
+          ],
+          "keywords": ["data patterns", "storage optimization", "lifecycle policies", "data cleanup"]
+        },
+        {
+          "id": "SUS05",
+          "question": "How do your hardware management and usage practices support your sustainability goals?",
+          "best_practices": [
+            "Use the minimum amount of hardware",
+            "Use instance types with the least impact",
+            "Use managed services",
+            "Optimize your use of GPUs"
+          ],
+          "keywords": ["hardware optimization", "instance selection", "managed services", "GPU optimization"]
+        },
+        {
+          "id": "SUS06",
+          "question": "How do your development and deployment processes support your sustainability goals?",
+          "best_practices": [
+            "Adopt methods that can rapidly introduce sustainability improvements",
+            "Keep your workload up-to-date",
+            "Increase utilization of build environments",
+            "Use managed device farms for testing"
+          ],
+          "keywords": ["development process", "deployment", "CI/CD sustainability", "testing efficiency"]
+        }
+      ]
+    }
+  ],
+  "answer_options": [
+    {
+      "value": "none",
+      "label": "None of these",
+      "description": "No best practices are followed"
+    },
+    {
+      "value": "some",
+      "label": "Some of these",
+      "description": "Some best practices are followed but gaps exist"
+    },
+    {
+      "value": "most",
+      "label": "Most of these",
+      "description": "Most best practices are followed with minor gaps"
+    },
+    {
+      "value": "all",
+      "label": "All of these",
+      "description": "All best practices are followed"
+    },
+    {
+      "value": "not_applicable",
+      "label": "Question does not apply to this workload",
+      "description": "The question is not relevant to the workload being reviewed"
+    }
+  ],
+  "risk_levels": [
+    {
+      "value": "high",
+      "label": "High Risk",
+      "description": "Significant gaps that could lead to major issues"
+    },
+    {
+      "value": "medium", 
+      "label": "Medium Risk",
+      "description": "Some gaps that should be addressed"
+    },
+    {
+      "value": "low",
+      "label": "Low Risk",
+      "description": "Minor or no gaps identified"
+    },
+    {
+      "value": "not_applicable",
+      "label": "Not Applicable",
+      "description": "Question does not apply"
+    }
+  ]
+}
