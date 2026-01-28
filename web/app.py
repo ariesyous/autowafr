@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Import auth module
-from auth import is_authenticated, require_auth, render_user_info, get_current_user_name, oidc_auto_login
+from auth import is_authenticated, require_auth, render_user_info, get_current_user_name
 from database import check_db_connection
 
 st.set_page_config(
@@ -63,10 +63,6 @@ if "current_transcript_id" not in st.session_state:
 
 # Render user info in sidebar if authenticated
 render_user_info()
-
-# Try OIDC auto-login first (for AWS ALB OIDC authentication)
-# Set debug=True to see what headers are being received
-oidc_auto_login(debug=os.environ.get("OIDC_DEBUG", "").lower() in ("true", "1", "yes"))
 
 # Require authentication
 require_auth()

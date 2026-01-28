@@ -2,12 +2,10 @@
 Authentication module for autowafr
 
 Provides password hashing, login/logout, and session management.
-Supports AWS ALB OIDC authentication for auto-login/registration.
 """
 
 import os
 import bcrypt
-import jwt
 import streamlit as st
 from typing import Optional
 
@@ -114,86 +112,6 @@ def logout():
 def is_authenticated() -> bool:
     """Check if current session is authenticated"""
     return st.session_state.get("authenticated", False)
-
-
-def is_oidc_enabled() -> bool:
-    """Check if OIDC authentication is enabled"""
-    return os.environ.get("OIDC_ENABLED", "").lower() in ("true", "1", "yes")
-
-
-def oidc_auto_login(debug: bool = False) -> bool:
-    """
-    Check for AWS ALB OIDC headers and auto-login/register user.
-
-    When a user passes through an ALB with OIDC configured, the ALB
-    sets the x-amzn-oidc-data header containing a JWT with user claims.
-    This function decodes the JWT and auto-logs in or registers the user.
-
-    Args:
-        debug: If True, display debug info about received headers
-
-    Returns True if user was authenticated via OIDC.
-    """
-    # Skip if already authenticated
-    if is_authenticated():
-        return True
-
-    # Get all headers for debugging/lookup
-    headers = st.context.headers
-
-    if debug:
-        st.sidebar.markdown("**OIDC Debug Info:**")
-        st.sidebar.code(dict(headers))
-
-    # Check for ALB OIDC header (try multiple variations)
-    oidc_data = (
-        headers.get("x-amzn-oidc-data")
-        or headers.get("X-Amzn-Oidc-Data")
-        or headers.get("X-AMZN-OIDC-DATA")
-    )
-    if not oidc_data:
-        if debug:
-            st.sidebar.warning("No OIDC header found")
-        return False
-
-    # Decode JWT (ALB already verified it, so we skip signature verification)
-    try:
-        payload = jwt.decode(oidc_data, options={"verify_signature": False})
-        email = payload.get("email")
-        name = payload.get("name") or payload.get("given_name")
-    except jwt.exceptions.DecodeError:
-        return False
-    except Exception:
-        return False
-
-    if not email:
-        return False
-
-    # Try to find existing user or create new one
-    with get_db() as session:
-        repo = UserRepository(session)
-        user = repo.get_by_email(email)
-
-        if not user:
-            # Auto-register new user (no password needed for OIDC)
-            user = repo.create(
-                email=email,
-                password_hash="OIDC_USER",  # Placeholder, can't login with password
-                full_name=name
-            )
-            session.commit()
-
-        # Check if user is active
-        if not user.is_active:
-            return False
-
-        # Set session state
-        st.session_state.user_id = user.id
-        st.session_state.user_email = user.email
-        st.session_state.user_name = user.full_name or email.split("@")[0]
-        st.session_state.authenticated = True
-
-    return True
 
 
 def get_current_user_id() -> Optional[int]:
