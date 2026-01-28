@@ -55,7 +55,7 @@ if "provider" not in st.session_state:
 if "model" not in st.session_state:
     st.session_state.model = ""
 if "region" not in st.session_state:
-    st.session_state.region = "us-east-1"
+    st.session_state.region = os.environ.get("AWS_REGION", "us-east-1")
 
 # Track current transcript DB ID
 if "current_transcript_id" not in st.session_state:

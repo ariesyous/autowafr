@@ -48,7 +48,15 @@ previous_transcripts = []
 try:
     with get_db() as session:
         repo = TranscriptRepository(session)
-        previous_transcripts = repo.get_by_user(user_id, limit=5)
+        transcripts_db = repo.get_by_user(user_id, limit=5)
+        # Convert to dicts while session is open
+        for t in transcripts_db:
+            previous_transcripts.append({
+                "id": t.id,
+                "source_file": t.source_file,
+                "word_count": t.word_count,
+                "created_at": t.created_at,
+            })
 except Exception:
     pass  # DB not available
 
@@ -56,17 +64,24 @@ if previous_transcripts:
     for t in previous_transcripts:
         col1, col2, col3 = st.columns([3, 1, 1])
         with col1:
-            st.caption(f"**{t.source_file}** - {t.word_count:,} words")
+            st.caption(f"**{t['source_file']}** - {t['word_count']:,} words")
         with col2:
-            st.caption(t.created_at.strftime("%Y-%m-%d %H:%M") if t.created_at else "")
+            st.caption(t["created_at"].strftime("%Y-%m-%d %H:%M") if t["created_at"] else "")
         with col3:
-            if st.button("Load", key=f"load_{t.id}"):
-                # Convert DB transcript to dataclass
-                st.session_state.processed_transcript = t.to_dataclass()
-                st.session_state.current_transcript_id = t.id
-                st.session_state.coverage_report = None
-                st.session_state.analysis_result = None
-                st.rerun()
+            if st.button("Load", key=f"load_{t['id']}"):
+                # Load transcript from DB in a new session
+                try:
+                    with get_db() as session:
+                        repo = TranscriptRepository(session)
+                        db_transcript = repo.get_by_id(t["id"])
+                        if db_transcript:
+                            st.session_state.processed_transcript = db_transcript.to_dataclass()
+                            st.session_state.current_transcript_id = t["id"]
+                            st.session_state.coverage_report = None
+                            st.session_state.analysis_result = None
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Failed to load transcript: {e}")
 else:
     st.caption("No previous uploads")
 
