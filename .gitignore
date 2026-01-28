@@ -20,6 +20,7 @@ npm-debug.log*
 # Project specific
 outputs/
 creds.ps1
+postgres_data/
 
 # IDE
 .vscode/

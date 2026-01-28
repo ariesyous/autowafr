@@ -16,12 +16,17 @@ from waf_analyzer import WAFAnalyzer
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from components.sidebar import render_provider_settings
 from components.progress import create_progress_callback
+from auth import require_auth, render_user_info
 
 st.set_page_config(
     page_title="Analysis - autowafr",
     page_icon="🔍",
     layout="wide",
 )
+
+# Auth check
+render_user_info()
+require_auth()
 
 st.title("🔍 Analysis")
 
@@ -102,7 +107,7 @@ with st.expander("Coverage Details"):
         st.markdown("**Pillars with Coverage:**")
         if coverage.pillars_with_coverage:
             for p in coverage.pillars_with_coverage:
-                st.markdown(f"- ✅ {p}")
+                st.markdown(f"- {p}")
         else:
             st.markdown("_None_")
 
@@ -110,7 +115,7 @@ with st.expander("Coverage Details"):
         st.markdown("**Pillars Needing More Info:**")
         if coverage.pillars_without_coverage:
             for p in coverage.pillars_without_coverage:
-                st.markdown(f"- ⚠️ {p}")
+                st.markdown(f"- {p}")
         else:
             st.markdown("_None_")
 
@@ -124,7 +129,7 @@ st.divider()
 st.subheader("🔬 Full Well-Architected Analysis")
 
 if st.session_state.get("analysis_result"):
-    st.success("✅ Analysis already completed!")
+    st.success("Analysis already completed!")
     result = st.session_state.analysis_result
 
     # Quick summary
@@ -209,7 +214,7 @@ else:
 
             # Complete progress
             progress_bar.progress(1.0)
-            status_text.text("✅ Analysis complete!")
+            status_text.text("Analysis complete!")
 
             # Store result
             st.session_state.analysis_result = result

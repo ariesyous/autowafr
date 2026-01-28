@@ -14,12 +14,19 @@ from transcript_processor import TranscriptProcessor, ProcessedTranscript
 # Import sidebar component
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from components.sidebar import render_provider_settings
+from auth import require_auth, render_user_info, get_current_user_id
+from database import get_db
+from repository import TranscriptRepository
 
 st.set_page_config(
     page_title="Upload - autowafr",
     page_icon="📤",
     layout="wide",
 )
+
+# Auth check
+render_user_info()
+require_auth()
 
 st.title("📤 Upload Transcripts")
 
@@ -30,6 +37,40 @@ st.markdown("""
 Upload your meeting transcript files (.txt) to analyze for Well-Architected Framework coverage.
 You can upload multiple files (1-4) which will be automatically merged.
 """)
+
+# Show previous uploads from database
+st.divider()
+st.subheader("Previous Uploads")
+
+user_id = get_current_user_id()
+previous_transcripts = []
+
+try:
+    with get_db() as session:
+        repo = TranscriptRepository(session)
+        previous_transcripts = repo.get_by_user(user_id, limit=5)
+except Exception:
+    pass  # DB not available
+
+if previous_transcripts:
+    for t in previous_transcripts:
+        col1, col2, col3 = st.columns([3, 1, 1])
+        with col1:
+            st.caption(f"**{t.source_file}** - {t.word_count:,} words")
+        with col2:
+            st.caption(t.created_at.strftime("%Y-%m-%d %H:%M") if t.created_at else "")
+        with col3:
+            if st.button("Load", key=f"load_{t.id}"):
+                # Convert DB transcript to dataclass
+                st.session_state.processed_transcript = t.to_dataclass()
+                st.session_state.current_transcript_id = t.id
+                st.session_state.coverage_report = None
+                st.session_state.analysis_result = None
+                st.rerun()
+else:
+    st.caption("No previous uploads")
+
+st.divider()
 
 # Workload name input
 st.session_state.workload_name = st.text_input(
@@ -116,22 +157,34 @@ if uploaded_files:
         with col4:
             st.metric("Segments", len(merged.segments))
 
-        # Store in session state
-        st.session_state.processed_transcript = merged
-        st.session_state.transcripts = transcripts
+        # Save to database option
+        save_to_db = st.checkbox("Save transcript to database", value=True,
+                                  help="Save this transcript for future use")
 
-        # Clear downstream state when new transcript is uploaded
-        if "coverage_report" in st.session_state:
+        if st.button("Process Transcript", type="primary"):
+            # Store in session state
+            st.session_state.processed_transcript = merged
+            st.session_state.transcripts = transcripts
+
+            # Clear downstream state when new transcript is uploaded
             st.session_state.coverage_report = None
-        if "analysis_result" in st.session_state:
             st.session_state.analysis_result = None
 
-        st.success("✅ Transcript ready for analysis!")
+            # Save to database if requested
+            if save_to_db:
+                try:
+                    with get_db() as session:
+                        repo = TranscriptRepository(session)
+                        db_transcript = repo.create(merged, user_id)
+                        st.session_state.current_transcript_id = db_transcript.id
+                        session.commit()
+                    st.success("Transcript saved to database!")
+                except Exception as e:
+                    st.warning(f"Could not save to database: {e}")
 
-        # Navigation
-        st.divider()
-        col1, col2 = st.columns([1, 4])
-        with col1:
+            st.success("Transcript ready for analysis!")
+
+            # Navigation
             st.page_link("pages/2_Analysis.py", label="Proceed to Analysis →", icon="🔍")
 
 else:
@@ -140,9 +193,14 @@ else:
         st.info(f"Currently loaded: {st.session_state.processed_transcript.source_file} "
                 f"({st.session_state.processed_transcript.word_count:,} words)")
 
-        if st.button("Clear Current Transcript"):
-            st.session_state.processed_transcript = None
-            st.session_state.transcripts = []
-            st.session_state.coverage_report = None
-            st.session_state.analysis_result = None
-            st.rerun()
+        col1, col2 = st.columns(2)
+        with col1:
+            if st.button("Clear Current Transcript"):
+                st.session_state.processed_transcript = None
+                st.session_state.transcripts = []
+                st.session_state.coverage_report = None
+                st.session_state.analysis_result = None
+                st.session_state.current_transcript_id = None
+                st.rerun()
+        with col2:
+            st.page_link("pages/2_Analysis.py", label="Continue to Analysis →", icon="🔍")

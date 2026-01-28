@@ -15,11 +15,21 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 from war_orchestrator import WARAutomation
 from waf_analyzer import RiskLevel, AnswerValue
 
+# Import auth and database
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from auth import require_auth, render_user_info, get_current_user_id
+from database import get_db
+from repository import AnalysisRepository
+
 st.set_page_config(
     page_title="Results - autowafr",
     page_icon="📊",
     layout="wide",
 )
+
+# Auth check
+render_user_info()
+require_auth()
 
 st.title("📊 Analysis Results")
 
@@ -30,6 +40,21 @@ if not st.session_state.get("analysis_result"):
     st.stop()
 
 result = st.session_state.analysis_result
+
+# Auto-save to database if not already saved
+if not st.session_state.get("analysis_saved", False):
+    user_id = get_current_user_id()
+    transcript_id = st.session_state.get("current_transcript_id")
+
+    try:
+        with get_db() as session:
+            repo = AnalysisRepository(session)
+            db_analysis = repo.create(result, user_id, transcript_id)
+            session.commit()
+            st.session_state.analysis_saved = True
+            st.session_state.current_analysis_id = db_analysis.id
+    except Exception as e:
+        st.warning(f"Could not save analysis to database: {e}")
 
 # Executive Summary
 st.subheader("Executive Summary")
@@ -55,7 +80,7 @@ with col4:
 
 # High Risk Items Table
 if result.high_risk_items:
-    st.markdown("#### 🔴 High Risk Items")
+    st.markdown("#### High Risk Items")
 
     high_risk_data = []
     for item in result.high_risk_items:
@@ -72,7 +97,7 @@ if result.high_risk_items:
 
 # Medium Risk Items Table
 if result.medium_risk_items:
-    with st.expander(f"🟡 Medium Risk Items ({len(result.medium_risk_items)})"):
+    with st.expander(f"Medium Risk Items ({len(result.medium_risk_items)})"):
         medium_risk_data = []
         for item in result.medium_risk_items:
             medium_risk_data.append({
@@ -140,9 +165,9 @@ for pillar_analysis in result.pillar_analyses:
                     st.markdown(f"_{answer.justification}_")
 
                 if answer.best_practices_met:
-                    st.markdown("✅ **Met:** " + ", ".join(answer.best_practices_met[:3]))
+                    st.markdown("Met: " + ", ".join(answer.best_practices_met[:3]))
                 if answer.best_practices_gaps:
-                    st.markdown("❌ **Gaps:** " + ", ".join(answer.best_practices_gaps[:3]))
+                    st.markdown("Gaps: " + ", ".join(answer.best_practices_gaps[:3]))
 
                 st.divider()
 
@@ -206,12 +231,12 @@ with col2:
             if answer.best_practices_met:
                 lines.append("Best Practices Met:")
                 for bp in answer.best_practices_met:
-                    lines.append(f"  ✓ {bp}")
+                    lines.append(f"  + {bp}")
 
             if answer.best_practices_gaps:
                 lines.append("Best Practices Gaps:")
                 for bp in answer.best_practices_gaps:
-                    lines.append(f"  ✗ {bp}")
+                    lines.append(f"  - {bp}")
 
             lines.append("")
 
@@ -284,8 +309,10 @@ with col3:
 
 # Navigation
 st.divider()
-col1, col2 = st.columns(2)
+col1, col2, col3 = st.columns(3)
 with col1:
     st.page_link("pages/1_Upload.py", label="← Upload New Transcript", icon="📤")
 with col2:
     st.page_link("pages/2_Analysis.py", label="← Back to Analysis", icon="🔍")
+with col3:
+    st.page_link("pages/4_History.py", label="View History →", icon="📚")
