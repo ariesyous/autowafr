@@ -65,7 +65,8 @@ if "current_transcript_id" not in st.session_state:
 render_user_info()
 
 # Try OIDC auto-login first (for AWS ALB OIDC authentication)
-oidc_auto_login()
+# Set debug=True to see what headers are being received
+oidc_auto_login(debug=os.environ.get("OIDC_DEBUG", "").lower() in ("true", "1", "yes"))
 
 # Require authentication
 require_auth()

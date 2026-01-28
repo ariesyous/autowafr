@@ -121,7 +121,7 @@ def is_oidc_enabled() -> bool:
     return os.environ.get("OIDC_ENABLED", "").lower() in ("true", "1", "yes")
 
 
-def oidc_auto_login() -> bool:
+def oidc_auto_login(debug: bool = False) -> bool:
     """
     Check for AWS ALB OIDC headers and auto-login/register user.
 
@@ -129,15 +129,31 @@ def oidc_auto_login() -> bool:
     sets the x-amzn-oidc-data header containing a JWT with user claims.
     This function decodes the JWT and auto-logs in or registers the user.
 
+    Args:
+        debug: If True, display debug info about received headers
+
     Returns True if user was authenticated via OIDC.
     """
     # Skip if already authenticated
     if is_authenticated():
         return True
 
-    # Check for ALB OIDC header
-    oidc_data = st.context.headers.get("x-amzn-oidc-data")
+    # Get all headers for debugging/lookup
+    headers = st.context.headers
+
+    if debug:
+        st.sidebar.markdown("**OIDC Debug Info:**")
+        st.sidebar.code(dict(headers))
+
+    # Check for ALB OIDC header (try multiple variations)
+    oidc_data = (
+        headers.get("x-amzn-oidc-data")
+        or headers.get("X-Amzn-Oidc-Data")
+        or headers.get("X-AMZN-OIDC-DATA")
+    )
     if not oidc_data:
+        if debug:
+            st.sidebar.warning("No OIDC header found")
         return False
 
     # Decode JWT (ALB already verified it, so we skip signature verification)
