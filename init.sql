@@ -117,3 +117,19 @@ CREATE TABLE evidence (
 );
 
 CREATE INDEX idx_evidence_question_answer_id ON evidence(question_answer_id);
+
+-- AWS Well-Architected Tool workloads table
+CREATE TABLE wat_workloads (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    analysis_result_id INTEGER REFERENCES analysis_results(id) ON DELETE SET NULL,
+    workload_id VARCHAR(64) NOT NULL,
+    workload_arn TEXT NOT NULL,
+    workload_name VARCHAR(255) NOT NULL,
+    aws_region VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    last_pushed_at TIMESTAMP WITH TIME ZONE
+);
+
+CREATE INDEX idx_wat_workloads_user ON wat_workloads(user_id);
+CREATE INDEX idx_wat_workloads_workload_id ON wat_workloads(workload_id);

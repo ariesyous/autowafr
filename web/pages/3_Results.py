@@ -2,6 +2,7 @@
 Results Page - View analysis results and download reports
 """
 
+import os
 import streamlit as st
 import json
 import subprocess
@@ -17,9 +18,9 @@ from waf_analyzer import RiskLevel, AnswerValue
 
 # Import auth and database
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from auth import require_auth, render_user_info, get_current_user_id
+from auth import require_auth, render_user_info, get_current_user_id, get_current_user_email
 from database import get_db
-from repository import AnalysisRepository
+from repository import AnalysisRepository, WATRepository
 
 st.set_page_config(
     page_title="Results - autowafr",
@@ -306,6 +307,187 @@ with col3:
             st.warning("Report generator not found. DOCX export unavailable.")
 
     st.caption("Professional Word document report")
+
+# AWS Well-Architected Tool Integration
+st.divider()
+st.subheader("Push to AWS Well-Architected Tool")
+
+# Import WAT client (lazy import to avoid issues if boto3 not installed)
+try:
+    from wat_client import WATClient, check_aws_credentials, check_wat_permissions, PushResult
+    wat_available = True
+except ImportError as e:
+    wat_available = False
+    st.warning(f"WAT integration not available: {e}")
+
+if wat_available:
+    # Check AWS credentials
+    aws_configured, aws_error = check_aws_credentials()
+
+    if not aws_configured:
+        st.warning(aws_error)
+    else:
+        # Get existing WAT workloads for this user
+        existing_workloads = []
+        try:
+            with get_db() as session:
+                wat_repo = WATRepository(session)
+                existing_workloads = wat_repo.get_by_user(get_current_user_id())
+        except Exception as e:
+            st.warning(f"Could not load existing workloads: {e}")
+
+        # Choice: Create new or update existing
+        wat_action = st.radio(
+            "Action",
+            ["Create new WAT workload", "Update existing workload"],
+            horizontal=True,
+            key="wat_action",
+        )
+
+        if wat_action == "Create new WAT workload":
+            col1, col2 = st.columns(2)
+            with col1:
+                wat_region = st.selectbox(
+                    "AWS Region",
+                    [
+                        "us-east-1", "us-east-2", "us-west-1", "us-west-2",
+                        "eu-west-1", "eu-west-2", "eu-central-1",
+                        "ap-southeast-1", "ap-southeast-2", "ap-northeast-1",
+                    ],
+                    key="wat_region",
+                )
+                wat_environment = st.selectbox(
+                    "Environment",
+                    ["PRODUCTION", "PREPRODUCTION"],
+                    key="wat_environment",
+                )
+            with col2:
+                review_owner = st.text_input(
+                    "Review Owner (email)",
+                    value=get_current_user_email() or "",
+                    key="wat_review_owner",
+                )
+                wat_description = st.text_input(
+                    "Workload Description",
+                    value=f"Well-Architected Review for {result.workload_name}",
+                    key="wat_description",
+                )
+
+            if st.button("Create Workload & Push Answers", key="wat_create_btn"):
+                # Check permissions first
+                has_perms, perm_error = check_wat_permissions(wat_region)
+                if not has_perms:
+                    st.error(perm_error)
+                else:
+                    with st.spinner("Creating workload and pushing answers..."):
+                        try:
+                            wat_client = WATClient(region=wat_region)
+
+                            # Create workload
+                            workload_id, workload_arn = wat_client.create_workload(
+                                name=result.workload_name,
+                                description=wat_description,
+                                environment=wat_environment,
+                                review_owner=review_owner,
+                                aws_regions=[wat_region],
+                            )
+
+                            # Save to database
+                            with get_db() as session:
+                                wat_repo = WATRepository(session)
+                                db_wat = wat_repo.create(
+                                    user_id=get_current_user_id(),
+                                    workload_id=workload_id,
+                                    workload_arn=workload_arn,
+                                    workload_name=result.workload_name,
+                                    aws_region=wat_region,
+                                    analysis_id=st.session_state.get("current_analysis_id"),
+                                )
+                                session.commit()
+                                st.session_state.wat_workload_id = db_wat.id
+
+                            # Push answers
+                            push_result = wat_client.push_answers(workload_id, result)
+
+                            # Update push time
+                            with get_db() as session:
+                                wat_repo = WATRepository(session)
+                                wat_repo.update_push_time(st.session_state.wat_workload_id)
+                                session.commit()
+
+                            st.session_state.wat_push_result = push_result
+                            st.rerun()
+
+                        except ValueError as e:
+                            st.error(str(e))
+                        except Exception as e:
+                            st.error(f"Error creating workload: {e}")
+
+        else:  # Update existing workload
+            if not existing_workloads:
+                st.info("No existing WAT workloads found. Create a new one first.")
+            else:
+                selected_wat = st.selectbox(
+                    "Select workload to update",
+                    existing_workloads,
+                    format_func=lambda w: f"{w.workload_name} ({w.aws_region}) - {w.workload_id[:8]}...",
+                    key="wat_select_existing",
+                )
+
+                if st.button("Push Answers to Selected Workload", key="wat_update_btn"):
+                    with st.spinner("Pushing answers to workload..."):
+                        try:
+                            wat_client = WATClient(region=selected_wat.aws_region)
+
+                            # Push answers
+                            push_result = wat_client.push_answers(
+                                selected_wat.workload_id,
+                                result,
+                            )
+
+                            # Update push time and link analysis
+                            with get_db() as session:
+                                wat_repo = WATRepository(session)
+                                wat_repo.update_push_time(selected_wat.id)
+                                wat_repo.link_analysis(
+                                    selected_wat.id,
+                                    st.session_state.get("current_analysis_id"),
+                                )
+                                session.commit()
+
+                            st.session_state.wat_push_result = push_result
+                            st.rerun()
+
+                        except Exception as e:
+                            st.error(f"Error pushing answers: {e}")
+
+        # Show result after push
+        if st.session_state.get("wat_push_result"):
+            push_result = st.session_state.wat_push_result
+            st.divider()
+
+            if push_result.failure_count == 0:
+                st.success(
+                    f"Successfully pushed {push_result.success_count} answers! "
+                    f"({push_result.skipped_count} skipped)"
+                )
+            else:
+                st.warning(
+                    f"Pushed {push_result.success_count} answers, "
+                    f"{push_result.failure_count} failed, "
+                    f"{push_result.skipped_count} skipped"
+                )
+                with st.expander("View failures"):
+                    for q_id, error in push_result.failures:
+                        st.error(f"**{q_id}:** {error}")
+
+            if push_result.workload_url:
+                st.link_button("Open in AWS Console", push_result.workload_url)
+
+            # Clear the result after displaying
+            if st.button("Dismiss", key="wat_dismiss_result"):
+                del st.session_state.wat_push_result
+                st.rerun()
 
 # Navigation
 st.divider()

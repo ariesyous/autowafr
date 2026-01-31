@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 from models import (
     User, Transcript, TranscriptSegment,
     AnalysisResult, CoverageReport, PillarAnalysis,
-    QuestionAnswer, Evidence,
+    QuestionAnswer, Evidence, WATWorkload,
 )
 from waf_analyzer import AnalysisResult as AnalysisResultDC
 from transcript_processor import ProcessedTranscript
@@ -237,3 +237,89 @@ class AnalysisRepository:
             "total_medium_risk": total_medium,
             "avg_coverage": total_coverage / len(results) if results else 0.0,
         }
+
+
+class WATRepository:
+    """Repository for WAT workload operations"""
+
+    def __init__(self, session: Session):
+        self.session = session
+
+    def get_by_id(self, wat_id: int) -> Optional[WATWorkload]:
+        """Get WAT workload by ID"""
+        return self.session.query(WATWorkload).filter(WATWorkload.id == wat_id).first()
+
+    def get_by_user(self, user_id: int, limit: int = 20) -> list[WATWorkload]:
+        """Get all WAT workloads for a user, most recent first"""
+        return (
+            self.session.query(WATWorkload)
+            .filter(WATWorkload.user_id == user_id)
+            .order_by(WATWorkload.created_at.desc())
+            .limit(limit)
+            .all()
+        )
+
+    def get_by_analysis(self, analysis_id: int) -> Optional[WATWorkload]:
+        """Get WAT workload linked to an analysis"""
+        return (
+            self.session.query(WATWorkload)
+            .filter(WATWorkload.analysis_result_id == analysis_id)
+            .first()
+        )
+
+    def get_by_workload_id(self, workload_id: str) -> Optional[WATWorkload]:
+        """Get WAT workload by AWS workload ID"""
+        return (
+            self.session.query(WATWorkload)
+            .filter(WATWorkload.workload_id == workload_id)
+            .first()
+        )
+
+    def create(
+        self,
+        user_id: int,
+        workload_id: str,
+        workload_arn: str,
+        workload_name: str,
+        aws_region: str,
+        analysis_id: Optional[int] = None,
+    ) -> WATWorkload:
+        """Create a new WAT workload record"""
+        wat = WATWorkload(
+            user_id=user_id,
+            workload_id=workload_id,
+            workload_arn=workload_arn,
+            workload_name=workload_name,
+            aws_region=aws_region,
+            analysis_result_id=analysis_id,
+        )
+        self.session.add(wat)
+        self.session.flush()
+        return wat
+
+    def update_push_time(self, wat_id: int) -> bool:
+        """Update last_pushed_at timestamp"""
+        wat = self.get_by_id(wat_id)
+        if wat:
+            wat.last_pushed_at = datetime.utcnow()
+            self.session.flush()
+            return True
+        return False
+
+    def link_analysis(self, wat_id: int, analysis_id: int) -> bool:
+        """Link a WAT workload to an analysis result"""
+        wat = self.get_by_id(wat_id)
+        if wat:
+            wat.analysis_result_id = analysis_id
+            self.session.flush()
+            return True
+        return False
+
+    def delete(self, wat_id: int) -> bool:
+        """Delete a WAT workload record"""
+        wat = self.get_by_id(wat_id)
+        if wat:
+            self.session.delete(wat)
+            self.session.flush()
+            return True
+        return False

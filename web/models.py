@@ -391,3 +391,22 @@ class Evidence(Base):
             speaker=self.speaker,
             relevance=self.relevance or "",
         )
+
+
+class WATWorkload(Base):
+    """AWS Well-Architected Tool workload reference"""
+    __tablename__ = "wat_workloads"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    analysis_result_id = Column(Integer, ForeignKey("analysis_results.id", ondelete="SET NULL"))
+    workload_id = Column(String(64), nullable=False)
+    workload_arn = Column(Text, nullable=False)
+    workload_name = Column(String(255), nullable=False)
+    aws_region = Column(String(50), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
+    last_pushed_at = Column(DateTime(timezone=True))
+
+    # Relationships
+    user = relationship("User")
+    analysis_result = relationship("AnalysisResult")
