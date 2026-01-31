@@ -59,15 +59,39 @@ class QuestionMapping:
 class WATClient:
     """AWS Well-Architected Tool API client"""
 
-    def __init__(self, region: str = "us-east-1"):
+    def __init__(self, region: str = None):
         """
         Initialize WAT client.
 
+        Uses WAT-specific credentials (WAT_AWS_*) if available,
+        otherwise falls back to default AWS credentials.
+
         Args:
-            region: AWS region for WAT API calls
+            region: AWS region for WAT API calls (defaults to WAT_AWS_REGION or us-east-1)
         """
-        self.region = region
-        self.client = boto3.client("wellarchitected", region_name=region)
+        import os
+
+        # Use WAT-specific region or provided region or default
+        self.region = region or os.environ.get("WAT_AWS_REGION") or os.environ.get("AWS_REGION") or "us-east-1"
+
+        # Check for WAT-specific credentials
+        wat_access_key = os.environ.get("WAT_AWS_ACCESS_KEY_ID")
+        wat_secret_key = os.environ.get("WAT_AWS_SECRET_ACCESS_KEY")
+
+        if wat_access_key and wat_secret_key:
+            # Use WAT-specific credentials
+            self.client = boto3.client(
+                "wellarchitected",
+                region_name=self.region,
+                aws_access_key_id=wat_access_key,
+                aws_secret_access_key=wat_secret_key,
+            )
+            logger.info("Using WAT-specific AWS credentials")
+        else:
+            # Fall back to default credential chain
+            self.client = boto3.client("wellarchitected", region_name=self.region)
+            logger.info("Using default AWS credentials for WAT")
+
         self._question_mapping: Optional[dict[str, QuestionMapping]] = None
 
     def create_workload(
@@ -506,14 +530,23 @@ class WATClient:
 
 def check_aws_credentials() -> tuple[bool, Optional[str]]:
     """
-    Check if AWS credentials are configured.
+    Check if AWS credentials are configured for WAT.
+
+    Checks WAT-specific credentials first, then falls back to default AWS credentials.
 
     Returns:
         Tuple of (is_configured, error_message)
     """
     import os
 
-    # Check for explicit credentials
+    # Check for WAT-specific credentials first
+    has_wat_access_key = bool(os.environ.get("WAT_AWS_ACCESS_KEY_ID"))
+    has_wat_secret_key = bool(os.environ.get("WAT_AWS_SECRET_ACCESS_KEY"))
+
+    if has_wat_access_key and has_wat_secret_key:
+        return True, None
+
+    # Check for default AWS credentials
     has_access_key = bool(os.environ.get("AWS_ACCESS_KEY_ID"))
     has_secret_key = bool(os.environ.get("AWS_SECRET_ACCESS_KEY"))
     has_profile = bool(os.environ.get("AWS_PROFILE"))
@@ -535,23 +568,43 @@ def check_aws_credentials() -> tuple[bool, Optional[str]]:
 
     return False, (
         "AWS credentials not configured. "
-        "Set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables, "
-        "or configure AWS_PROFILE."
+        "Set WAT_AWS_ACCESS_KEY_ID and WAT_AWS_SECRET_ACCESS_KEY for WAT-specific credentials, "
+        "or AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY for shared credentials."
     )
 
 
-def check_wat_permissions(region: str = "us-east-1") -> tuple[bool, Optional[str]]:
+def check_wat_permissions(region: str = None) -> tuple[bool, Optional[str]]:
     """
     Check if the current credentials have WAT permissions.
 
+    Uses WAT-specific credentials if available.
+
     Args:
-        region: AWS region
+        region: AWS region (defaults to WAT_AWS_REGION or us-east-1)
 
     Returns:
         Tuple of (has_permissions, error_message)
     """
+    import os
+
+    # Determine region
+    check_region = region or os.environ.get("WAT_AWS_REGION") or os.environ.get("AWS_REGION") or "us-east-1"
+
+    # Check for WAT-specific credentials
+    wat_access_key = os.environ.get("WAT_AWS_ACCESS_KEY_ID")
+    wat_secret_key = os.environ.get("WAT_AWS_SECRET_ACCESS_KEY")
+
     try:
-        client = boto3.client("wellarchitected", region_name=region)
+        if wat_access_key and wat_secret_key:
+            client = boto3.client(
+                "wellarchitected",
+                region_name=check_region,
+                aws_access_key_id=wat_access_key,
+                aws_secret_access_key=wat_secret_key,
+            )
+        else:
+            client = boto3.client("wellarchitected", region_name=check_region)
+
         # Try to list workloads (requires minimal permissions)
         client.list_workloads(MaxResults=1)
         return True, None
