@@ -47,7 +47,7 @@ def render_provider_settings():
     }
 
     current_idx = 0
-    if st.session_state.provider in provider_options:
+    if st.session_state.get("provider") in provider_options:
         current_idx = provider_options.index(st.session_state.provider)
 
     selected = st.sidebar.selectbox(
@@ -71,7 +71,7 @@ def render_provider_settings():
         default_model = get_default_model(selected)
         model = st.sidebar.text_input(
             "Model ID",
-            value=st.session_state.model or default_model,
+            value=st.session_state.get("model") or default_model,
             help="Leave blank for default",
         )
         st.session_state.model = model
@@ -80,7 +80,7 @@ def render_provider_settings():
     if selected == "bedrock":
         region = st.sidebar.text_input(
             "AWS Region",
-            value=st.session_state.region,
+            value=st.session_state.get("region", "us-east-1"),
         )
         st.session_state.region = region
 

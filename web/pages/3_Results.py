@@ -332,7 +332,17 @@ if wat_available:
         try:
             with get_db() as session:
                 wat_repo = WATRepository(session)
-                existing_workloads = wat_repo.get_by_user(get_current_user_id())
+                workloads = wat_repo.get_by_user(get_current_user_id())
+                # Convert to dicts while session is open to avoid DetachedInstanceError
+                existing_workloads = [
+                    {
+                        "id": w.id,
+                        "workload_id": w.workload_id,
+                        "workload_name": w.workload_name,
+                        "aws_region": w.aws_region,
+                    }
+                    for w in workloads
+                ]
         except Exception as e:
             st.warning(f"Could not load existing workloads: {e}")
 
@@ -345,6 +355,14 @@ if wat_available:
         )
 
         if wat_action == "Create new WAT workload":
+            # Workload name input
+            wat_workload_name = st.text_input(
+                "Workload Name",
+                value=result.workload_name,
+                key="wat_workload_name",
+                help="Name for the workload in AWS Well-Architected Tool",
+            )
+
             col1, col2 = st.columns(2)
             with col1:
                 wat_region = st.selectbox(
@@ -369,7 +387,7 @@ if wat_available:
                 )
                 wat_description = st.text_input(
                     "Workload Description",
-                    value=f"Well-Architected Review for {result.workload_name}",
+                    value=f"Well-Architected Review for {wat_workload_name}",
                     key="wat_description",
                 )
 
@@ -385,7 +403,7 @@ if wat_available:
 
                             # Create workload
                             workload_id, workload_arn = wat_client.create_workload(
-                                name=result.workload_name,
+                                name=wat_workload_name,
                                 description=wat_description,
                                 environment=wat_environment,
                                 review_owner=review_owner,
@@ -399,7 +417,7 @@ if wat_available:
                                     user_id=get_current_user_id(),
                                     workload_id=workload_id,
                                     workload_arn=workload_arn,
-                                    workload_name=result.workload_name,
+                                    workload_name=wat_workload_name,
                                     aws_region=wat_region,
                                     analysis_id=st.session_state.get("current_analysis_id"),
                                 )
@@ -430,27 +448,27 @@ if wat_available:
                 selected_wat = st.selectbox(
                     "Select workload to update",
                     existing_workloads,
-                    format_func=lambda w: f"{w.workload_name} ({w.aws_region}) - {w.workload_id[:8]}...",
+                    format_func=lambda w: f"{w['workload_name']} ({w['aws_region']}) - {w['workload_id'][:8]}...",
                     key="wat_select_existing",
                 )
 
                 if st.button("Push Answers to Selected Workload", key="wat_update_btn"):
                     with st.spinner("Pushing answers to workload..."):
                         try:
-                            wat_client = WATClient(region=selected_wat.aws_region)
+                            wat_client = WATClient(region=selected_wat["aws_region"])
 
                             # Push answers
                             push_result = wat_client.push_answers(
-                                selected_wat.workload_id,
+                                selected_wat["workload_id"],
                                 result,
                             )
 
                             # Update push time and link analysis
                             with get_db() as session:
                                 wat_repo = WATRepository(session)
-                                wat_repo.update_push_time(selected_wat.id)
+                                wat_repo.update_push_time(selected_wat["id"])
                                 wat_repo.link_analysis(
-                                    selected_wat.id,
+                                    selected_wat["id"],
                                     st.session_state.get("current_analysis_id"),
                                 )
                                 session.commit()
