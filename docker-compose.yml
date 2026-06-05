@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - DATABASE_URL=postgresql://autowafr:autowafr@db:5432/autowafr
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      - REGISTRATION_CODE=${REGISTRATION_CODE:-}
+      # LLM Provider credentials (set at least one)
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      # AWS Well-Architected Tool credentials (optional, falls back to AWS_* if not set)
+      - WAT_AWS_ACCESS_KEY_ID=${WAT_AWS_ACCESS_KEY_ID:-}
+      - WAT_AWS_SECRET_ACCESS_KEY=${WAT_AWS_SECRET_ACCESS_KEY:-}
+      - WAT_AWS_REGION=${WAT_AWS_REGION:-us-east-1}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=autowafr
+      - POSTGRES_PASSWORD=autowafr
+      - POSTGRES_DB=autowafr
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./migrations:/migrations:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autowafr"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
