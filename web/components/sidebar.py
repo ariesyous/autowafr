@@ -5,6 +5,8 @@ Sidebar component for provider settings
 import os
 import streamlit as st
 
+from llm_inference import DEFAULT_MODELS
+
 
 def detect_available_providers() -> dict[str, bool]:
     """Detect which LLM providers have credentials configured"""
@@ -18,14 +20,7 @@ def detect_available_providers() -> dict[str, bool]:
 
 def get_default_model(provider: str) -> str:
     """Get default model for each provider"""
-    defaults = {
-        "anthropic": "claude-sonnet-4-20250514",
-        "bedrock": "openai.gpt-oss-120b-1:0",
-        "openai": "gpt-4-turbo-preview",
-        "groq": "openai/gpt-oss-120b",
-        "mock": "mock",
-    }
-    return defaults.get(provider, "")
+    return DEFAULT_MODELS.get(provider, "")
 
 
 def render_provider_settings():
@@ -56,6 +51,8 @@ def render_provider_settings():
         index=current_idx,
         format_func=lambda x: provider_labels.get(x, x),
     )
+    if selected != st.session_state.get("provider") or selected in ("auto", "mock"):
+        st.session_state.model = ""
     st.session_state.provider = selected
 
     # Show detected provider for auto
@@ -68,13 +65,14 @@ def render_provider_settings():
 
     # Model selection (for non-auto)
     if selected not in ["auto", "mock"]:
-        default_model = get_default_model(selected)
         model = st.sidebar.text_input(
             "Model ID",
-            value=st.session_state.get("model") or default_model,
+            value=st.session_state.get("model", ""),
+            placeholder=get_default_model(selected),
+            key=f"model_id_{selected}",
             help="Leave blank for default",
         )
-        st.session_state.model = model
+        st.session_state.model = model.strip()
 
     # Region for Bedrock
     if selected == "bedrock":

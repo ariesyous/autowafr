@@ -1,11 +1,7 @@
 """
 LLM Inference Module for Well-Architected Review Automation
 
-Supports multiple LLM providers:
-- Anthropic Claude (direct API)
-- AWS Bedrock (Claude, Titan, etc.)
-- OpenAI (GPT-4, etc.)
-- Groq (Mixtral, Llama 3, etc.)
+Supports Anthropic, AWS Bedrock, OpenAI, Groq, and an offline mock.
 
 Configure via environment variables or direct initialization.
 """
@@ -18,6 +14,18 @@ from typing import Optional
 from dataclasses import dataclass
 
 
+SONNET_5_5 = "claude-sonnet-5-5"
+GPT_6_LUNA = "gpt-6-luna"
+
+DEFAULT_MODELS = {
+    "anthropic": SONNET_5_5,
+    "bedrock": "openai.gpt-oss-120b-1:0",
+    "openai": GPT_6_LUNA,
+    "groq": "openai/gpt-oss-120b",
+    "mock": "mock",
+}
+
+
 @dataclass
 class LLMConfig:
     """Configuration for LLM providers"""
@@ -27,6 +35,16 @@ class LLMConfig:
     region: Optional[str] = None  # For Bedrock
     max_tokens: int = 2000
     temperature: float = 0.3
+
+
+def _claude_generation_options(config: LLMConfig) -> dict:
+    model = config.model.lower()
+    if SONNET_5_5 in model:
+        # This single-turn review uses the output budget for the answer.
+        return {"thinking": {"type": "between_tools"}}
+    if re.search(r"claude-(?:\w+-5|opus-4-[78])", model):
+        return {}  # These models reject sampling parameters.
+    return {"temperature": config.temperature}
 
 
 class BaseLLMClient(ABC):
@@ -105,13 +123,13 @@ class AnthropicClient(BaseLLMClient):
         message = self.client.messages.create(
             model=self.config.model,
             max_tokens=self.config.max_tokens,
-            temperature=self.config.temperature,
+            extra_body=_claude_generation_options(self.config),
             messages=[
                 {"role": "user", "content": prompt}
             ]
         )
         
-        response_text = message.content[0].text
+        response_text = "".join(block.text for block in message.content if block.type == "text")
         return self.parse_json_response(response_text)
 
 
@@ -139,7 +157,7 @@ class BedrockClient(BaseLLMClient):
             body = {
                 "anthropic_version": "bedrock-2023-05-31",
                 "max_tokens": self.config.max_tokens,
-                "temperature": self.config.temperature,
+                **_claude_generation_options(self.config),
                 "messages": [
                     {"role": "user", "content": prompt}
                 ]
@@ -154,7 +172,7 @@ class BedrockClient(BaseLLMClient):
                     },
                     {"role": "user", "content": prompt}
                 ],
-                "max_tokens": self.config.max_tokens,
+                "max_completion_tokens": self.config.max_tokens,
                 "temperature": self.config.temperature
             }
         else:
@@ -176,7 +194,7 @@ class BedrockClient(BaseLLMClient):
 
         # Extract text based on model type
         if 'claude' in model_lower:
-            response_text = response_body['content'][0]['text']
+            response_text = "".join(block["text"] for block in response_body["content"] if block["type"] == "text")
         elif 'openai' in model_lower or 'gpt' in model_lower:
             # OpenAI chat completions response format
             response_text = response_body['choices'][0]['message']['content']
@@ -203,10 +221,17 @@ class OpenAIClient(BaseLLMClient):
             raise ImportError("openai package required. Install with: pip install openai")
     
     def infer(self, prompt: str) -> dict:
+        model = self.config.model
+        if model.startswith(("gpt-5", "gpt-6", "o1", "o3", "o4")):
+            options = {"max_completion_tokens": self.config.max_tokens}
+            if model.startswith(GPT_6_LUNA):
+                options["reasoning_effort"] = "none"
+        else:
+            options = {"max_tokens": self.config.max_tokens, "temperature": self.config.temperature}
+
         response = self.client.chat.completions.create(
-            model=self.config.model,
-            max_tokens=self.config.max_tokens,
-            temperature=self.config.temperature,
+            model=model,
+            **options,
             messages=[
                 {
                     "role": "system",
@@ -216,7 +241,7 @@ class OpenAIClient(BaseLLMClient):
             ]
         )
         
-        response_text = response.choices[0].message.content
+        response_text = response.choices[0].message.content or ""
         return self.parse_json_response(response_text)
 
 
@@ -246,7 +271,7 @@ class GroqClient(BaseLLMClient):
         # Prepare arguments
         kwargs = {
             "model": self.config.model,
-            "max_tokens": self.config.max_tokens,
+            "max_completion_tokens": self.config.max_tokens,
             "temperature": self.config.temperature,
             "messages": [
                 {
@@ -260,8 +285,6 @@ class GroqClient(BaseLLMClient):
         # Specific handling for gpt-oss-120b or other reasoning models on Groq
         if "gpt-oss-120b" in self.config.model:
             kwargs["reasoning_effort"] = "high"
-            # Reasoning models might not support temperature in some implementations, 
-            # but we'll leave it unless it causes issues, or we could conditionally remove it.
         
         response = self.client.chat.completions.create(**kwargs)
 
@@ -346,24 +369,24 @@ def create_llm_client(config: LLMConfig) -> BaseLLMClient:
 
 
 # Convenience functions for quick setup
-def get_anthropic_client(model: str = "claude-sonnet-4-20250514") -> BaseLLMClient:
+def get_anthropic_client(model: str = DEFAULT_MODELS["anthropic"]) -> BaseLLMClient:
     """Quick setup for Anthropic Claude"""
     config = LLMConfig(provider='anthropic', model=model)
     return create_llm_client(config)
 
 
-def get_bedrock_client(model: str = "openai.gpt-oss-120b-1:0", region: str = None) -> BaseLLMClient:
+def get_bedrock_client(model: str = DEFAULT_MODELS["bedrock"], region: str = None) -> BaseLLMClient:
     """Quick setup for AWS Bedrock"""
     config = LLMConfig(provider='bedrock', model=model, region=region)
     return create_llm_client(config)
 
 
-def get_openai_client(model: str = "gpt-4-turbo-preview") -> BaseLLMClient:
+def get_openai_client(model: str = DEFAULT_MODELS["openai"]) -> BaseLLMClient:
     """Quick setup for OpenAI"""
     config = LLMConfig(provider='openai', model=model)
     return create_llm_client(config)
 
-def get_groq_client(model: str = "openai/gpt-oss-120b") -> BaseLLMClient:
+def get_groq_client(model: str = DEFAULT_MODELS["groq"]) -> BaseLLMClient:
     """Quick setup for Groq"""
     config = LLMConfig(provider='groq', model=model)
     return create_llm_client(config)

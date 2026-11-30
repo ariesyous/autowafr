@@ -14,7 +14,7 @@ from waf_analyzer import WAFAnalyzer
 
 # Import components
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from components.sidebar import render_provider_settings
+from components.sidebar import get_default_model, render_provider_settings
 from components.progress import create_progress_callback
 from auth import require_auth, render_user_info
 
@@ -161,7 +161,7 @@ else:
         "mock": "Mock (Testing)",
     }
 
-    model = st.session_state.model or "(default)"
+    model = st.session_state.model or get_default_model(provider)
 
     st.info(f"Will use **{provider_display.get(provider, provider)}** with model: {model}")
 

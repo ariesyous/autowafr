@@ -29,6 +29,7 @@ from waf_analyzer import (
     RiskLevel
 )
 from llm_inference import (
+    DEFAULT_MODELS,
     LLMConfig,
     create_llm_client,
     get_mock_client
@@ -365,14 +366,7 @@ def _detect_provider() -> str:
 
 def _get_default_model(provider: str) -> str:
     """Get default model for each provider"""
-    defaults = {
-        'anthropic': 'claude-sonnet-4-20250514',
-        'bedrock': 'openai.gpt-oss-120b-1:0',
-        'openai': 'gpt-4-turbo-preview',
-        'groq': 'openai/gpt-oss-120b',
-        'mock': 'mock'
-    }
-    return defaults.get(provider, 'mock')
+    return DEFAULT_MODELS.get(provider, 'mock')
 
 
 def _create_llm_client(provider: str = None, model: str = None, region: str = None):
@@ -415,8 +409,8 @@ Examples:
   # Explicit Bedrock usage
   python war_orchestrator.py transcript.txt --workload "My App" --provider bedrock --region us-west-2
 
-  # Explicit Anthropic usage with custom model
-  python war_orchestrator.py transcript.txt --workload "My App" --provider anthropic --model claude-opus-4-20250514
+  # Use the Anthropic default for just the Security pillar
+  python war_orchestrator.py transcript.txt --workload "My App" --provider anthropic --pillars security
         """
     )
     
@@ -426,7 +420,7 @@ Examples:
     parser.add_argument('--coverage-only', action='store_true', help='Only check coverage, don\'t run full analysis')
     parser.add_argument('--output-dir', default='./outputs', help='Output directory')
     parser.add_argument('--pillars', nargs='+', help='Specific pillars to analyze (e.g., security reliability)')
-    parser.add_argument('--provider', choices=['anthropic', 'bedrock', 'openai', 'groq', 'mock'],
+    parser.add_argument('--provider', choices=tuple(DEFAULT_MODELS),
                         help='LLM provider (auto-detects from env vars if not specified)')
     parser.add_argument('--model', help='Model ID (provider-specific, uses sensible defaults)')
     parser.add_argument('--region', default='us-east-1', help='AWS region for Bedrock (default: us-east-1)')
