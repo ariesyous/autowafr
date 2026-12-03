@@ -7,7 +7,7 @@ FROM node:20-slim AS node-base
 WORKDIR /app
 
 # Copy package files and install Node dependencies
-COPY package*.json ./
+COPY package.json package-lock.json ./
 RUN npm install --production
 
 # =============================================================================
@@ -31,8 +31,10 @@ COPY --from=node-base /app/node_modules ./node_modules
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY . .
+# Copy the app and its question bank
+COPY src/ ./src/
+COPY web/ ./web/
+COPY data/waf_question_bank.json ./data/
 
 # Create outputs directory
 RUN mkdir -p outputs

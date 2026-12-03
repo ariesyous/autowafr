@@ -79,7 +79,7 @@ Use `--region` to select the Bedrock region and `--output-dir` to choose where e
 
 ## Run the web app locally
 
-Docker Compose starts Streamlit, PostgreSQL, and the Word report generator. For a single-user demo, build from a checkout containing only demo data. The Dockerfile copies the working directory into the image.
+Docker Compose starts Streamlit, PostgreSQL, and the Word report generator. The app image contains the code, dependencies, and question bank. Compose passes credentials at runtime, and the `./outputs` mount keeps generated reports on the host.
 
 1. Copy `.env.example` to `../autowafr.env`, one directory above the checkout, to keep credentials outside the build. Set `REGISTRATION_CODE` in that file to a private value so you can create the first account. Leave provider keys empty for the mock demo.
 2. From the repo root, start the app with `docker compose --env-file ../autowafr.env up --build -d`. Open the [local web app](http://localhost:8501).

@@ -4,7 +4,7 @@ services:
     ports:
       - "8501:8501"
     environment:
-      - DATABASE_URL=postgresql://autowafr:autowafr@db:5432/autowafr
+      - DATABASE_URL=postgresql+psycopg2://autowafr:autowafr@db:5432/autowafr
       - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
       - REGISTRATION_CODE=${REGISTRATION_CODE:-}
       # LLM Provider credentials (set at least one)
