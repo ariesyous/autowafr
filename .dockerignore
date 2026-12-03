@@ -1,0 +1,10 @@
+# Only send files needed to build and run the app.
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!requirements.txt
+!src/*.py
+!src/report_generator.js
+!web/**/*.py
+!data/waf_question_bank.json
